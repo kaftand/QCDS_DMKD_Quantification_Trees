@@ -1,0 +1,82 @@
+{
+  "n_units": 77760,
+  "datasets": 27,
+  "trees": [
+    "gini",
+    "qcqb",
+    "qeb"
+  ],
+  "estimators": [
+    "ms",
+    "dys",
+    "edy"
+  ],
+  "min_calibration_samples": [
+    5
+  ],
+  "mode": "binary",
+  "dataset_classes": {
+    "qp_balance_1": 2,
+    "qp_balance_3": 2,
+    "qp_cmc_1": 2,
+    "qp_cmc_2": 2,
+    "qp_cmc_3": 2,
+    "qp_ctg_1": 2,
+    "qp_ctg_2": 2,
+    "qp_ctg_3": 2,
+    "qp_german": 2,
+    "qp_haberman": 2,
+    "qp_ionosphere": 2,
+    "qp_iris_1": 2,
+    "qp_iris_2": 2,
+    "qp_iris_3": 2,
+    "qp_mammographic": 2,
+    "qp_pageblocks_5": 2,
+    "qp_semeion": 2,
+    "qp_sonar": 2,
+    "qp_spectf": 2,
+    "qp_tictactoe": 2,
+    "qp_transfusion": 2,
+    "qp_wdbc": 2,
+    "qp_wine_1": 2,
+    "qp_wine_2": 2,
+    "qp_wine_3": 2,
+    "qp_wine_q_red": 2,
+    "qp_wine_q_white": 2
+  },
+  "holes": [],
+  "seeds": [
+    4711,
+    1337,
+    42,
+    90210,
+    666,
+    879,
+    1812,
+    4055,
+    711,
+    512
+  ],
+  "train_test_ratios": [
+    [
+      0.1,
+      0.9
+    ],
+    [
+      0.3,
+      0.7
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.7,
+      0.3
+    ]
+  ],
+  "source_manifest": "manifests/qp_new_paired.txt",
+  "rows_if_complete": 699840,
+  "derivation": "binary-mode slice of manifests/qp_new_paired.txt by DATASET_INDEX class count (K==2 -> binary, K>2 -> multiclass); 27 datasets. Requested estimators ['ms', 'dys', 'edy']: the binary list is all three methods, the multiclass list is EDy alone because Median Sweep and DyS are QuaPy BINARY_METHODS and can never emit a multiclass row.",
+  "quapy": "0.2.3 (.venv-quapy023)"
+}

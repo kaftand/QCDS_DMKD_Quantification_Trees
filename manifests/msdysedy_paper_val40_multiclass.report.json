@@ -1,0 +1,70 @@
+{
+  "n_units": 10200,
+  "datasets": 17,
+  "trees": [
+    "gini",
+    "qcqb",
+    "qeb"
+  ],
+  "estimators": [
+    "edy"
+  ],
+  "min_calibration_samples": [
+    5
+  ],
+  "mode": "multiclass",
+  "dataset_classes": {
+    "bike": 4,
+    "blog_feedback": 4,
+    "concrete": 3,
+    "contraceptive": 3,
+    "diamonds": 3,
+    "drugs": 3,
+    "energy": 3,
+    "fifa19": 4,
+    "news_popularity": 4,
+    "nursery": 3,
+    "skillcraft": 3,
+    "superconductor": 4,
+    "theorem": 5,
+    "turk_student_eval": 3,
+    "video_game_sales": 4,
+    "wine": 4,
+    "yeast": 4
+  },
+  "holes": [],
+  "seeds": [
+    4711,
+    1337,
+    42,
+    90210,
+    666,
+    879,
+    1812,
+    4055,
+    711,
+    512
+  ],
+  "train_test_ratios": [
+    [
+      0.1,
+      0.9
+    ],
+    [
+      0.3,
+      0.7
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.7,
+      0.3
+    ]
+  ],
+  "source_manifest": "manifests/full_design.txt",
+  "rows_if_complete": 30600,
+  "derivation": "multiclass-mode slice of manifests/full_design.txt by DATASET_INDEX class count (K==2 -> binary, K>2 -> multiclass); 17 datasets. Requested estimators ['edy']: the binary list is all three methods, the multiclass list is EDy alone because Median Sweep and DyS are QuaPy BINARY_METHODS and can never emit a multiclass row.",
+  "quapy": "0.2.3 (.venv-quapy023)"
+}

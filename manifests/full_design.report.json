@@ -1,0 +1,56 @@
+{
+  "n_units": 125400,
+  "datasets": 57,
+  "trees": [
+    "gini",
+    "qcqb",
+    "qeb",
+    "lr"
+  ],
+  "estimators": [
+    "leaf_em",
+    "pacc",
+    "acc",
+    "kdey",
+    "sld_ts",
+    "sld",
+    "hdx",
+    "leaf_em_dynamic_pruning"
+  ],
+  "min_calibration_samples": [
+    0,
+    1,
+    5
+  ],
+  "holes": [],
+  "seeds": [
+    4711,
+    1337,
+    42,
+    90210,
+    666,
+    879,
+    1812,
+    4055,
+    711,
+    512
+  ],
+  "train_test_ratios": [
+    [
+      0.1,
+      0.9
+    ],
+    [
+      0.3,
+      0.7
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.7,
+      0.3
+    ]
+  ]
+}
