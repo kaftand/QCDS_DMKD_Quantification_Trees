@@ -1,0 +1,465 @@
+{
+  "upstream_root": "/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper",
+  "upstream_git_head": "2385e409b0fdff0800bb846ff797e9838bcc0187",
+  "files": [
+    {
+      "upstream": "helpers.py",
+      "ported": "src/leafem/data/helpers.py",
+      "origin": "worktree (== HEAD, mtime 2026-06-12T16:19:25+00:00)",
+      "sha_in": "6c7efd550bad4195c3a4bbd8d68208999a1dbbd3861e9b9e297058f4265cff0d",
+      "sha_out": "9bcdc93fbde6ccfe6fad4f518dcd839049a0a657d8be037ace0c9c732ca35874",
+      "rewrites": [
+        {
+          "anchor_sha256": "58482ab0e84301bb1e1d42d9480d60efbbe07d4bd0880767f29f67917e82e9a4",
+          "reason": "config.py becomes the packaged, config-as-data leafem.config"
+        }
+      ]
+    },
+    {
+      "upstream": "new_experiment/impl/tree.py",
+      "ported": "src/leafem/_frozen/tree.py",
+      "origin": "worktree (== HEAD, mtime 2026-06-13T06:07:10+00:00)",
+      "sha_in": "cb935596bb181a358dbc2595e104b82131aa98626816a9890b9958d3929f4e1f",
+      "sha_out": "d4dcea805a5ce11cd3f3344a9b80551051c425f5020541ddb848d616dab074ac",
+      "rewrites": []
+    },
+    {
+      "upstream": "new_experiment/impl/tree_variants.py",
+      "ported": "src/leafem/_frozen/tree_variants.py",
+      "origin": "worktree (modified vs HEAD, mtime 2026-06-13T06:28:03+00:00)",
+      "sha_in": "c2882e9ec9582f710ce7512dfe24a69989065df66405c440f5a7f6ce0d112d7a",
+      "sha_out": "98b7e63db380b28c9a0ae7bc993bad6219e1c9350878e19014ca3b3bc490c041",
+      "rewrites": [
+        {
+          "anchor_sha256": "977845feb886c0f3b49ae61643cf94f884fa77cd9b7d1c86d9857d1749e122a1",
+          "reason": "M-02: QEB.fit printed n_leaves_ (125,400 lines per full grid)"
+        },
+        {
+          "anchor_sha256": "efaac29d38e51f83fd3d3794ba3f3df85e450f66cc26115286e0210717204926",
+          "reason": "M-02: QCQB.fit printed n_leaves_ (same noise, second builder)"
+        },
+        {
+          "anchor_sha256": "20977e8f7adfa8655c1d0bfe3c5ef282099547ddfa0fbae71753113f9bed4bd8",
+          "reason": "W-01: add optional fit-side sample weights to the optimized QE builder"
+        },
+        {
+          "anchor_sha256": "c2bfa6ee6abdbca3c6a2f3e3019f2c9468a6d19ac3436c72a52065fd070e93f1",
+          "reason": "W-01: validate finite positive fitting weights in the optimized QE builder"
+        },
+        {
+          "anchor_sha256": "e4c654bff358a08c5aa31d19f07018f65ebbb4be61f1c41daf76c8a14ff05461",
+          "reason": "W-01: weighted FP/FN accumulators in optimized QE objective"
+        },
+        {
+          "anchor_sha256": "a924c0f6108893d9b4140ab03074625e2e72c6f4e87a757735a0c3625232978f",
+          "reason": "W-01: weighted class mass drives optimized objective/prediction; raw row count remains structural"
+        },
+        {
+          "anchor_sha256": "4f8c53707870f0bd40b0169a73ce15a1de7be693f753c0463f26f80c7f806b2d",
+          "reason": "W-01: candidate branch counts are weighted, while left_n/right_n stay raw"
+        },
+        {
+          "anchor_sha256": "7567317d201281b80d8820b1e497daa1e576bb360ab0107721558827848984de",
+          "reason": "W-01: QEB.fit exposes objective-only sample weights and provenance"
+        },
+        {
+          "anchor_sha256": "62914fefd4889a0d61c197f32ff579c3f6c551c48f29ee00c0855ce5d0759aa7",
+          "reason": "W-01: CQB.fit exposes objective-only sample weights and provenance"
+        }
+      ]
+    },
+    {
+      "upstream": "new_experiment/impl/solvers.py",
+      "ported": "src/leafem/_frozen/solvers.py",
+      "origin": "worktree (== HEAD, mtime 2026-06-09T23:39:36+00:00)",
+      "sha_in": "ac32db78ab3e9c918cdfa0304fd779cbb591a1ad070eaca492f6cc2aa2d2737e",
+      "sha_out": "f2a6e7f2235c185fff8beb668ad1c983f3b60a2a4ee28e4457336dbb1af54386",
+      "rewrites": []
+    },
+    {
+      "upstream": "new_experiment/impl/quantifier.py",
+      "ported": "src/leafem/_frozen/quantifier.py",
+      "origin": "worktree (== HEAD, mtime 2026-05-28T17:12:39+00:00)",
+      "sha_in": "35de7621db3078a9a0e88491418674982dec3a7a25ba6c70e4d4a891eb2e1571",
+      "sha_out": "8d5a6adbf355a2c5926ecf2e9013140745d5e89546369baaf1f245bf925590e8",
+      "rewrites": []
+    },
+    {
+      "upstream": "new_experiment/impl/estimators.py",
+      "ported": "src/leafem/_frozen/estimators.py",
+      "origin": "worktree (== HEAD, mtime 2026-05-28T18:37:06+00:00)",
+      "sha_in": "6b08603008101e44a014f37a5074ded7d130f0b41a48418b366a3d17a222a662",
+      "sha_out": "d2ce7e9720d720a3b3e54fb76cd86be81fd0753d8aff6d7ec677914d70003416",
+      "rewrites": []
+    },
+    {
+      "upstream": "new_experiment/impl/weka_tree.py",
+      "ported": "src/leafem/_frozen/weka_tree.py",
+      "origin": "worktree (== HEAD, mtime 2026-05-28T17:12:39+00:00)",
+      "sha_in": "6268d260bd221bd322faa0474f1a2cdbb29da0ea119cc7503ae67b1ce85aba48",
+      "sha_out": "1b74fa80925ccc56dffbff36f9e5b983ce2bb71c63a7128c7a021e0f50d87f04",
+      "rewrites": []
+    },
+    {
+      "upstream": "new_experiment/impl/test_trees.py",
+      "ported": "src/leafem/_frozen/test_trees.py",
+      "origin": "worktree (untracked, mtime 2026-06-11T04:42:10+00:00)",
+      "sha_in": "3302cd64b39d4269082adc0d9d78c05fae28746a38a570f750033eca89da71ea",
+      "sha_out": "4ed3a78d002f53d4dc495c5fb5783f5d65fb0367a0a5300b0ce6412acb871b9c",
+      "rewrites": []
+    },
+    {
+      "upstream": "new_experiment/run_tree_matrix.py",
+      "ported": "src/leafem/experiment/runner_matrix.py",
+      "origin": "worktree (modified vs HEAD, mtime 2026-06-13T06:31:24+00:00)",
+      "sha_in": "78ed2f453dbafbcf833aae16a6178462c809edf6f92a43161906e891168de00b",
+      "sha_out": "64bb3c564efb81dd631119f56ab8af1598614beffc5524df49e6dc943117ce02",
+      "rewrites": [
+        {
+          "anchor_sha256": "2cf80d95da983c7e46a4d066a792f54d2be7089190d388807e82f970869f6536",
+          "reason": "drop sys.path bootstrapping (M-03: no CWD/sys.path dependence); import packaged modules"
+        },
+        {
+          "anchor_sha256": "4e12326a2c6261bfddd03eaa79ffb84162eb4b2176bc85a45ab815cb6ed67eb9",
+          "reason": "sharding extracted to leafem.experiment.sharding so T-X1 can test it (behaviour identical)"
+        },
+        {
+          "anchor_sha256": "7fde82b4bda7bd94452fd851da9a2961fe3086c6037404f4ae28181553ae7512",
+          "reason": "import for the extracted sharding function"
+        },
+        {
+          "anchor_sha256": "fd11d47cf8d144a7b3435c3865cc66b515d7a1177c7c43e5c8f96a1f172aa061",
+          "reason": "look-ahead path for the gini builder; opt-in via env, frozen path unchanged when off"
+        },
+        {
+          "anchor_sha256": "124b735cf249f255aecbb876cffb3602b2f56a1fbf0def0dbcea7261912db1d1",
+          "reason": "fit-time degeneracy construction for the gini builder; opt-in via env, frozen path unchanged when off"
+        },
+        {
+          "anchor_sha256": "a20c1aed299344813ff6ebf3ed4296b98cb412183572b485c1609e9011e02fb7",
+          "reason": "W-01: explicit opt-in policy for the QEB/CQB objective-weighting experiment"
+        },
+        {
+          "anchor_sha256": "539a5a80fe666296d4068fc1b7573168e8b85758cdc32bd85e50ee03236495ad",
+          "reason": "W-01: record the objective-weighting construction in every results row"
+        },
+        {
+          "anchor_sha256": "37b618e823e7c6dadebe5e79bed3a244a3f5ba65776cac179cf1618cae94e067",
+          "reason": "W-01: wire inverse observed-training-prevalence weights only into QEB/CQB fitting, REPLACING the upstream fit (an earlier version of this rewrite left the unweighted call in place, so the second fit silently undid the first and the whole arm ran unweighted while its provenance said otherwise); calibration pruning, response matrices and quantifiers stay raw-count based"
+        },
+        {
+          "anchor_sha256": "d818ba130a326b69f4983a4688616656c827df6046135662e929d25b7060d9ba",
+          "reason": "clean repo layout: trees and pruning are separate concepts (plan \u00a74)"
+        },
+        {
+          "anchor_sha256": "b01a87479e21fc7cc239b6c345abaa628a247f93eba16becb64caf5ec0680d92",
+          "reason": "W-01: pass explicit weighting policy into a work unit instead of reading main-scope args"
+        },
+        {
+          "anchor_sha256": "3428cd7dcce3376ab905ec13e76a3d2992b66f3d97414a18ca80463ee12947ca",
+          "reason": "W-01: propagate CLI objective-weighting policy to manifest work units"
+        },
+        {
+          "anchor_sha256": "2c4c5b0ebed3de9b574a3757903571ebf0dcaec6764f9f8d245ce0740a619321",
+          "reason": "P1-03: isolate a raising unit instead of losing the task (identity when off)"
+        },
+        {
+          "anchor_sha256": "3ffcc7b8416ae484c6047d57d881623f609b28530daa85c5e00d18feab48f16f",
+          "reason": "P1-02: open the task's incremental sink before the loop (no-op when off)"
+        },
+        {
+          "anchor_sha256": "9d07e1f5f7a851586ac0a940276a04a328b8670c01ce8421a892898e99e2b68b",
+          "reason": "P1-02: retire the partial file once the canonical CSV exists; E-05/E-06: record the thread count and array shape in a sidecar (no-op when off)"
+        },
+        {
+          "anchor_sha256": "8b783068777f03f26009b9f335c3b8a4ab74aab87cec1e63917ce4503798abd3",
+          "reason": "M-01 (corrected): build the second prune only when it is asked for.  It was first deleted on the argument that no row could come from the branch; that was wrong \u2014 raw_2026-06-05 has 8 estimators including leaf_em_dynamic_pruning, so the published grid DID run it (uncommitted state, errata E-04).  Deleting the code would make that cell unproducible; an if keeps the 40% (nothing requests it by default) and keeps the cell reachable."
+        },
+        {
+          "anchor_sha256": "b033ee32d0bac4d3b36fd8b9ba8d481a1d728c7c7a6a01749f4a25af1e9c8e35",
+          "reason": "M-01: follows the lazy prune"
+        },
+        {
+          "anchor_sha256": "6cb3a75c3d58e278fa46dc5de6cc61fce8f1d4ad1c3272cdf2d2d49ed59edb87",
+          "reason": "M-01: follows the lazy prune"
+        },
+        {
+          "anchor_sha256": "e46b9568b79b597a1b2f465f3ee912f684a182119b8c50284daabd62b4bdb95a",
+          "reason": "M-01: a LogisticRegression fit per (tree \u00d7 min_cal) per unit whose output, cal_scores_val, had exactly one consumer \u2014 the dropped _FittedHDXEstimator.  Verified dead before the cut, not after"
+        },
+        {
+          "anchor_sha256": "3d40ee1f8f355ee6d0ebb37c33ec709263295993673ebad68d62c4b17a6a8deb",
+          "reason": "M-01: the two HDX controls are passed down and never read (the 'hdx' row is quapy HDy); with the switch on they are rejected instead of silently ignored"
+        },
+        {
+          "anchor_sha256": "67cc5af8f740f6be1b93880ee03b6b4915bb90db1422512cb57c777e9a250886",
+          "reason": "M-01 (same defect as --estimators): published output that the CLI cannot ask for"
+        },
+        {
+          "anchor_sha256": "2db1c84720a9d8bf55fa7411fb327b24326554253a787300d5af7c9ec93df75e",
+          "reason": "M-01: widen choices, leave the default exactly as frozen"
+        },
+        {
+          "anchor_sha256": "d94ab64102e2a888259e9b8b86b321eb284178b857bb600d967945fede227348",
+          "reason": "M-01 correction: make the eighth published estimator reachable from the CLI"
+        },
+        {
+          "anchor_sha256": "3fa4c1ef2b1d1b3daee90d770e73f9bcc667ac1a529a7a94267cafb1c05fc916",
+          "reason": "W-02: opt-in calibration-support floor for the QE search, separate from the W-01 weighting flag"
+        },
+        {
+          "anchor_sha256": "10029c9b0c32dc7f757f53109f1a2d78fa6a4f629f5f874fe2a21548e4f9b5e0",
+          "reason": "W-02: the QE builders take their own fit-time support floor, off by default"
+        },
+        {
+          "anchor_sha256": "4dc1e913d97b3df4c5ec3e0668d10716a896063b8c4069e674aa0bd3cb0d40c8",
+          "reason": "W-02: dispatch qeb/qcqb to the calibration-admissible builder when the floor is set"
+        },
+        {
+          "anchor_sha256": "c2e5af7154586547897d2ee373e49d565479021cbe5b8ffe5ff4b31d5349c1c0",
+          "reason": "W-02: hand the QE support floor to the builder; the post-hoc min_cal sweep stays as designed"
+        },
+        {
+          "anchor_sha256": "5d8c21b6337734393f58d7c2b004ca15baeb0d2d2724b4da5df3c7bd9db6c2a2",
+          "reason": "W-02: pass the support floor through the work-unit signature, like the weighting policy"
+        },
+        {
+          "anchor_sha256": "8b9d12e3e64d4e2f5f2084f08221eb76620ff46838eec41190cdb8c84926aef5",
+          "reason": "W-02: propagate the floor to manifest work units"
+        },
+        {
+          "anchor_sha256": "5cce92abc756f17a33228f4565ade0ba65db3a13f1c02b4f8d7b5f0cbab9dbea",
+          "reason": "W-02: the single-run path propagates both QE flags too (the W-01 rewrite covered only the manifest path)"
+        },
+        {
+          "anchor_sha256": "0044e3edcb74e0aab404af556b8272cf9c0e6bf398dba0f9dd8d2cfd5bc456af",
+          "reason": "W-02: a construction that names itself wins over inference from attributes, so a QE tree with a support floor is not labelled as the gini criterion; the weighting branch now reads raw_tree.weighting_, because provenance derived from a loop-local variable survived a later unweighted fit and mislabelled every row of the first W-01 arm"
+        },
+        {
+          "anchor_sha256": "8a866172438574d37453f423d8dfb943dbe6a4fc617444b52ccacd0f0586d81a",
+          "reason": "make the calibration share a parameter: degeneracy turned out to be a function of the calibration budget (0.0021 collapse share at >=100 calibration rows against 0.2549 at 10-25), and the fraction was not adjustable without editing the port"
+        },
+        {
+          "anchor_sha256": "e98ad9ac7ac9af189b88baebab4695cd11ba229c0dc26f43f7c5099383f01c03",
+          "reason": "reject val_fraction <= 0 or >= 1, because _split_train_val's guard for those values silently substitutes the fitting split for the calibration split"
+        },
+        {
+          "anchor_sha256": "886161f0a9e3042d49bcf162cba025482be48c54cefd636c57f890e6933a144f",
+          "reason": "pass the calibration share through the work-unit signature, like the W-01/W-02 QE parameters"
+        },
+        {
+          "anchor_sha256": "ce0eb90a76d215236d84591eb3d07f590e17fb7f1bf715eedfc3587c16d5e20f",
+          "reason": "the call site takes the fraction instead of hardcoding it; identical behaviour at the default"
+        },
+        {
+          "anchor_sha256": "72913aa5b3bab410b0899a5e660a379ba79ada3883dcc3e1d78fc95c6bb63b21",
+          "reason": "propagate the calibration share to manifest work units"
+        },
+        {
+          "anchor_sha256": "e15683b98811f313d6e549bf03e367e4a907a14fcd5b1cc96de297f71b821d43",
+          "reason": "the single-run path propagates the calibration share too"
+        },
+        {
+          "anchor_sha256": "5e6f50ac1953d95440804e2af8385ba2f6306cdb8be2713e6a5d36746e04bb4d",
+          "reason": "bandwidth selection parameters, default off so the frozen path is untouched"
+        },
+        {
+          "anchor_sha256": "5c5014857a781184abb3be4f5a696cee8bca00e8cfc7be632c18c768fb2b8838",
+          "reason": "CLI for per-unit CV bandwidth selection (cv_mae) and its grid/folds/pool/merge knobs"
+        },
+        {
+          "anchor_sha256": "1d25d7f8228d2dfc12775fe4e2fef642f9424e2a9fea88279d52449c286b8c63",
+          "reason": "import of the new (repo-added, not ported) bandwidth selector"
+        },
+        {
+          "anchor_sha256": "270780be72fca502548f92d864c1453dbc438013a6c1a3892ffd04ec4634e86a",
+          "reason": "thread the knobs through the shallower call site (newline-anchored: without it this literal is a substring of the deeper call site and would match both)"
+        },
+        {
+          "anchor_sha256": "31c0087fdde1ff9651e1d16296792ca1b9571f83e53da6897bd8a614ff63da33",
+          "reason": "thread the knobs through the deeper call site"
+        },
+        {
+          "anchor_sha256": "f99d86d544ed8ff12ba9383d23fbc74f007ebad198e8542e288aeee8ce084979",
+          "reason": "row-level provenance defaults, so the columns exist on rows produced without tuning"
+        },
+        {
+          "anchor_sha256": "a4f663907368fa9ceff499379b0a2ed1991c90d375c3fd3bd87149e9b6bebc4e",
+          "reason": "per-unit CV bandwidth for kdey; the fitted classifier is passed through, never re-fitted"
+        },
+        {
+          "anchor_sha256": "fd19c0d9118c7298ce8f7e6ea1bdfaca5bfa92be355a7d97af51d3aca9d80331",
+          "reason": "record kde_bandwidth/kde_bw_status per row (must come after the rewrite that introduces n_leaves_retained, since that adjacency is created by it)"
+        },
+        {
+          "anchor_sha256": "50ec49f054ddbbe0083758059fca2cb0f5d50b4824cb7ad0a54b131abd63aa89",
+          "reason": "module-level log for design cells the sampler refuses; see the rewrite of the helpers.synthetic_draw call below for why the refusal has to be per unit"
+        },
+        {
+          "anchor_sha256": "23c562751bbc8932e0d1705c085fdcdf18e098a33ab0b179080f218408140512",
+          "reason": "an infeasible design cell is one unit's problem, not its chunk's. Upstream let helpers.synthetic_draw's ValueError escape run_single_unit, so the process died and every unit that shared the chunk produced no rows either: measured on qp_val40_bwapp_2026-11-13, 1,213 failed chunks of <=20 contiguous units cost 24,236 units of which only 1,740 were the infeasible ones -- 22,496 feasible cells were collateral. Replaying one poisoned chunk (qp_new_paired_t0/chunk_0002: 20 units, 3 infeasible) gave exit 1 and 0 rows as upstream; the same 20 minus those 3 gave exit 0 and 17 rows across all 8 datasets. Behaviour for the infeasible cell itself is unchanged (no rows), it just no longer takes its neighbours down, and the skip is recorded rather than inferred from an exit code. `return []` is the idiom this function already uses for an empty draw, two lines below."
+        },
+        {
+          "anchor_sha256": "a7c1e8955f5c2e0bff5ea79f6e2f50742a42d628bfdb20e029365af613c3a543",
+          "reason": "write the refusals to the task's raw-output directory so coverage can be measured from rows plus recorded refusals instead of from an exit code (manifest mode only, which is the mode the fleet wrapper uses; mode 2 keeps its current behaviour)"
+        },
+        {
+          "anchor_sha256": "a66e362bb40fd3aa1714940734202b712a195d04a6b100efb9c9b92c6215f9a4",
+          "reason": "M-01: never constructed, and would raise if it were \u2014 its quantify() calls pruned_tree.get_leaf_indices(), which the production pruner does not define (it exposes apply()).  Locked by tests/unit/test_runner_dead_weights.py"
+        },
+        {
+          "anchor_sha256": "5d216cf5546be9ee50bf82fc2e9d716f507072408ada84c1a0d39442017d20da",
+          "reason": "M-01: the matrix runner's 'hdx' row is quapy HDy; this class and the --hdx-bins/--hdx-grid-size plumbing feeding it have no caller here.  The ensemble runner has its own live copy (A-06), which is why drops are per-file, not global"
+        },
+        {
+          "anchor_sha256": "ff5cb2557202a6780a676aa85144e2fe3363fa570e9d18c509f0c88bb02c8423",
+          "reason": "M-01: its only caller was _FittedHDXEstimator; the live 'hdx' row is quapy HDy.  Dropping it also drops the claim that n_bins/grid_size could ever have mattered here"
+        },
+        {
+          "anchor_sha256": "5f28baa14e2b1f1ad5d6073a9d468a22587a4e91693586f3611b4cea0f53509a",
+          "reason": "M-01: built the histogram model that only the dropped HDX estimator consumed"
+        }
+      ]
+    },
+    {
+      "upstream": "new_experiment/run_tree_matrix_ensemble.py",
+      "ported": "src/leafem/experiment/runner_ensemble.py",
+      "origin": "worktree (untracked, mtime 2026-06-03T17:55:06+00:00)",
+      "sha_in": "883b9b4878564993f9b1a02f06416b7b52fc4275c3da2d1d4e20010bcfb6032a",
+      "sha_out": "bfffb332ee9bc5019c06268a4f7c8c023a41ba257f0388cccb38844b7972bef8",
+      "rewrites": [
+        {
+          "anchor_sha256": "e6066a2e097e3a8943c566e0a355d34b3f6bc198c92b63a6fa6b492e156d79b5",
+          "reason": "drop sys.path bootstrapping (M-03) and the hardcoded output dir; output dir now comes from leafem.config (LEAFEM_RAW_OUT)"
+        },
+        {
+          "anchor_sha256": "4e12326a2c6261bfddd03eaa79ffb84162eb4b2176bc85a45ab815cb6ed67eb9",
+          "reason": "sharding extracted to leafem.experiment.sharding so T-X1 can test it (behaviour identical)"
+        },
+        {
+          "anchor_sha256": "7fde82b4bda7bd94452fd851da9a2961fe3086c6037404f4ae28181553ae7512",
+          "reason": "import for the extracted sharding function"
+        },
+        {
+          "anchor_sha256": "337b45620c706bb52695b2f300d90db343c128c8676589fde68c0fe319ce52b4",
+          "reason": "the ensemble runner hard-coded its output dir; it now comes from leafem.config / LEAFEM_RAW_OUT"
+        },
+        {
+          "anchor_sha256": "7454aea4437bb5356232f382b0ad36a3187ac2c72db22293362cd8fc0d4d157c",
+          "reason": "clean repo layout"
+        },
+        {
+          "anchor_sha256": "12c5c4b0d7c69fa3b629575ac993b6e531614689f8359dae03394dcab8fbde8c",
+          "reason": "cosmetic marker only"
+        }
+      ]
+    },
+    {
+      "upstream": "analysis.py",
+      "ported": "src/leafem/aggregate/analysis.py",
+      "origin": "worktree (untracked, mtime 2026-07-14T17:12:19+00:00)",
+      "sha_in": "2f4454653516f9f83a0ece259b17c92120db2bc13ec04f648594fab68f8f1381",
+      "sha_out": "afe65fe57ccdecf361b8b65e10ae7631c55c5db2298378c3ccd54c2b991abdbb",
+      "rewrites": [
+        {
+          "anchor_sha256": "0dbde3467b4dc57b43e5a588aafc726a049cc43d3068ecb81be6db63e7b9da17",
+          "reason": "packaged imports + headless-safe style load (a style can never change a table)"
+        },
+        {
+          "anchor_sha256": "04d638dee9f7690adbd0657b6fad09def36b123191428fb942b179bec0ef7729",
+          "reason": "headless-safe: no TeX on the cluster (plots only, no numeric effect)"
+        },
+        {
+          "anchor_sha256": "f6c17d93aa44efd00b65b1132f2073e32282df1fd7804db4f81ea02e38c49e3c",
+          "reason": "no hardcoded cluster paths (M-03)"
+        },
+        {
+          "anchor_sha256": "b5cba6838f737a851433a2b99fa7e99ea6e30a8250d1a5ca12450cbbd0283a8e",
+          "reason": "aggregation output dir configurable"
+        },
+        {
+          "anchor_sha256": "b2ce0a350963a620f2d9ef38d7207c2066496b31e9cd0be9ccca938776771ff0",
+          "reason": "no hardcoded cluster paths"
+        },
+        {
+          "anchor_sha256": "685b7f7db313f8790bcd0c758746bb798decfa7cd01a34af2a18f99390b29290",
+          "reason": "same file name, one global output dir"
+        },
+        {
+          "anchor_sha256": "55733caeae1eca22dcf13b4a652bb51fae93de2a4b5b681552724f9737281981",
+          "reason": "same file name, one global output dir"
+        },
+        {
+          "anchor_sha256": "a430c0ada60f15d91380c211ca90d66b2a4df06cd7c33e89fb23b63fddd8dc35",
+          "reason": "same file name, one global output dir"
+        }
+      ]
+    },
+    {
+      "upstream": "schumacher_stats.py",
+      "ported": "src/leafem/aggregate/stats.py",
+      "origin": "worktree (untracked, mtime 2026-06-13T00:25:23+00:00)",
+      "sha_in": "9d335d97cb2f44bc8f3865d3a0b1d4652f4b13702b2e6a0cfdc9aa118c4f78e4",
+      "sha_out": "47e6f44546221d06965839c83c69044ce8651ba23424e9f311073f5ce53ee7cc",
+      "rewrites": []
+    },
+    {
+      "upstream": "create_latex.py",
+      "ported": "src/leafem/aggregate/latex.py",
+      "origin": "worktree (untracked, mtime 2026-06-12T21:05:50+00:00)",
+      "sha_in": "7f56fc1bc6b666e14a7142d0006dba38b7f0349d5df86db96ba853188ab3bd8e",
+      "sha_out": "4be4657a98f484925ed019a8a3a555a1e80eae7375b6f1b7f06945a691570bea",
+      "rewrites": [
+        {
+          "anchor_sha256": "81707eed73287ff3af41f4b67c2051287b0ce73e4a0e0e190fb1443990ac0565",
+          "reason": "no hardcoded absolute paths (M-03); the table input/output now follow the repo config"
+        },
+        {
+          "anchor_sha256": "776f46535def2ec5ffe13bfa3d026ead637634f71d5382652becc741e3eec0de",
+          "reason": "input = the pivot produced by `leafem aggregate` (or a --raw-path replay)"
+        },
+        {
+          "anchor_sha256": "eab52211b514b68868eb2e348df18ffb3769193400827bd1870137a9adc6b336",
+          "reason": "no hardcoded absolute paths"
+        },
+        {
+          "anchor_sha256": "d05f3b3d68afb6dcff6d79253be401c998584f4c6d838c7bd9aee214f5bee921",
+          "reason": "CWD-relative output (M-03) -> results/tables/"
+        }
+      ]
+    },
+    {
+      "upstream": "create_latex_rank.py",
+      "ported": "src/leafem/aggregate/latex_rank.py",
+      "origin": "worktree (untracked, mtime 2026-07-14T20:07:01+00:00)",
+      "sha_in": "2782957c131b19b4b39a9bb24d3d64364e79b37b14f4398c5c2a40f8b2832190",
+      "sha_out": "61184a81cbb59dbe63e8d8e0f05954e7905f0c1f4cad22b22ed31ee0d7ffa055",
+      "rewrites": [
+        {
+          "anchor_sha256": "81707eed73287ff3af41f4b67c2051287b0ce73e4a0e0e190fb1443990ac0565",
+          "reason": "no hardcoded absolute paths (M-03)"
+        },
+        {
+          "anchor_sha256": "776f46535def2ec5ffe13bfa3d026ead637634f71d5382652becc741e3eec0de",
+          "reason": "input = the pivot produced by `leafem aggregate`"
+        },
+        {
+          "anchor_sha256": "eab52211b514b68868eb2e348df18ffb3769193400827bd1870137a9adc6b336",
+          "reason": "no hardcoded absolute paths"
+        },
+        {
+          "anchor_sha256": "f09638b03a3dcd4655359ff2450644c383c785a04abc78cd23ccb0ac6cee1784",
+          "reason": "CWD-relative output (M-03) -> results/tables/"
+        }
+      ]
+    },
+    {
+      "upstream": "new_experiment/impl/tree_variants.py",
+      "ported": "src/leafem/_frozen/tree_variants_head_2385e40.py",
+      "origin": "git:HEAD 2385e40 (committed blob; the working tree differs \u2014 divergent variant)",
+      "sha_in": "c94137372e2d500fa0b6f8ea1985373c418007e31788a330902278fd75b34149",
+      "sha_out": "8717e9aa0a485925533b3518ab63e4f83548c4665ab4640063471b84813eef45",
+      "rewrites": []
+    }
+  ]
+}

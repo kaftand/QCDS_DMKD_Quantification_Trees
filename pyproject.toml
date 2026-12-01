@@ -1,0 +1,63 @@
+[project]
+name = "leafem"
+version = "0.1.0"
+description = "LeafEM paper reproduction (frozen-semantics port of quantification_paper)"
+readme = "README.md"
+requires-python = ">=3.13"
+# Every pin below is the version present in the source repo's `.env` venv at the
+# time the published results were last regenerated (see docs/provenance.md, E-01).
+# The pin set is exhaustive for the import surface used by the pipeline.
+dependencies = [
+    "numpy==2.4.6",
+    "pandas==3.0.3",
+    "scikit-learn==1.8.0",
+    "scipy==1.17.1",
+    "quapy==0.2.0",
+    "abstention==0.1.3.1",
+    "matplotlib==3.10.9",
+    "scienceplots==2.2.1",
+    "seaborn==0.13.2",
+    "statsmodels==0.14.6",
+    "scikit-posthocs==0.14.0",
+    "autorank==1.3.0",
+    "baycomp==1.0.3",
+    "joblib==1.5.3",
+    "tqdm==4.67.3",
+    "ucimlrepo==0.0.7",
+    "xlrd==2.0.2",
+    # Transitive pins, likewise copied from the upstream `.env` freeze (E-01) so that
+    # `uv lock` cannot silently drift the C-extension builds (pillow/contourpy/...).
+    "certifi==2026.5.20",
+    "contourpy==1.3.2",
+    "cycler==0.12.1",
+    "fonttools==4.63.0",
+    "jinja2==3.1.6",
+    "kiwisolver==1.5.0",
+    "markupsafe==3.0.3",
+    "packaging==26.2",
+    "patsy==1.0.2",
+    "pillow==12.2.0",
+    "pyparsing==3.3.2",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "threadpoolctl==3.6.0",
+    "tzdata==2026.2",
+]
+
+[project.scripts]
+leafem = "leafem.cli:main"
+
+[project.optional-dependencies]
+# Test-only; never imported by the pipeline, so it cannot move a number.
+test = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/leafem"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
