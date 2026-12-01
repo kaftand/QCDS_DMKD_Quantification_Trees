@@ -2,7 +2,7 @@
 
 ``leafem.data.helpers.get_xy`` is the runner's loader and it is a frozen port: it looks datasets up
 in ``leafem.config.DATASET_INDEX``, which is ``data/data_index.csv``, which is the paper's registry
-and is parity-locked against upstream (``tests/unit/test_port_and_config_parity.py``).
+and is parity-locked against the source study's own index by ``scripts/gen_configs.py --check``.
 
 Those three facts collide with adding datasets, and the collision is worth stating because the
 first attempt here got it wrong: appending the quapy collections to ``data/data_index.csv`` made

@@ -10,7 +10,7 @@ What runs, in order, and what each stage leaves behind:
 
   env          interpreter and package versions against pyproject.toml's pins (a drift note, not a gate)
   data         (--from-datasets) run data/<dataset>/prep.py and check sha256 against the registry
-  arms         (--from-datasets) re-run the eight experiment arms from cluster/ + scripts/ (CPU-days, SLURM)
+  arms         (--from-datasets) re-run the eight experiment arms (CPU-days on a cluster; scripts/protocol.py prints the exact command for any one of them)
   cells        scripts/build_merged_paper_tables.py -- the recipe (60/40 split, min-calibration 5, own-tree
                exclusion, per-experiment KDEy bandwidth) reduced to one mean-absolute-error cell per
                dataset x tree x algorithm, plus the Friedman/Nemenyi values of the combined tables
@@ -392,10 +392,13 @@ def main() -> int:
     if args.from_datasets:
         log("--from-datasets: the dataset fetch and the eight experiment arms are cluster-scale work.")
         log("   datasets:  data/<dataset>/prep.py per collection, checked against results/data_checksums.sha256")
-        log("   arms:      cluster/run_arm_fleet.sh and scripts/run_quapy023_arms.py, one command per arm")
+        log("   arms:      python scripts/protocol.py command --arm <name> prints the exact argv and")
+        log("              environment of one arm; scripts/run_quapy023_arms.py is the launcher the")
+        log("              four QuaPy-0.2.3 arms used, and it can print its own command line.")
         log("              recorded verbatim in results/raw/<arm>/OWNER and run_manifest.json['argv'].")
         log("   Then re-run this script without the flag to rebuild the presentation layer on top.")
-        raise SystemExit("refusing to submit a multi-day fleet from here; see cluster/run_arm_fleet.sh")
+        raise SystemExit("refusing to submit a multi-day fleet from here; print one arm's command\n"
+                         "       with:  python scripts/protocol.py command --arm <name>")
 
     chosen = STAGES if not args.stage else [
         (n, f) for n, f in STAGES if n in [s.strip() for s in args.stage.split(",")]]

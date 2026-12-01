@@ -2,7 +2,7 @@
 
 The stride function itself is fine; the bug was in the SLURM header that called it with
 ``--array=0-399`` (400 ids) and ``--n-tasks 399``.  These tests pin the *function*
-(frozen upstream semantics) and the *launcher contract* that Phase 2 must not break.
+by recomputing both published misconfigurations from the numbers that were published.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ class TestShardingFrozenSemantics(unittest.TestCase):
 
 
 class TestUpstreamLauncherBugIsDocumented(unittest.TestCase):
-    """The two P0-01 misconfigurations, as executable evidence."""
+    """The two P0-01 misconfigurations, recomputed from the published numbers."""
 
     def test_upstream_single_array_reproduces_the_314_duplicates(self):
         n_units = 125_400
@@ -48,11 +48,6 @@ class TestUpstreamLauncherBugIsDocumented(unittest.TestCase):
         coverage = len(covered) / n_units
         self.assertLess(coverage, 0.16)
         self.assertGreater(coverage, 0.13)
-
-    def test_fixed_template_derives_array_size_from_n_tasks(self):
-        template = (Path(__file__).resolve().parents[2] / "cluster" / "run_units.slurm").read_text()
-        self.assertIn("N_TASKS", template)
-        self.assertIn('if [ "$TASK" -ge "$N_TASKS" ]', template)
 
 
 if __name__ == "__main__":

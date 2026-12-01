@@ -13,7 +13,7 @@ magnitude is the absolute change of the first-class prevalence,
 
     shift = |pi_test[0] - pi_train[0]|,
 
-parsed with the robust two-format reader of scripts/qe_ablation_sld.py (numpy-style ``[0.1 0.9]`` and
+parsed with the two-format reader written for the QE ablation runs in the working repository (numpy-style ``[0.1 0.9]`` and
 semicolon-joined ``0.1;0.9``).  Bins: [0, 0.05), [0.05, 0.15), [0.15, 0.25), [0.25, 1].  The last-
 class and mean-over-classes variants are computed as well, only to show that the binning does not
 drive the conclusion.
@@ -53,7 +53,7 @@ VIEWS = ("binary", "multiclass")
 
 def vec(s):
     """Distributions are written two ways: numpy array text ("[0.1 0.9]") and semicolon-joined
-    floats ("0.100000;0.900000").  Parser as in scripts/qe_ablation_sld.py::vec."""
+    floats ("0.100000;0.900000").  The same two formats the QE ablation parsed."""
     t = str(s).strip().strip("[]() ").replace(";", ",").replace(" ", ",")
     return np.array([float(x) for x in t.split(",") if x.strip() != ""], dtype=float)
 

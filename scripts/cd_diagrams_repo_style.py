@@ -3,7 +3,7 @@
 House style, kept
 -----------------
 The published diagrams were drawn by autorank's ``cd_diagram`` as patched inside the read-only
-upstream environment (scripts/cd_diagrams_paper_style.py documents that route: two-tone
+upstream environment (the paper-style renderer this file replaces documents that route: two-tone
 "Tree|Algorithm" labels, serif face, and the axis labelled every second rank instead of every
 rank).  This session may not open that tree, so the same four behaviours are implemented here on
 top of the *unpatched* autorank shipped in .venv — the geometry (rank positions, ticks, CD bar,
@@ -16,7 +16,7 @@ no-significance bars, label pitch) is taken from that function unchanged, and on
     how it was recovered from the figures the repository already ships;
   * a serif face;
   * no title text inside the image: the critical difference, k and N belong in the caption
-    (same decision as cd_diagrams_paper_style.py, and cd_values.csv still carries them per label).
+    (the same decision the paper-style renderer made, and cd_values.csv still carries them per label).
 
 The critical difference is read from the manifest scripts/build_figure_cells_ms_edy.py wrote —
 the same tabulated q-values the captions quote — and re-checked against

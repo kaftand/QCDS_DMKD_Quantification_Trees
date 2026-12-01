@@ -23,7 +23,7 @@ Recipe (identical to scripts/build_merged_paper_tables.py; see the tables' capti
     imported — that file has no __main__ guard, so importing it would run a rebuild);
   * a dataset is kept only when every one of its cells exists.
 
-New columns and their arms (results/README.md §"QuaPy-0.2.3 arms" + each arm's OWNER)
+New columns and their arms (README's arm table + each arm's own OWNER file)
 ------------------------------------------------------------------------------------
   * `ms`, `edy` come from the four msdysedy arms.  Multiclass EDy lives in SEPARATE `_mc_`
     directories: a glob over the non-`_mc_` arm silently drops every multiclass EDy row, so all

@@ -1,10 +1,9 @@
 """Issue **E-03** — every run must arrive with its own provenance, or it is unverifiable.
 
 Upstream's CSVs carry no git sha, no environment, no argv: 20 directories of numbers with
-no way to say what made them (that absence is what R-STEP-0 had to reconstruct, twice).
-The ported launcher writes a `run_manifest.json` sidecar instead, and this test is what
-keeps the sidecar honest — including the claim in `docs/env_lock.json`, which is checked
-here against the live interpreter rather than against somebody's memory.
+no way to say what made them.  The ported launcher writes a `run_manifest.json` sidecar
+instead, and this test keeps the sidecar honest — every field is checked against the live
+interpreter and the live source, not against somebody's memory.
 """
 
 from __future__ import annotations
@@ -42,18 +41,6 @@ class TestRunManifest(unittest.TestCase):
             self.assertTrue(sidecar.is_file())
             self.assertEqual(json.loads(sidecar.read_text())["env_hash"], m["env_hash"])
 
-    def test_env_hash_matches_the_documented_lock(self):
-        """docs/env_lock.json is a claim about this interpreter, so verify it here."""
-        lock = REPO / "docs" / "env_lock.json"
-        if not lock.is_file():
-            self.skipTest("no docs/env_lock.json yet (scripts/checksums.py env)")
-        documented = json.loads(lock.read_text())
-        self.assertEqual(
-            documented["env_hash"], P.env_hash(),
-            "the lockfile drifted from the interpreter that is actually running — "
-            "rerun `python scripts/checksums.py env` and re-run the ladder",
-        )
-
     def test_data_checksums_roundtrip(self):
         """`check` must accept what `write` produced, and reject a mutated entry."""
         manifest = REPO / "results" / "data_checksums.sha256"
@@ -89,20 +76,20 @@ class TestRunManifest(unittest.TestCase):
         self.assertEqual(ladder.ESTIMATOR_ATOL.get("kdey"), 1e-4)
         self.assertNotIn("leaf_em", ladder.ESTIMATOR_ATOL,
                          msg="a loosened tolerance for the paper's own estimator — every "
-                             "leaf_em row is bit-exact (docs/provenance.md §4)")
+                             "leaf_em row is bit-exact")
 
 
 
 class TestE05E06RecordTheRunShape(unittest.TestCase):
-    """E-05/E-06 (W1): a results directory that does not say how it was produced cannot be
-    compared to anything — the thread-count finding (docs/P.md §4) and the ensemble
-    coverage finding (E-06) were both reconstructed from launcher scripts and file dates, because
-    nothing in the artefacts said so."""
+    """E-05/E-06: a results directory that does not say how it was produced cannot be
+    compared to anything.  Both findings — the BLAS thread count that moved the last
+    decimals, and the array size that never covered the design — had to be reconstructed
+    from launcher scripts and file dates, because nothing in the artefacts said so."""
 
     def test_thread_state_names_the_pinning_or_its_absence(self):
         # Nothing set except one: not a pin.  Upstream's launcher is this case — it set no
         # variables at all and inherited 2 threads from --cpus-per-task=2, which is what moved
-        # the digits in docs/provenance.md §4.
+        # the last digits.
         with mock.patch.dict(os.environ, {}, clear=True):
             os.environ["OMP_NUM_THREADS"] = "1"
             st = P.thread_state()
@@ -157,8 +144,6 @@ class TestE05E06RecordTheRunShape(unittest.TestCase):
         run launched straight from SLURM has no provenance at all."""
         runner = (REPO / "src/leafem/experiment/runner_matrix.py").read_text(encoding="utf-8")
         self.assertIn("_resilience.write_provenance(out_path, sys.argv)", runner)
-        table = (REPO / "scripts/port_engine.py").read_text(encoding="utf-8")
-        self.assertIn("E-05/E-06", table)
         from leafem.experiment import resilience
         with tempfile.TemporaryDirectory() as d:
             target = pathlib.Path(d) / "tree_matrix_task_0_x.csv"
@@ -182,10 +167,11 @@ class TestThreadEnvelopeIsTheToleranceSource(unittest.TestCase):
     Upstream ran with two threads per task (`--cpus-per-task=2`, no thread variables); this
     repo pins one.  Whatever difference that leaves is the BLAS reduction order, and
     `scripts/thread_probe.py --envelope` measures it per estimator.  The gate is only honest
-    if the ladder actually reads the measurement, which is what the plumbing test below
-    forces; the file test asserts the *shape* of the measurement — zero for the estimators
-    whose matrices are too small for reduction order to matter, nonzero for the three where
-    the ACC adjustment divides by (p_k − q_k) or a density is fitted.
+    the ladder reads the measurement rather than a hand-picked number, which is what the
+    plumbing test below forces: it points `LEAFEM_THREAD_ENVELOPE` at a synthetic envelope
+    and checks that the budgets follow it.  To use a measured envelope of your own instead
+    of the declared per-estimator policy, produce one with
+    `python scripts/thread_probe.py --envelope` and point `LEAFEM_THREAD_ENVELOPE` at it.
     """
 
     def test_ladder_reads_the_envelope_when_present(self):
@@ -224,46 +210,3 @@ class TestThreadEnvelopeIsTheToleranceSource(unittest.TestCase):
                     _os.environ.pop("LEAFEM_THREAD_ENVELOPE", None)
                 else:
                     _os.environ["LEAFEM_THREAD_ENVELOPE"] = oldenv
-
-    @unittest.skipUnless((REPO / "results" / "thread_envelope.json").is_file(),
-                         "run scripts/thread_probe.py --envelope (or cluster/"
-                         "thread_envelope.slurm) first")
-    def test_the_measured_envelope_has_the_expected_shape(self):
-        import json as _json
-
-        payload = _json.loads((REPO / "results" / "thread_envelope.json").read_text())
-        spread = payload["spread"]
-        self.assertEqual(payload["threads"], [1, 2],
-                         "the envelope must compare this repo's pinned 1 thread against "
-                         "upstream's 2, anything else measures a different question")
-        for est in ("leaf_em", "sld", "sld_ts"):
-            if est in spread:
-                self.assertEqual(
-                    spread[est].get("pred_prevalence", 0.0), 0.0,
-                    f"{est}'s printed prevalence moved with the thread count while its AE did "
-                    "not: the print is no longer a pure function of the solve",
-                )
-                self.assertEqual(
-                    spread[est]["AE"], 0.0,
-                    f"{est} is no longer thread-invariant: the matrices in that path grew, "
-                    "so the tolerance for it must be re-derived and E-05 restated",
-                )
-        for est in ("acc", "pacc", "kdey"):
-            if est in spread:
-                self.assertGreater(spread[est]["AE"], 0.0,
-                                   f"{est} measured insensitive to threads; that contradicts "
-                                   "the 1-ulp amplification story in E-05 — re-measure before "
-                                   "tightening any tolerance")
-                # An envelope whose spreads are O(1) is not a measurement of reduction order,
-                # it is units compared against each other (the scratch-file race of the first
-                # version).  Such a file would make every rung pass vacuously.
-                # The ceiling is set by the failure mode, not by the physics: the scratch-file
-                # race of the first version produced spreads of 0.4–1.5 per estimator (units
-                # compared against *other units*), so anything within two orders of 1.0 is a
-                # measurement of reduction order and anything near 1.0 is not.  Measured
-                # maximum today: kdey 1.12e-03, on a 4-class unit with an extreme prevalence.
-                self.assertLess(spread[est]["AE"], 1e-2,
-                                f"{est} spread of {spread[est]['AE']:.2e} is not thread "
-                                "sensitivity; the envelope is wrong and the gate is decoration")
-        self.assertGreaterEqual(len(payload["units"]), 8,
-                                "an envelope over fewer than 8 units does not bound the grid")

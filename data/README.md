@@ -15,7 +15,7 @@ negotiable and is not documented in a docstring:
 
 | file | rows | status |
 |---|---|---|
-| `data_index.csv` | 57 (40 binary, 17 multiclass) | the paper's registry: parity-locked against upstream, byte-compared in `test_port_and_config_parity.py` |
+| `data_index.csv` | 57 (40 binary, 17 multiclass) | the paper's registry: parity-locked against the source study's `data_index.csv`, regenerated and byte-compared by `scripts/gen_configs.py --check` |
 | `data_index_quapy.csv` | 50 | the arrivals (54 ingested, 4 removed as overlapping); same columns; read by `leafem.data.quapy_collections`, not by the frozen loader |
 
 The first version of the ingest appended the arrivals to `data_index.csv`. That is the wrong file to

@@ -4,7 +4,7 @@ Phase-1 exit criteria (plan §2) require an archived lockfile + env hash + data
 checksums, and plan §4 decision 3 requires every result row to be attributable.  Frozen
 rows cannot carry new columns (that would change the schema the published pivots were
 built from), so the attribution goes into a **sidecar** ``run_manifest.json`` written
-next to the CSVs of every run started from this repo — see ``results/registry.toml``.
+next to the CSVs of every run started from this repo.
 """
 
 from __future__ import annotations
@@ -154,10 +154,11 @@ THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
 def thread_state() -> dict:
     """E-05: how many BLAS/OpenMP threads this process was told to use.
 
-    Not academic — docs/provenance.md §4 shows the distance between our digits and upstream's
-    *equals* the measured thread spread of our own code, per estimator, because upstream's
-    launcher asked for 2 cpus/task and set no thread variables while `cluster/env.sh` pins 1.
-    A results directory that does not say which it was cannot be compared to anything.
+    Not academic: the distance between our digits and the source study's *equals* the measured
+    thread spread of our own code, per estimator, because its launcher asked for 2 cpus/task
+    and set no thread variables while a reproduction run pins one (``OMP_NUM_THREADS=1
+    OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1``).  A results directory that does not say which
+    it was cannot be compared to anything.
     """
     state = {v.lower(): os.environ.get(v) for v in THREAD_VARS}
     state["slurm_cpus_per_task"] = os.environ.get("SLURM_CPUS_PER_TASK")
@@ -225,7 +226,8 @@ def run_manifest(
         "runner_version": "paper-frozen",
         # Phase 2: which issue fixes were switched on.  "none" == byte-identical to the
         # paper-frozen baseline; anything else means the numbers in these CSVs are NOT the
-        # paper's and must not be compared to them without reading docs/phase2.md.
+        # paper's and must not be compared to them; `python -m leafem.fixes` says what each
+        # switch would have changed.
         "fixes": _fix_label(),
         "threads": thread_state(),          # E-05
         "array": array_state(argv),         # E-06 / P0-01

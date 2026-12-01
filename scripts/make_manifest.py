@@ -3,7 +3,7 @@
 
 The published run asked for 400 array ids over a 125,400-unit design and the ensemble asked for
 4,000 over 30,000 tasks, so nobody could state what fraction of the design actually ran.  Fixing
-the launcher (``cluster/run_units.slurm``) is only half of it: a shard can only be proven to
+fixing the launcher's array arithmetic is only half of it: a shard can only be proven to
 cover a design that exists as a file.  This writes that file.
 
 The enumeration is *the design*, not a sample — and it is written from the same objects the

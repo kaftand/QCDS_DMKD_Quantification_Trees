@@ -2,21 +2,22 @@
 
 Why this exists
 ---------------
-Commit 982dc13 shipped `reproduce_paper_tables.md_table` with a separator row one
+A shipped table generator once emitted a separator row one
 cell shorter than its header: `"|---" + "---|" * (6 + has_p)` fuses the leading
 `|---` with the first repetition, so it emits `6 + has_p` dash groups under a
 `7 + has_p`-column header.  Nothing about the numbers was wrong — but in
 GitHub-flavoured markdown a table whose delimiter row does not have exactly as
 many cells as the header row is **not a table at all**: cmark-gfm, markdown-it
 and GitHub itself fall back to a paragraph, so all eighteen ranking tables in
-`results/paper_tables_replicated.md` rendered as one wall of text.  pandoc is
+the report rendered as one wall of text.  pandoc is
 looser and silently drops the trailing column instead, which is a worse failure
 because it looks like it worked.
 
 A broken separator moves no number, so every numeric assertion in this repo
-passes over it.  The emitted *markdown* therefore gets checked too: each
-generator calls :func:`assert_markdown_tables` on the text before writing, and
-`scripts/ci.sh` re-checks the committed reports.
+passes over it.  The emitted *markdown* therefore gets checked too: every
+generator here that writes a table calls :func:`assert_markdown_tables` on the text before
+writing it, and `ci.sh` re-checks each markdown file that ships with this release, so the
+defect above cannot come back unnoticed.
 
 The rules (per table block; all enforced, all loud)
 ---------------------------------------------------

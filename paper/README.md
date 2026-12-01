@@ -8,7 +8,7 @@ against the paper's own arithmetic rather than against a person's typing.
 
 | file | what it is |
 |---|---|
-| `tables/source_ae_binary.tex` | Table 1 body rows, copied out of the LaTeX including `\textbf`/`\textit` markup |
+| `tables/source_ae_binary.tex` | Table 1 body rows, copied out of the LaTeX source with its bold and italic spans intact (the macros are visible in the file) |
 | `tables/source_ae_multiclass.tex` | Table 2 body rows, same |
 | `tables/ae_binary.csv`, `tables/ae_multiclass.csv` | generated: one row per (dataset, tree, estimator) with the printed AE and the two printed mean-rank rows |
 | `../scripts/paper_tables.py` | parser, the filter recipe, the rank recomputation, the Nemenyi formula, and the checker |
@@ -63,11 +63,19 @@ The pairing that looks natural is the wrong one, so it is positional and asserte
 ## Checking a run against the paper
 
 ```bash
-python scripts/paper_tables.py extract                 # source .tex -> tables/ae_*.csv
-python scripts/paper_tables.py check-all --raw-dir results/raw/L4_full_2026-10-16
+python scripts/paper_tables.py extract        # source .tex -> tables/ae_*.csv
+python scripts/paper_tables.py check-all --raw-dir ../quantification_paper/results/raw
 ```
 
-writes `results/paper_check_binary.json` / `results/paper_check_multiclass.json`: per-cell
+`--raw-dir` has no default, deliberately.  The printed cells can only be checked against a
+**full-design** run on the runner's own defaults — all four trees, min-calibration 0 present in
+the rows, fixed KDEy bandwidth — and none of the eight arms under `results/raw/` is one: they
+run the 60/40 recipe at min-calibration 5, which is what our own tables are built from.
+Pointed at a shipped arm the command reports ~6% of cells inside tolerance, which is the recipe
+difference and not a transcription error.  The source study's `results/raw` is the directory
+that answers the question, which is why it is required rather than assumed.
+
+Writing the check produces `results/paper_check_binary.json` / `results/paper_check_multiclass.json`: per-cell
 `|recomputed − printed|`, the worst cell, cells the run is missing, the recomputed mean-rank rows,
 the recomputed degenerate-trial rates, and the recomputed Nemenyi critical differences.
 
@@ -169,9 +177,11 @@ it is filed beside.
 
 ## Claim by claim, recomputed from this checkout's own run
 
-Same rows, correct filter ([tests/integration/test_paper_claims.py](../tests/integration/test_paper_claims.py)
-asserts each number; the ledger deliberately keeps the entries that were *wrong the first time*,
-with the reading that produced the wrong answer, so the mistake cannot come back as a finding):
+Same rows, correct filter.  Every line below is recomputed by
+[test_paper_tables.py](../tests/unit/test_paper_tables.py) — the ranks, the critical differences, the
+degenerate-trial rates — from the cells in this directory; the ledger deliberately keeps the entries
+that were *wrong the first time*, with the reading that produced the wrong answer, so the mistake
+cannot come back as a finding:
 
 | claim | printed | recomputed | verdict |
 |---|---|---|---|

@@ -5,9 +5,9 @@ Why this exists
 DyS (``quapy.method.aggregative.DyS``) histograms the positive-class posteriors of the frozen
 pruned tree at a single resolution, ``n_bins``.  Nothing in this repo chooses that number: quapy's
 constructor default is 8, every landed ``dys`` row was built without ever passing ``n_bins``
-(verified cell-by-cell in ``results/_scratch/bins_tuning_2026-11-30/DESIGN.md`` s.1.5), and the
-``LEAFEM_N_BINS=10`` in ``scripts/run_quapy023_big.sh`` is read by no code in this repo or in
-quapy.  So the published-adjacent DyS column has an unselected hyperparameter, while its sibling
+(verified cell by cell over the landed rows when the grid below was cut), and the
+``LEAFEM_N_BINS=10`` exported by the QuaPy-0.2.3 submission script is read by no code in this
+repo or in quapy.  So the published-adjacent DyS column has an unselected hyperparameter, while its sibling
 KDEy column has a per-cell selected one.  This module gives DyS the selection KDEy has.
 
 HDy is deliberately NOT here.  ``quapy`` HDy hardcodes ``bins = np.linspace(10,110,11)`` and
@@ -76,8 +76,8 @@ def _octave_grid(lo: int, hi: int) -> tuple:
 # 2 .. 256, fifteen rungs (2,3,4,6,8,11,16,23,32,45,64,91,128,181,256).  `_octave_grid` steps by
 # sqrt(2) and 256*sqrt(2) = 362.04 > 362, so the top rung is 256 and NOT 362 — stated because the
 # rung list is what matters and a reader who computes 2*sqrt(2)^k will get 362 as the sixteenth step.
-# The measurements behind these two numbers are in results/_scratch/dys_binsel_2026-11-30/REPORT.md;
-# short form:
+# The measurements behind these two numbers came from a DyS bin-selection arm run over this
+# design, whose rows are not part of this deposit; short form:
 #   * the lower end 2 is the DyS paper's own floor (Maletzke et al., AAAI 2019 sweeps n_bins 2..110);
 #   * 72.6% of benchmark binary cells have <= 10 retained leaves, so a ladder starting at 10 (quapy's
 #     HDy rungs, and the whole useful part of DyS's own published sweep) is inert on most of the design;

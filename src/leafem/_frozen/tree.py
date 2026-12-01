@@ -1,6 +1,6 @@
 # -- frozen port -------------------------------------------------------------------
 # Ported from upstream `new_experiment/impl/tree.py` of `quantification_paper` (read-only source tree) for
-# the Phase-1 `paper-frozen` baseline of REPRODUCTION_PLAN.md.  This file is generated
+# this reproduction's `paper-frozen` baseline.  This file is generated
 # by scripts/port_engine.py: upstream text + ONLY the declared rewrites of that script.
 # Source: worktree (== HEAD, mtime 2026-06-13T06:07:10+00:00)
 # Upstream sha256: cb935596bb181a358dbc2595e104b82131aa98626816a9890b9958d3929f4e1f

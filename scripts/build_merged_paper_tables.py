@@ -23,8 +23,8 @@ scripts/paper_tables.py rather than reinvented:
   * HDy is a two-class method: it is absent from the multiclass view entirely, which is why that table
     has 7 algorithm columns and this one has 9.
   * A cell averages the trials that exist for it -- no imputation. The uniform-prior imputation is a
-    separate analysis (scripts/imputed_field_stats.py) and is deliberately NOT used in a table whose
-    purpose is to be compared with the published one.
+    separate analysis, run over these same cells in the working repository, and is deliberately NOT
+    used in a table whose purpose is to be compared with the published one.
   * A dataset is shown only if all of its cells exist; anything dropped is reported.
 
 Row labels come from scripts/paper_tables.py's positional map: labels such as `bike` and `conc` appear in
@@ -75,11 +75,12 @@ ARMS = {("paper", "fixed"): "paper_val40_2026-11-12", ("paper", "tuned"): "paper
 # two loaded matrices are identical in the same row order (max per-entry difference 2.44e-05, i.e. the
 # float64-vs-float32 storage cast), with the same target and the same positive class `M` (212 rows); the
 # D=31-vs-D=30 in the registry is a column-counting convention (paper counts the target, arrivals do not),
-# not a retained identifier column.  Evidence, ladder and the assertion harness:
-#   scripts/check_dataset_duplicates.py  ->  results/_scratch/dataset_duplicates.md (sec. 2, sec. 6).
+# not a retained identifier column.  Evidence: the two collections' own matrices, compared
+# column by column in the working repository -- the feature sets are the same set under the two
+# counting conventions.
 # Decision (user, 2026-11-29): keep the source-study copy `bc-cat`, drop the re-fetch.  `contra`/`cmc` and
-# the wine-quality trio are deliberately NOT listed here -- see dataset_duplicates.md sec. 3/4/7 for why the
-# user kept those; nothing else in this repo removes a row, and no other script should.
+# the wine-quality trio are deliberately NOT listed here: the same comparison says they are
+# different collections.  Nothing else in this repo removes a row, and no other script should.
 # The multiclass view has no duplicate to drop and build_cells asserts that it stays untouched.
 EXCLUDED_DATASETS = {
     "binary": {("quapy", "qp_wdbc"): "wdbc"},
@@ -193,9 +194,9 @@ def build_cells(fam, view):
         wide = wide.drop(index=dropped)
         print(f"  [{fam}/{view}] duplicate exclusion: dropped {len(dropped)} row(s) "
               f"{[(d, inv[d]) for d in dropped]} "
-              f"(see EXCLUDED_DATASETS / results/_scratch/dataset_duplicates.md)")
+              f"(see EXCLUDED_DATASETS and the duplicate-collection note in this file's header)")
     elif view == "binary" and not EXCLUDED_DATASETS["binary"]:
-        # Only scripts/check_dataset_duplicates.py empties the list, for one call, to recompute the
+        # Only the duplicate-collection audit empties the list, for one call, to recompute the
         # before-state of its impact table.  main() still asserts wdbc out of the merged frame, so an
         # emptied list can never reach a paper table by accident.
         print(f"  [{fam}/{view}] NOTE: EXCLUDED_DATASETS['binary'] is empty — recomputing the pre-dedup "
@@ -316,7 +317,7 @@ def main():
         "EXCLUDED_DATASETS must state both views, so 'no multiclass dedup' is written down and not implied"
     assert not EXCLUDED_DATASETS["multiclass"], (
         "the multiclass view has no known duplicate collection; adding one needs the matrix-level "
-        "evidence of scripts/check_dataset_duplicates.py, not a name that looks alike")
+        "evidence of a column-by-column comparison of the two collections, not a name that looks alike")
     # Audited row populations.  Binary is 40 paper + 26 arrivals after the one documented dedup (it was
     # 40 + 27 while the WDBC collection was counted twice); multiclass is untouched at 17 + 9.  These are
     # the N's every downstream CD, caption and diagram is derived from, so a leak of the exclusion into

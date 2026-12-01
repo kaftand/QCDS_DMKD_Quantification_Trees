@@ -91,8 +91,9 @@ class TestPinnedVersions(unittest.TestCase):
         self.assertEqual(
             sys.version_info[:2],
             (3, 13),
-            "the published rows came from CPython 3.13 (upstream .env); re-baseline "
-            "docs/provenance.md before accepting a different interpreter",
+            "the published rows came from CPython 3.13; re-baseline the pin set in "
+            "pyproject.toml and requirements.lock.txt before accepting a "
+            "different interpreter",
         )
 
 

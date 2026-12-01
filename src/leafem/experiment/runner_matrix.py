@@ -1,10 +1,10 @@
 # -- frozen port -------------------------------------------------------------------
 # Ported from upstream `new_experiment/run_tree_matrix.py` of `quantification_paper` (read-only source tree) for
-# the Phase-1 `paper-frozen` baseline of REPRODUCTION_PLAN.md.  This file is generated
+# this reproduction's `paper-frozen` baseline.  This file is generated
 # by scripts/port_engine.py: upstream text + ONLY the declared rewrites of that script.
 # Source: worktree (modified vs HEAD, mtime 2026-06-13T06:31:24+00:00)
 # Upstream sha256: 78ed2f453dbafbcf833aae16a6178462c809edf6f92a43161906e891168de00b
-# Ported   sha256: 0d7de23a7b28858accd6744a9149d71f69bf18e86010d21a6c980521d09731a8
+# Ported   sha256: d1e1045c9a35a0358ade1746aa9d69e5dd50f72d0b556cf10d6a27d6559c67e9
 # Do not hand-edit; extend REWRITES in scripts/port_engine.py instead.
 # -----------------------------------------------------------------------------------
 import argparse
@@ -1047,7 +1047,7 @@ def run_single_unit(
 # Main
 # =============================================================================
 
-# ---- Phase 2 W1 seams: P1-02 / P1-03 (docs/phase2.md) -----------------------------
+# ---- Phase 2 W1 seams: P1-02 / P1-03 (see leafem.fixes) -----------------------------
 # Upstream's task loop accumulates every unit's rows and writes one CSV after the loop, so a
 # raise in the last unit discards all completed work (P1-03) and a SLURM cancel discards
 # whatever had not been written yet (P1-02).  Both are switches: with LEAFEM_FIXES unset,

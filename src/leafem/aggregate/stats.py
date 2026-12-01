@@ -1,6 +1,6 @@
 # -- frozen port -------------------------------------------------------------------
 # Ported from upstream `schumacher_stats.py` of `quantification_paper` (read-only source tree) for
-# the Phase-1 `paper-frozen` baseline of REPRODUCTION_PLAN.md.  This file is generated
+# this reproduction's `paper-frozen` baseline.  This file is generated
 # by scripts/port_engine.py: upstream text + ONLY the declared rewrites of that script.
 # Source: worktree (untracked, mtime 2026-06-13T00:25:23+00:00)
 # Upstream sha256: 9d335d97cb2f44bc8f3865d3a0b1d4652f4b13702b2e6a0cfdc9aa118c4f78e4

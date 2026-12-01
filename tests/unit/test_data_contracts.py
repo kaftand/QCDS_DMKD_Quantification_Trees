@@ -1,4 +1,4 @@
-"""T-X3 — the dataset sampler's asymmetry, and what it did to the published rows.
+"""The dataset sampler's asymmetry, and what it does to the published rows.
 
 ``synthetic_draw`` builds each unit: how many samples per class in train, how many in test,
 then the index lists.  Its two guards are not symmetric, and this repo's reproduction of
@@ -11,30 +11,23 @@ the paper's *test prevalences* depends on knowing that:
 
 Every extreme-prevalence row in the published tables (``[0.99, 0.01]``, ``[0.95, 0.05]``,
 ``[1.0, 0.0]``) therefore means "whatever survived truncation on that dataset", not the
-distribution its column header names.  Freezing this is not an excuse for it: errata
-**P1-02** owns the fix, and a Phase-2 PR that changes truncation to rounding changes which
-units exist at all.
+distribution its column header names.  Freezing this is not an excuse for it: issue **P1-02**
+owns the fix, and a change from truncation to rounding would change which units exist at
+all — which is why it is frozen rather than corrected here.
 """
 
 from __future__ import annotations
 
-import glob
-import os
 import sys
 import unittest
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 from leafem.data.helpers import get_draw_size, synthetic_draw  # noqa: E402
-
-UPSTREAM_RAW = os.environ.get(
-    "LEAFEM_RAW_DIR", str(REPO.parent / "quantification_paper" / "results" / "raw_2026-06-05")
-)
 
 
 def two_class_toy(n_per_class=50):
@@ -103,56 +96,6 @@ class TestTX3SyntheticDraw(unittest.TestCase):
         self.assertFalse(np.array_equal(a[1], c[1]),
                          msg="different seed must give a different draw, or the seed is not "
                              "reaching the sampler (R-STEP-4 depends on this)")
-
-    @unittest.skipUnless(Path(UPSTREAM_RAW).is_dir(), "canonical raw dir not mounted")
-    def test_the_asymmetry_is_visible_in_the_published_rows(self):
-        """Not a hypothetical: the canonical directory contains the consequence.
-
-        Two kinds of zero in a published ``true_prevalence`` must be told apart:
-
-        * **designed** — the test distribution itself has a 0.0 component
-          (``[1. 0.]``, ``[0.  0.05 0.95]``, ``[0.2  0.  0.  0.8]`` …); the class is
-          supposed to be absent, and the row means what it says;
-        * **truncated** — the distribution has no zero (``[0.99 0.01]``) and the unit still
-          came out with ``0.000000`` for a class.  Those rows are the sampler's asymmetry
-          reaching the tables: the AE of a two-class unit whose test set is one class is a
-          different quantity from the one its column header names.
-
-        Measured over a 60-file sample of ``raw_2026-06-05`` (deduplicated to one row per
-        dataset × test distribution): every binary distribution is clean except
-        ``[0.99 0.01]``, which contributes truncated rows at roughly 2.5% — small, nonzero,
-        and included in the published means.
-        """
-        files = sorted(glob.glob(str(Path(UPSTREAM_RAW) / "tree_matrix_task_*.csv")))[:60]
-        self.assertTrue(files, "no tree_matrix_*.csv under the anchor dir")
-        d = pd.concat(
-            [pd.read_csv(f, usecols=["dataset", "test_distribution", "true_prevalence"])
-             for f in files],
-            ignore_index=True,
-        ).drop_duplicates(subset=["dataset", "test_distribution"])
-
-        # "[0.   0.05 0.95]" -> True when the design itself puts zero mass on a class
-        designed = d["test_distribution"].astype(str).apply(
-            lambda s: any(abs(float(x)) < 1e-12 for x in s.strip("[]").split())
-        )
-        tp = d["true_prevalence"].astype(str).str.split(";", expand=True).astype(float)
-        degenerate = (tp == 0.0).any(axis=1)
-
-        truncated = d[degenerate & ~designed]
-        share = len(truncated) / max(int((~designed).sum()), 1)
-        self.assertGreater(len(truncated), 0,
-                           "no truncated unit found; if synthetic_draw now rounds instead of "
-                           "truncating, P1-02 is fixed and this test, docs/errata.md and the "
-                           "extreme-distribution rows of every table need revisiting")
-        self.assertLess(share, 0.05,
-                        f"{len(truncated)}/{int((~designed).sum())} non-designed rows are "
-                        f"degenerate ({share:.1%}) — far above the measured ~2.5%; check the "
-                        "provenance audit before trusting these tables")
-        self.assertTrue(
-            truncated["test_distribution"].astype(str).str.contains("0.99").all(),
-            "the truncation now bites somewhere other than the 0.99/0.01 corner — P1-02's "
-            "written consequence has to be restated",
-        )
 
 
 if __name__ == "__main__":

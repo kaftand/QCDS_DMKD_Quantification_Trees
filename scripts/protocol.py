@@ -4,7 +4,7 @@
 Why a program and not a paragraph
 ---------------------------------
 Every number in ``results/raw/`` was produced by a runner invocation whose flags travelled in a
-SLURM submission environment (``RUNNER_ARGS`` in ``cluster/run_units.slurm``), and
+the submission environment (``RUNNER_ARGS``) of the array jobs that produced them, and
 ``run_manifest.json`` records positional argv only.  So the shape of the experiment is in
 ``configs/experiment.toml``, while the recipe that made the estimates was written down in
 prose: the OWNER files, the arm_params.json sidecars, and one shell script.  ``configs/protocol.toml``
@@ -149,7 +149,7 @@ def resolved_recipe(proto: dict, entry: dict) -> dict:
     """The block an arm ran under, with that arm's own overrides folded in.
 
     The frozen arms need this: their recipe is [runner_defaults], but the trees and the
-    calibration sweep are recorded per arm (results/registry.toml has the trees; the arm's CSVs
+    calibration sweep are recorded per arm (the arm's own ``arm_params.json`` has the trees; its CSVs
     have the sweep), so the arm block carries those two keys and everything else comes from the
     block.  An arm that overrides nothing is the common case.
     """
@@ -211,14 +211,14 @@ def argv_of(proto: dict, entry: dict) -> list[str]:
     default_seven = list(proto["runner_defaults"].get("estimators", []))
     if emitted and set(emitted) != set(default_seven):
         argv += ["--estimators", *sorted(emitted)]
-    # An arm's own extra flags, appended verbatim (dys_binsel's grid, nothing else today).
+    # An arm's own extra flags, appended verbatim, when the arm recorded any.
     if entry.get("extra_args"):
         argv += shlex.split(entry["extra_args"])
     return argv
 
 
 def env_of(proto: dict, entry: dict) -> dict:
-    """Environment for the arm, minus the thread pins (cluster/env.sh owns those)."""
+    """Environment for the arm, minus the thread pins (see ``thread_note`` below)."""
     env = arm_env(proto, entry)
     extra = entry.get("pythonpath_extra")
     if extra:
@@ -402,8 +402,8 @@ def format_command(proto: dict, entry: dict, *, manifest: str | None = None,
     # that file first and then runs — verbatim in bash, with no placeholder to fill in.
     warnings = []
     # Only meaningful when the printed line goes to the frozen runner: an arm run through an
-    # adapter (scripts.run_quapy023_arms, scripts.run_quapy020_dys_binsel) produces its own
-    # columns at that command, so there is nothing to warn about there.
+    # adapter (scripts.run_quapy023_arms is one) produces its own columns at that command, so
+    # there is nothing to warn about there.
     if runner == FROZEN_RUNNER:
         requestable = {"leaf_em", "pacc", "acc", "kdey", "sld_ts", "sld", "hdx"}
         not_here = sorted(set(entry.get("estimators_emitted", [])) - requestable)
@@ -470,7 +470,7 @@ def format_show(proto: dict, entry: dict) -> str:
             f"  {'(ensemble val-fraction)':<28} {dflt['ensemble_val_fraction']}  <-- no arm attests "
             f"this; it is runner_ensemble.py:602's default")
     env_lines = [f"  {k}={v}" for k, v in sorted(arm_env(proto, entry).items())] or \
-                ["  (nothing beyond cluster/env.sh)"]
+                ["  (nothing beyond the thread pins below)"]
     out = [
         f"arm            {entry['name']}",
         f"recipe block   [{entry['recipe']}]   (the flags this arm ran; [runner_defaults] is "
@@ -557,7 +557,7 @@ def main(argv=None) -> int:
         return 0
     if args.mode == "command":
         print(f"# arm {entry['name']}  ·  recipe [{entry['recipe']}]  ·  {Path(args.protocol)}")
-        print("# thread pins are cluster/env.sh's job; add OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1")
+        print("# the launcher must also pin BLAS: export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1")
         print(format_command(proto, entry, manifest=args.manifest, one_unit=args.unit,
                              raw_out=args.raw_out))
         return 0

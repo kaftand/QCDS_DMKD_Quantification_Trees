@@ -9,7 +9,8 @@ an upstream ``results/`` directory:
 
 The paper's job script asks SLURM for ``--cpus-per-task=2`` and sets no thread variables, so
 upstream's arithmetic ran with two threads per process.  This repo pins one thread
-(``cluster/env.sh``) because a single-threaded BLAS is the only setting under which the same
+(``OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1``) because a single-threaded
+BLAS is the only setting under which the same
 unit is bit-identical in two processes on two nodes (R-STEP-4).  Those two facts together
 predict exactly the residue the ladder measures: the estimators whose solve divides by
 ``p_k - q_k`` (``acc``, ``pacc``) and the one that fits a density (``kdey``) drift in the

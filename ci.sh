@@ -7,10 +7,10 @@ cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY="${PYTHON:-.venv/bin/python}"; [ -x "$PY" ] || PY="$(command -v python3)"
 
 # Probe before running anything.  Without `uv sync` there is no ./.venv here, and the fallback above
-# picks up whatever python3 is on PATH -- measured: python 3.6 with a different numpy, 118 tests
-# collected instead of 382, 34 errors, and posterior mismatches that read like bugs in the method
-# rather than as the wrong interpreter.  A red suite that means "you ran the wrong python" is worse
-# than a message that says so.
+# picks up whatever python3 is on PATH -- measured on one such machine: python 3.6 with a different
+# numpy, a different number of tests collected, 34 errors, and posterior mismatches that read like
+# bugs in the method rather than as the wrong interpreter.  A red suite that means "you ran the
+# wrong python" is worse than a message that says so.
 if ! "$PY" -c 'import sys, numpy, pandas, sklearn; assert sys.version_info[:2] >= (3, 11), sys.version' 2>/dev/null; then
     echo "refusing to run: $PY has no numpy/pandas/sklearn or is older than 3.11."
     echo "    run  uv sync   (see README) and rerun, or point it at one:  PYTHON=/path/to/.venv/bin/python bash ci.sh"
@@ -45,12 +45,17 @@ step "data files match the checksum registry"
 if ls data/*/dta.pkl >/dev/null 2>&1; then
     "$PY" scripts/checksums.py check
 else
-    echo "SKIP: data/<dataset>/dta.pkl not present (run data/<dataset>/prep.py, or build the release"
-    echo "      without --without-data to ship them); 12 tests need them too"
+    echo "SKIP: data/<dataset>/dta.pkl not present.  They are the Git LFS objects of this clone:"
+    echo "      git lfs install && git lfs pull      (see README for an offline restore)"
+    echo "      or regenerate them with  python data/<dataset>/prep.py   per collection."
+    echo "      Without them the dataset-backed tests skip and the checksum step has nothing to do."
 fi
 
-step "generated markdown tables are well-formed"
-"$PY" scripts/md_table_check.py results/paper_tables_replicated.md results/variant_vs_frozen_s1.md     results/variant_vs_frozen_s5.md results/variant_conclusions.md
+step "the markdown tables that ship are well-formed"
+# A pipe table whose delimiter row has the wrong cell count is not a table to GitHub, pandoc or
+# cmark-gfm -- it is a paragraph, and no numeric test can see it.  The arm-to-column table in
+# README.md is the one a reader follows to find out where a number came from.
+"$PY" scripts/md_table_check.py README.md paper/README.md data/README.md tests/golden/README.md
 
 step "git-lfs objects are intact"
 # Only meaningful in a clone.  A tarball recipient has the real files and no .git at all, so the

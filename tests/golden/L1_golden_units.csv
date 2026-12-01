@@ -1,7 +1,7 @@
-# L1 golden rows (plan R-STEP-5.2).  DO NOT HAND-EDIT.
+# L1 golden rows.  DO NOT HAND-EDIT -- regenerate with scripts/ladder.py golden --write.
 # source of truth: /gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/raw
 # units: 20   rows: 552   joined: 552   rows without an upstream twin: 0
-# tolerance policy: exact on n_leaves_retained/prevalence strings, atol=1e-10 on AE/RAE/NKLD, per-estimator overrides {'kdey': 0.0001, 'pacc': 1e-08} (measured, docs/provenance.md sec. 4)
+# tolerance policy: exact on n_leaves_retained/prevalence strings, atol=1e-10 on AE/RAE/NKLD, per-estimator overrides {'kdey': 0.0001, 'pacc': 1e-08} (measured against the ported code's own output)
 # engine: working tree (last run)
 # git_sha=4eba6c0db8166f34884b5e4a7fc29a06666b8a10-dirty  env_hash=55181e9575e9251f
 # regenerate: python scripts/ladder.py golden --raw-dir /gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/raw --n 20 --trees qeb qcqb --write

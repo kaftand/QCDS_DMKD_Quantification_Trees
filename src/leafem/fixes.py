@@ -21,8 +21,8 @@ Three properties this module enforces, because the failure modes are quiet and e
   ``python -m leafem.fixes`` is the answer to "is this number frozen or fixed?".
 
 Statuses: ``planned`` (registered, no code), ``implemented`` (code present, off by default),
-``rejected`` (decided not to fix — the reasoning lives in docs/errata.md, and asking to enable
-one is an error, not a no-op).
+``rejected`` (decided not to fix — the reasoning is in the entry's own title, and asking to
+enable one is an error, not a no-op).
 """
 
 from __future__ import annotations
@@ -35,7 +35,8 @@ from typing import Iterable
 ENV_VAR = "LEAFEM_FIXES"
 
 # id → what it is, which wave owns it, whether published numbers move, and the test that
-# freezes the old behaviour (and, once implemented, pins both sides).
+# freezes the old behaviour (and, once implemented, pins both sides).  A `test` naming a file
+# that is not in this tree is a test still to be written, not a reference to a lost one.
 REGISTRY: dict[str, dict] = {
     # ---- W1 infra-only: no number may move -------------------------------------------------
     "M-01": dict(title="dead weights in the matrix runner: _FittedHDXEstimator, _FittedACCEstimator, the second (dynamic) prune per unit, and the inert --hdx-bins/--hdx-grid-size flags",
@@ -51,16 +52,16 @@ test="tests/unit/test_runner_dead_weights.py"),
 test="tests/unit/test_paths_are_explicit.py"),
     "P1-02": dict(title="results written only at task end (fixed: an incremental .partial sink + a SIGTERM flush, so a cancel loses at most flush_every units)",
                  wave="W1", numbers_change=False, status="implemented",
-test="tests/unit/test_chunked_launcher_bounds_loss"),
+test="tests/unit/test_resilience.py"),
     "P1-03": dict(title="one exception in a unit aborts the whole task loop (fixed: the unit is skipped and recorded in a .failures.json sidecar)",
                  wave="W1", numbers_change=False, status="implemented",
-test="tests/unit/test_unit_isolation.py"),
+test="tests/unit/test_resilience.py"),
     "E-05": dict(title="thread count now recorded in run_manifest.json (thread_state), written by the runner itself through the write_provenance seam",
                  wave="W1", numbers_change=False, status="implemented",
 test="tests/unit/test_provenance_sidecar.py"),
     "E-06": dict(title="array shape vs --n-tasks recorded per run (array_state), with an explicit overlap-or-incomplete verdict",
                  wave="W1", numbers_change=False, status="implemented",
-test="tests/unit/test_run_integrity.py"),
+test="tests/unit/test_provenance_sidecar.py::TestE05E06RecordTheRunShape.test_array_state_catches_both_published_misuses"),
     # ---- Experimental tree constructions (off by default; explicitly labelled in every row) ---
     "W-01": dict(title="inverse observed-training-prevalence weighting of QEB/CQB split-objective FP/FN mass; raw structural support, calibration pruning, transfer matrices and quantifiers remain unweighted",
                       wave="experiment", numbers_change=True, status="implemented",
@@ -97,11 +98,11 @@ test="tests/unit/test_run_integrity.py"),
     "P1-04": dict(title="per-estimator exceptions are swallowed inside the unit loop: a column "
                  "can lose 8.2% of its cells (hdx, 10,285 units of the full re-run) with exit 0",
                  wave="W2", numbers_change=False, status="planned",
-                 test="cluster/run_units.slurm"),
+                 test="tests/unit/test_infeasible_unit_isolation.py"),
     "E-07": dict(title="the launcher overwrites the runner's provenance sidecar: one file per "
                 "directory for 1,000 tasks, with the launcher's argv, so n_tasks_arg is null",
                 wave="W2", numbers_change=False, status="planned",
-                test="cluster/run_units.slurm"),
+                test="tests/unit/test_provenance_sidecar.py::TestE05E06RecordTheRunShape"),
     "P0-01": dict(title="sharding: array range vs --n-tasks mismatch duplicated units in the "
                         "single runner and covered ~13% in the ensemble one",
                   wave="W2", numbers_change=True, status="planned",
@@ -157,7 +158,10 @@ def _parse(value: str) -> set[str]:
                 f"fixed label — implement it first."
             )
         if REGISTRY[fid]["status"] == "rejected":
-            raise SystemExit(f"{ENV_VAR}: {fid} was deliberately not fixed; see docs/errata.md.")
+            raise SystemExit(
+                f"{ENV_VAR}: {fid} was deliberately not fixed; the reason is in its title: "
+                f"{REGISTRY[fid]['title'][:120]}"
+            )
     return ids
 
 

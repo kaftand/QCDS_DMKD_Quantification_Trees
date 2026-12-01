@@ -27,7 +27,7 @@ DEFAULT_UPSTREAM = REPO_ROOT.parent / "quantification_paper"
 HEADER = """\
 # -- frozen port -------------------------------------------------------------------
 # Ported from upstream `{src}` of `quantification_paper` (read-only source tree) for
-# the Phase-1 `paper-frozen` baseline of REPRODUCTION_PLAN.md.  This file is generated
+# this reproduction's `paper-frozen` baseline.  This file is generated
 # by scripts/port_engine.py: upstream text + ONLY the declared rewrites of that script.
 # Source: {origin}
 # Upstream sha256: {sha_in}
@@ -50,7 +50,7 @@ HEADER = """\
 #
 # Port from **the working tree**: it is the only state with a closed loop, i.e. the only
 # one whose own output is reproduced bit-exactly (552 rows of `results/raw`, every column
-# exact except quapy's `kdey` -- docs/provenance.md section 4).  The committed blob of the
+# exact except quapy's `kdey`, whose bandwidth search moved between quapy builds).  The committed blob of the
 # QE-tree builder is ported next to it as `_frozen/tree_variants_head_2385e40.py`, because
 # the two disagree *by design* and tests/unit/test_pruning_invariants.py pins the frontier
 # of both -- a silent engine swap is the single most dangerous drift this repo can have.
@@ -59,7 +59,7 @@ HEADER = """\
 # cannot emit the rows the paper contains.  It has zero occurrences of pacc/PACC, sld_ts
 # and platt, while raw_2026-06-05 is full of them; those estimators first appear in the
 # NEXT commit, d6b8b07, five days after the run.  The paper's per-unit rows therefore came
-# from an uncommitted working-tree state that no longer exists (docs/provenance.md section
+# from an uncommitted working-tree state that no longer exists (see the origin field
 # 2, errata E-04).  `--rev 35cef34` materialises that state for comparison; nothing in the
 # reproduction depends on it.
 # --------------------------------------------------------------------------------------
@@ -575,7 +575,7 @@ from leafem.pruning import CalibrationSupportPrunedTree""",
             ),
             (
                 """def main():""",  
-                '''# ---- Phase 2 W1 seams: P1-02 / P1-03 (docs/phase2.md) -----------------------------
+                '''# ---- Phase 2 W1 seams: P1-02 / P1-03 (see leafem.fixes) -----------------------------
 # Upstream's task loop accumulates every unit's rows and writes one CSV after the loop, so a
 # raise in the last unit discards all completed work (P1-03) and a SLURM cancel discards
 # whatever had not been written yet (P1-02).  Both are switches: with LEAFEM_FIXES unset,

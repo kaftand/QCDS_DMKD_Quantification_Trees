@@ -2,7 +2,7 @@
 
     python scripts/checksums.py write          # results/data_checksums.sha256
     python scripts/checksums.py check
-    python scripts/checksums.py env            # docs/env_lock.json (env hash + versions)
+    python scripts/checksums.py env            # results/env_lock.json (env hash + versions)
 
 The checksum registry is the contract: upstream ``prep.py`` scripts re-download from UCI
 and are best-effort (plan §8), but the arrays behind every published row are pinned by
@@ -52,7 +52,7 @@ def main() -> int:
 
     if args.cmd == "env":
         rep = env_report()
-        out = REPO_ROOT / "docs" / "env_lock.json"
+        out = REPO_ROOT / "results" / "env_lock.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(rep, indent=2))

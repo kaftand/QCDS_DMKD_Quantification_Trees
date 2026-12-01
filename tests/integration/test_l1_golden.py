@@ -1,9 +1,9 @@
-"""T-X2 / L1 (plan §5.1): golden unit test — replay the frozen units, compare to the golden file.
+"""Golden unit test — replay the frozen units and compare them to the golden file.
 
-Off by default because a unit costs seconds-to-minutes of compute; the nightly job runs
-it with ``LEAFEM_RUN_GOLDEN=1`` (plan §6 "CI runs L0 + L1 nightly").
+Off by default because a unit costs seconds-to-minutes of compute: ``ci.sh`` runs the fast
+suite, and this one is opt-in, which is what a nightly job turns it on for.
 
-    LEAFEM_RUN_GOLDEN=1 .venv/bin/python -m unittest tests.integration.test_l1_golden
+    LEAFEM_RUN_GOLDEN=1 python -m unittest tests.integration.test_l1_golden
 
 What must be exact, and what cannot be
 ----------------------------------------
@@ -11,9 +11,9 @@ What must be exact, and what cannot be
 ``n_leaves_retained`` and ``true_prevalence`` are integers and file labels: any drift there
 is a config or environment change, and the test says so.  ``pred_prevalence`` and
 AE/RAE/NKLD are *not* comparable at a fixed epsilon — the budgets are per estimator and come
-from ``ladder._row_tol``, i.e. the measured BLAS thread sensitivity of this code
-(errata **E-05**, ``results/thread_envelope.json``), because upstream's stored values are
-two-thread results and this repo pins one thread for the sake of R-STEP-4.  Reusing
+from ``ladder._row_tol``, i.e. the per-estimator policy in that module, optionally replaced
+by a measured BLAS thread envelope (issue **E-05**: the source study's stored values are
+two-thread results and a reproduction run pins one thread).  Reusing
 ``_row_tol`` here rather than a local ``np.allclose(atol=…)`` is deliberate: the nightly
 gate and ``scripts/ladder.py golden`` must not disagree about what "close enough" means, or
 one of them is decoration.
@@ -89,13 +89,17 @@ class TestL1GoldenUnits(unittest.TestCase):
             with np.errstate(invalid="ignore"):
                 diff = np.abs(a - b)
             ok = (diff <= tol) | (np.isnan(a) & np.isnan(b))
-            worst = int(np.argmax(np.where(ok, -1.0, diff))) if (~ok).any() else -1
-            self.assertTrue(
-                bool(ok.all()),
-                f"{col}: {(~ok).sum()} row(s) beyond the measured budget; worst "
-                f"{joined.estimator[worst]} at {diff[worst]:.3e} "
-                f"(budget {tol[worst]:.1e}, policy {ATOL:g} — see errata E-05)",
-            )
+            if not bool(ok.all()):
+                # Built only on failure, and from a positional index: the name of row -1 of
+                # a clean comparison is not a thing, and evaluating such a message eagerly
+                # is how this test used to error out on a green run.
+                i = int(np.argmax(np.where(ok, -1.0, diff)))
+                self.fail(
+                    f"{col}: {int((~ok).sum())} row(s) beyond the measured budget; worst "
+                    f"{joined.estimator.iloc[i]} at {diff[i]:.3e} "
+                    f"(budget {tol[i]:.1e}, policy {ATOL:g}; re-measure with "
+                    f"scripts/thread_probe.py --envelope if this is thread sensitivity)"
+                )
 
     def test_golden_covers_the_plan_strata(self):
         golden = _load_golden()

@@ -5,7 +5,8 @@ description = "LeafEM paper reproduction (frozen-semantics port of quantificatio
 readme = "README.md"
 requires-python = ">=3.13"
 # Every pin below is the version present in the source repo's `.env` venv at the
-# time the published results were last regenerated (see docs/provenance.md, E-01).
+# time the published results were last regenerated, so the numbers in paper/ can be
+# attributed to an environment instead of to "a machine".
 # The pin set is exhaustive for the import surface used by the pipeline.
 dependencies = [
     "numpy==2.4.6",

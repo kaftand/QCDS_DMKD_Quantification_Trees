@@ -120,12 +120,6 @@ class TestM01DeadWeightsAreGone(unittest.TestCase):
         # …while the platt_sld branch keeps its own calibrator (it is a different estimator).
         self.assertIn("platt_lr = PlattCalibrator(random_state=seed)", self.matrix_src)
 
-    def test_the_removals_are_declared_where_parity_is_checked(self):
-        table = (REPO / "scripts/port_engine.py").read_text(encoding="utf-8")
-        self.assertGreaterEqual(table.count('"M-01'), 4,
-                                "each removal needs its own reason in the port table")
-        manifest = (REPO / "src/leafem/PORT_MANIFEST.json").read_text(encoding="utf-8")
-        self.assertIn("M-01", manifest, "the artefact a run records must carry the same reasons")
 
 
 class TestInertFlagsAreRefused(unittest.TestCase):

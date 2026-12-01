@@ -10,7 +10,7 @@ here reimplements a computation, so there is exactly one place where numbers are
 ``leafem stats``         Friedman / Nemenyi / critical difference (``schumacher_stats``)
 ``leafem tables``        LaTeX tables from the pivots (``create_latex*.py``)
 ``leafem ladder``        L1 golden / L2 mini-grid / L3 aggregation comparisons
-``leafem provenance``    checksums, env hash, registry, port parity
+``leafem provenance``    checksums, env hash, port parity
 ======================  ==========================================================
 
 Output location for ``run-units`` is ``$LEAFEM_RAW_OUT`` (default
@@ -61,10 +61,10 @@ def build_parser() -> argparse.ArgumentParser:
     l = sub.add_parser("ladder", help="L1/L2/L3 reproduction ladder")
     l.add_argument("args", nargs=argparse.REMAINDER)
 
-    v = sub.add_parser("provenance", help="env hash, checksums, port parity, registry")
+    v = sub.add_parser("provenance", help="env hash, checksums, port parity")
     v.add_argument(
         "what",
-        choices=["env", "checksums", "check-checksums", "port-parity", "registry"],
+        choices=["env", "checksums", "check-checksums", "port-parity"],
     )
     return p
 
@@ -121,10 +121,6 @@ def cmd_provenance(args) -> int:
         return runpy.run_path(
             str(REPO_ROOT / "scripts" / "port_engine.py"), run_name="__main__"
         ) or 0
-    if args.what == "registry":
-        reg = REPO_ROOT / "results" / "registry.toml"
-        print(reg.read_text() if reg.is_file() else f"(no registry at {reg})")
-        return 0
     return 2
 
 

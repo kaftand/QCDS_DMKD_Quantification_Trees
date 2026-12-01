@@ -1,4 +1,4 @@
-"""Locks named by [errata](../../docs/errata.md) rows that had no test behind them.
+"""Locks for frozen behaviour that the issue register had no test behind.
 
 The register's rule is that a frozen bug without a lock is a rumour.  `test_drift_detectors` now
 resolves every backticked lock in the register (file exists, function exists in it), which turned
@@ -8,7 +8,7 @@ like coverage.  Five of them are implemented here; C-07's row now points at
 meant.
 
 Every test here pins **frozen** behaviour.  Where the behaviour is wrong, the docstring says
-what the fix (docs/phase2.md) will change and which switch owns it, so the numbers in a
+what a future fix will change and which switch owns it, so the numbers in a
 paper-frozen table stay reproducible while the queue stays honest.
 """
 
@@ -174,7 +174,7 @@ class TestP03RedirectTarget(unittest.TestCase):
 
 class TestD01LabelsArePositional(unittest.TestCase):
     """D-01: the class axis is ``np.arange(n_classes)``, so any coding but 0..K-1 is silently
-    re-cut by position.  Frozen behaviour — fixed behind a switch in W3 (docs/phase2.md)."""
+    re-cut by position.  Frozen behaviour — fixable behind a switch, not fixed here."""
 
     def test_get_xy_relabels_by_position(self):
         X, y, tr, cal = _binary_scene()

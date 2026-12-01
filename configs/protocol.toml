@@ -6,8 +6,9 @@
 # reproduce a row.  This file is the other half: the flags and the environment the arms were
 # actually run with, which the runner does NOT default to.
 #
-# Why this had to become a file.  cluster/run_units.slurm passes `--em-alpha "${EM_ALPHA:-1}"`
-# (line 100) and takes every other recipe flag from RUNNER_ARGS, and the runner's own defaults
+# Why this had to become a file.  The launcher that submitted these arms passed
+# `--em-alpha "${EM_ALPHA:-1}"` by default and took every other recipe flag from RUNNER_ARGS,
+# and the runner's own defaults
 # differ from what the shipped arms used: --val-fraction defaults to 0.25
 # (src/leafem/experiment/runner_matrix.py:494, and the same value in run_single_unit's signature
 # at :651), --min-calibration-samples defaults to [1, 5], --qe-weighting defaults to "none",
@@ -63,10 +64,12 @@ qe_weighting = "inverse_train_prevalence"
 # (runner_matrix.py:507) = the frozen make-then-prune path, a different tree.
 qe_min_calibration_support = 5
 
-# "--em-alpha 1" — cluster/run_units.slurm:100, which passes --em-alpha "${EM_ALPHA:-1}" to
-# every arm this file describes; EM_ALPHA was exported by none of them (no EM_ALPHA in any
-# arm_params.json or OWNER flags: line).  Identical to the runner default (runner_matrix.py:524),
-# so it is here because the launcher passed it, not because it changed anything.
+# "--em-alpha 1" — the arm launcher's default (`EM_ALPHA:-1`), applied to every arm this file
+# describes; EM_ALPHA was exported by none of them (no EM_ALPHA in any arm_params.json or OWNER
+# flags: line), and the arms' records therefore never mention the flag.  Identical to the runner
+# default (runner_matrix.py:524), so it is recorded here because the launcher passed it, not
+# because it changed anything: it is the one recipe value that cannot be recovered from the
+# measurements, which is why the test asserts it is 1.0 and that no arm exported it.
 em_alpha = 1.0
 
 # The fixed KDEy width, as passed.  Each arm says below, per arm, whether its KDEy rows used this
@@ -92,13 +95,13 @@ LEAFEM_TREE_SUPPORT = "5"
 # ---------------------------------------------------------------------------------------
 [inert]
 # "LEAFEM_TAU=0.05" and "LEAFEM_EM_ITERS=100" appear in the env list of
-# results/raw/msdysedy_paper_val40_full_2026-11-29/OWNER and were exported by
-# scripts/run_quapy023_big.sh:21.  Neither name appears in any os.environ lookup in src/.
+# results/raw/msdysedy_paper_val40_full_2026-11-29/OWNER, exported by the script that submitted
+# that array.  Neither name appears in any os.environ lookup in src/.
 LEAFEM_TAU = "recorded in msdysedy_paper_val40_full_2026-11-29/OWNER; read by nothing in src/"
-LEAFEM_EM_ITERS = "recorded in msdysedy_paper_val40_full_2026-11-29/OWNER and scripts/run_quapy023_big.sh:21; read by nothing in src/"
-# scripts/run_quapy023_big.sh:22 says this one out loud: "was exported here at submission time
-# but is INERT: nothing in src/ or quapy reads it".  quapy's HDy hardcodes its own 11-bin ladder.
-LEAFEM_N_BINS = "scripts/run_quapy023_big.sh:22 declares it INERT; src/leafem/experiment/dys_bins.py:9 repeats that"
+LEAFEM_EM_ITERS = "recorded in msdysedy_paper_val40_full_2026-11-29/OWNER, where the submission script exported it; read by nothing in src/"
+# The OWNER file of that array says this one out loud: "was exported at submission time but is
+# INERT: nothing in src/ or quapy reads it".  quapy's HDy hardcodes its own 11-bin ladder.
+LEAFEM_N_BINS = "declared INERT by msdysedy_paper_val40_full_2026-11-29/OWNER; src/leafem/experiment/dys_bins.py:9 repeats that"
 
 # ---------------------------------------------------------------------------------------
 # What the runner would have done with no flags at all.  Kept so a refusal can print the
@@ -136,7 +139,7 @@ registry = "paper"                      # arm_params.json:env_flags has no LEAFE
 quapy_version = "0.2.0"                 # requirements.lock.txt, the pinned .venv (env_hash 55181e9575e9251f)
 env_hash = "55181e9575e9251f"           # results/raw/paper_val40_2026-11-12/run_manifest.json
 runner = "leafem.experiment.runner_matrix"          # same file, "runner"
-interpreter = ".venv/bin/python"        # cluster/env.sh puts $REPO/.venv/bin first on PATH
+interpreter = ".venv/bin/python"        # the launcher puts the pinned .venv first on PATH
 manifest = "manifests/full_design.txt"  # arm_params.json:"manifest" (125,400 units)
 estimators_emitted = ["acc", "hdx", "kdey", "leaf_em", "pacc", "sld", "sld_ts"]   # the arm's CSVs
 feeds_shipped_cells = ["acc", "hdx", "leaf_em", "pacc", "sld", "sld_ts"]           # scripts/build_merged_paper_tables.py ARMS
@@ -248,41 +251,18 @@ feeds_shipped_cells = ["edy"]
 kdey_bandwidth = "not_emitted"
 companion = "msdysedy_qp_val40_full_2026-11-29"
 
-# Not in the shipped tables, but the arms exist and were run on this recipe, so their absence
-# from a table is a fact about the table, not about the arms.
-["arms.dysbinsel_val40_paper_2026-11-29_paper_gini+qcqb+qeb_2026-11-29"]
-recipe = "val40"                      # the [val40] block above
-registry = "paper"                      # scripts/submit_dys_binsel_arm.sh: paper side sets INCLUDE_QUAPY=0
-quapy_version = "0.2.0"                 # OWNER "toolchain: .venv = quapy 0.2.0 (the adapter refuses to start on anything else)"
-runner = "scripts.run_quapy020_dys_binsel"          # scripts/submit_dys_binsel_arm.sh:79
-interpreter = ".venv/bin/python"        # same file, line 76
-manifest = "manifests/msdysedy_paper_val40_binary.txt"    # same file, line 92
-estimators_emitted = ["dys_binsel"]     # the arm's CSVs
-feeds_shipped_cells = []
-kdey_bandwidth = "not_emitted"
-# scripts/submit_dys_binsel_arm.sh:84-88 passes these EXPLICITLY ("a grid that travels only in
-# a python file cannot be audited out of the arm's own run_manifest.json"):
-# --dys-bins-selection bag_mae and --dys-bins-grid 2,3,4,6,8,11,16,23,32,45,64,91,128,181,256
-# (leafem.experiment.dys_bins.BINS_GRID, verified equal).  --dys-bins-min-per-class was NOT
-# passed; the OWNER's "floor: --dys-bins-min-per-class 5" is dys_bins.MIN_PER_CLASS = 5.
-extra_args = "--dys-bins-selection bag_mae --dys-bins-grid 2,3,4,6,8,11,16,23,32,45,64,91,128,181,256"
-
-["arms.dysbinsel_val40_qp_2026-11-29_qp_gini+qcqb+qeb_2026-11-29"]
-recipe = "val40"                      # the [val40] block above
-registry = "quapy"                      # scripts/submit_dys_binsel_arm.sh: qp side sets INCLUDE_QUAPY=1
-quapy_version = "0.2.0"
-runner = "scripts.run_quapy020_dys_binsel"
-interpreter = ".venv/bin/python"
-manifest = "manifests/msdysedy_qp_val40_binary.txt"
-estimators_emitted = ["dys_binsel"]
-feeds_shipped_cells = []
-kdey_bandwidth = "not_emitted"
-extra_args = "--dys-bins-selection bag_mae --dys-bins-grid 2,3,4,6,8,11,16,23,32,45,64,91,128,181,256"
+# The two DyS-bin-selection arms (dysbinsel_val40_paper_2026-11-29, dysbinsel_val40_qp_2026-11-29)
+# are deliberately NOT recorded here.  Their rows are not in this deposit, and neither is the
+# QuaPy-0.2.0-side adapter that ran them (sibling of scripts/run_quapy023_arms.py), so a recipe
+# entry for them would be a command line a reader could not run.  What survives is the code they
+# exercised — src/leafem/experiment/dys_bins.py, whose BINS_GRID and MIN_PER_CLASS those arms
+# passed explicitly — and the DyS column itself, which feeds no shipped table.
 
 # The A/B pair for the one flag whose omission is invisible downstream: same units, same every-
 # thing-else, two calibration splits.  Both were run to ask whether a 60/40 split removes
-# degeneracy (arm_params.json:"purpose"), and both are replayable here — `ladder golden` against
-# either one reproduces its rows, which is how the 0.35 figure in this file's header was measured.
+# degeneracy (arm_params.json:"purpose").  Their rows are not in this deposit — the eight arm
+# directories that ship are the ones every shipped cell reads — but they are recorded because the
+# 0.35 figure in this file's header, and the refusal it justifies, were measured against them.
 # Note their env_flags: LEAFEM_INCLUDE_QUAPY=1 on both, since the collapsing units came from the
 # quapy registry.
 [arms.qp_probe_val025_2026-11-11]
@@ -296,7 +276,7 @@ val_fraction = 0.25                     # arm_params.json:runner_args ends --val
 estimators_emitted = ["acc", "hdx", "kdey", "leaf_em", "pacc", "sld", "sld_ts"]
 feeds_shipped_cells = []
 kdey_bandwidth = "fixed_0.05"
-role = "probe — the 60/25 side of the pair; results/val_fraction_60_40.md"
+role = "probe — the 60/25 side of the pair; its rows are not in this deposit"
 
 [arms.qp_probe_val040_2026-11-11]
 recipe = "val40"
@@ -346,35 +326,35 @@ kdey_bandwidth = "fixed_0.05"
 
 [arms.raw_2026_06_05_upstream]
 arm_dir = "../quantification_paper/results/raw_2026-06-05"   # outside this repo; never opened by these scripts
-raw_dir_basename = "raw_2026-06-05"          # how scripts/ci.sh and cluster/ci.nightly.slurm name it
+raw_dir_basename = "raw_2026-06-05"          # the name the ladder and the tests refer to it by
 recipe = "runner_defaults"                   # not [val40]: this arm predates every flag above
 registry = "paper"
 quapy_version = "0.2.0"
 runner = "leafem.experiment.runner_matrix"
 interpreter = ".venv/bin/python"
 # No trees key: this arm ran with no --trees flag, so [runner_defaults].trees is its recipe.
-# Its rows also contain gini (1,985,934 cells) and lr (501,600) per results/registry.toml
-# [[run]] raw_2026-06-05 — gini because the upstream launcher asked for it, lr because the
-# published grid predates the port.  Neither is in the golden set: 'lr' has no builder in the
+# Its rows also contain gini (1,985,934 cells) and lr (501,600) — gini because the source
+# study's launcher asked for it, lr because the published grid predates the port.  Neither is in the golden set: 'lr' has no builder in the
 # ported tree module at all (runner_matrix.py:461-466), and the committed
 # tests/golden/L1_golden_units.csv was built with --trees qeb qcqb.
 min_calibration_samples = [1, 5]             # what the ladder sweeps; the rows also carry 0
 estimators_emitted = ["acc", "hdx", "kdey", "leaf_em", "leaf_em_dynamic_pruning", "pacc", "sld", "sld_ts"]
-# results/registry.toml's [[run]] raw_2026-06-05: trees gini/lr/qcqb/qeb, min_cal [0,1,5].
-# Its code state is unrecoverable (docs/errata.md E-04), so it anchors aggregation (L3), never
-# a per-unit golden comparison, and no arm here is replayable against it.
+# Its tree list is gini/lr/qcqb/qeb with min_cal [0,1,5].  Its code state is unrecoverable
+# (issue E-04 in src/leafem/fixes.py: no committed revision could have emitted those rows), so
+# it anchors aggregation, never a per-unit golden comparison, and no arm here is replayable
+# against it.
 role = "L3 anchor only"
 
 [arms.raw_upstream_2026_06_13]
 arm_dir = "../quantification_paper/results/raw"              # the L1 anchor, outside this repo
-raw_dir_basename = "raw"                                     # $LEAFEM_RAW_DIR in scripts/ci.sh
+raw_dir_basename = "raw"                                     # $LEAFEM_RAW_DIR: the L1 anchor the golden file was cut from
 recipe = "runner_defaults"
 registry = "paper"
 quapy_version = "0.2.0"
 runner = "leafem.experiment.runner_matrix"
 interpreter = ".venv/bin/python"
-# No trees key either: same reasoning, and results/registry.toml [[run]] raw lists the arm's
-# trees as gini/lr/qcqb/qeb while the golden replay covers qcqb and qeb, the two the port owns.
+# No trees key either: same reasoning.  The directory's own rows carry four trees —
+# gini/lr/qcqb/qeb — while the golden replay covers qcqb and qeb, the two this port owns.
 min_calibration_samples = [1, 5]             # the ladder's own sweep, and the golden file's contents
 estimators_emitted = ["acc", "hdx", "kdey", "leaf_em", "pacc", "sld", "sld_ts"]
 role = "L1 anchor — the closed loop: the only directory whose recipe is the runner defaults"
@@ -398,9 +378,10 @@ role = "L1 anchor — the closed loop: the only directory whose recipe is the ru
 # * LEAFEM_INCLUDE_QUAPY is a registry switch, not a recipe: `registry` above carries it
 #   (src/leafem/config.py:108 reads it; it decides which datasets exist, not what a tree does).
 #   scripts/protocol.py emits it as environment, because it must be set before import.
-# * Thread pinning (OMP/OPENBLAS/MKL=1) belongs to cluster/env.sh and to the tolerance policy
-#   in results/thread_envelope.json, not to the estimator recipe; scripts/protocol.py prints it
-#   as a note, and scripts/ci.sh keeps owning it.
+# * Thread pinning (OMP/OPENBLAS/MKL=1) belongs to the launcher's environment and to the
+#   tolerance policy in results/thread_envelope.json, not to the estimator recipe: it moves the
+#   last decimals of a solve, not the estimate.  scripts/protocol.py prints it as a note on
+#   `command`, so a re-run launched by hand cannot silently lose it.
 # * The KDEy grid/bag counts of the bwapp arms are deliberately NOT in [val40]: the arms'
 #   runner_args never carried --kde-bw-grid/--kde-bw-pool, so the code's own defaults are the
 #   protocol.  That is exactly where the one disagreement lives — see the next comment.

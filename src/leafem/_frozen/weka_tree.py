@@ -1,6 +1,6 @@
 # -- frozen port -------------------------------------------------------------------
 # Ported from upstream `new_experiment/impl/weka_tree.py` of `quantification_paper` (read-only source tree) for
-# the Phase-1 `paper-frozen` baseline of REPRODUCTION_PLAN.md.  This file is generated
+# this reproduction's `paper-frozen` baseline.  This file is generated
 # by scripts/port_engine.py: upstream text + ONLY the declared rewrites of that script.
 # Source: worktree (== HEAD, mtime 2026-05-28T17:12:39+00:00)
 # Upstream sha256: 6268d260bd221bd322faa0474f1a2cdbb29da0ea119cc7503ae67b1ce85aba48

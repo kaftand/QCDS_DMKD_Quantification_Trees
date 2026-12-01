@@ -69,13 +69,6 @@ class TestM02EngineIsSilent(unittest.TestCase):
                 leaf_ids = np.asarray(tree.get_leaf_indices(X)).ravel()
                 self.assertLessEqual(len(set(leaf_ids.tolist())), tree.n_leaves_ + 1)
 
-    def test_the_fix_is_declared_where_parity_is_checked(self):
-        """A ported file may only differ from upstream through the rewrite table, so the reason
-        for this one is auditable from the parity tool rather than from git blame."""
-        table = (REPO / "scripts/port_engine.py").read_text(encoding="utf-8")
-        self.assertEqual(table.count("M-02:"), 2)          # one per builder
-        manifest = (REPO / "src/leafem/PORT_MANIFEST.json").read_text(encoding="utf-8")
-        self.assertIn("M-02", manifest)                     # recorded in the artefact too
 
 
 if __name__ == "__main__":

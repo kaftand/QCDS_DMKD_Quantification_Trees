@@ -4,12 +4,14 @@ T-T1 asks the question the whole reproduction turns on: *do the quantification-e
 builders actually build a different tree than the Gini tree, and do they do it
 deterministically?*  Both halves matter.  "Different" is what makes `tree` a real factor of
 the experiment (and what makes an accidental engine swap catastrophic — see
-docs/provenance.md §2); "deterministic" is what allows a golden file to exist at all.
+`tests/unit/test_pruning_invariants.py`, which pins which engine a row came from);
+"deterministic" is what allows a golden file to exist at all.
 
 T-T2 freezes **C-01**: ``ConditionNumberTree`` computes the parent's condition number and
 then never compares against it, and its transfer matrix comes from a round-robin fallback
 that does not depend on the validation split.  The paper's KNN-κ row cannot come from this
-class — which is a scope statement (docs/scope.md), and this test is the evidence for it.
+class — which is a scope statement, and this test is the evidence for it: the registry
+entry C-01 in `src/leafem/fixes.py` says so, and says it is not fixed.
 """
 
 from __future__ import annotations
@@ -177,7 +179,7 @@ class TestTT1QuantificationErrorBuilders(unittest.TestCase):
                                  "the two QE variants disagree with each other")
                 self.assertNotEqual(root_split(qeb), root_split(gini),
                                     "the QE criterion did not move the split — either the "
-                                    "builder changed (docs/provenance.md §2) or the scene "
+                                    "builder changed or the scene "
                                     "lost its bite")
                 self.assertLess(root_split(qeb)[1], root_split(gini)[1],
                                 msg="QE moved the split the wrong way; on this data the "
@@ -233,8 +235,8 @@ class TestTT1QuantificationErrorBuilders(unittest.TestCase):
         imb_g, imb_q = abs(eg[0] - eg[1]), abs(eq[0] - eq[1])
         self.assertGreater(imb_q, imb_g,
                            "the QE tree now also balances classification error — if that "
-                           "is deliberate, docs/errata.md and every `tree` comparison in "
-                           "the paper's prose need re-reading, not just this test")
+                           "is deliberate, C-01/C-02 in src/leafem/fixes.py and every `tree` "
+                           "comparison in the paper's prose need re-reading, not just this test")
 
     def test_qe_builder_is_called_and_the_global_one_is_not(self):
         """C-02: the paper-named builder exists in every state and runs in none of them."""
@@ -277,7 +279,7 @@ class TestTT2ConditionNumberTreeIsFrozen(unittest.TestCase):
         np.testing.assert_array_equal(
             P, P2,
             err_msg="the fallback now appears to use the partition; C-01 is fixed — update "
-                    "docs/errata.md and docs/scope.md before changing this test",
+                    "its entry in src/leafem/fixes.py before changing this test",
         )
         self.assertTrue(np.allclose(P.sum(axis=0), 1.0), "each class column normalises")
         # and the *correct* branch, when the mask and X_val line up, does depend on the split
@@ -298,7 +300,7 @@ class TestTT2ConditionNumberTreeIsFrozen(unittest.TestCase):
             "parent_cond is now *read* somewhere — a comparison against the parent's "
             "condition number is exactly the fix C-01 needs, and it would change every "
             "KNN-kappa number ever attributed to this class; do it in a Phase-2 PR that "
-            "owns C-01, then update docs/errata.md",
+            "owns C-01 — and say so in its fixes.py entry.",
         )
 
     def test_class_is_unreachable_from_the_runners(self):

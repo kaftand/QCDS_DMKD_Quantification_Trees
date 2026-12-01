@@ -63,7 +63,7 @@ Estimator label wording — flagged, not silently chosen
 ------------------------------------------------------
 ``ESTIMATOR_LABELS`` renders ``Leaf EM`` and ``KDEyML``.  ``Leaf EM`` is the spelling of
 ``paper/tables/ae_binary_paper.tex`` & friends *and* of ``paper/figures/cd_diagram_*.png``;
-``KDEyML`` is the CD-diagram spelling (``scripts/cd_diagrams_paper_style.py:37`` maps the
+``KDEyML`` is the CD-diagram spelling (``scripts/cd_diagrams_repo_style.py`` maps the
 tables' ``KDEy`` to it), whereas the tables print ``KDEy``.  Measured letter by letter, the
 reference image differs from this render in exactly ONE legend entry: it prints ``Leaf-EM``
 with a hyphen.  Its ``KDEyML`` agrees with us — the ``KDEy``/``KDEyML`` disagreement is with

@@ -25,7 +25,7 @@ Tree names in the paper are the splitting criteria; CEB is `qeb` and CQB is `qcq
 
 Usage:
     python scripts/paper_tables.py extract
-    python scripts/paper_tables.py check --raw-dir results/raw/L4_full_2026-10-16
+    python scripts/paper_tables.py check --raw-dir <full-design raw dir>
 """
 
 from __future__ import annotations
@@ -375,7 +375,18 @@ def check(raw_dir: str, which: str, tol: float = 1e-3, drop: str = "own_tree") -
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["extract", "check", "check-all"])
-    ap.add_argument("--raw-dir", default="results/raw/L4_full_2026-10-16")
+    # No default, deliberately.  `check` compares the published cells against rows recomputed
+    # from ONE raw directory, and the directory that can answer that question has to be a
+    # FULL-DESIGN run on the runner's own defaults: all four trees, min-calibration 0 present
+    # in the rows, fixed KDEy bandwidth.  None of the eight arms under results/raw/ is that —
+    # they run the 60/40 recipe at min-calibration 5 (configs/protocol.toml), which is why our
+    # own tables are regenerated rather than checked against the published ones.  A default
+    # naming some directory would only invite the comparison that cannot come out.
+    ap.add_argument("--raw-dir", default=None,
+                    help="raw arm directory to check the printed tables against: the source\n"
+                         "     study's results/raw (run on the runner defaults), or a replay you ran\n"
+                         "     yourself with the recipe `scripts/protocol.py show --arm\n"
+                         "     raw_upstream_2026_06_13` prints")
     ap.add_argument("--table", default="binary", choices=["binary", "multiclass"])
     ap.add_argument("--json", default=None)
     ap.add_argument("--drop", default="own_tree", choices=["own_tree", "any_tree", "none"],
@@ -386,6 +397,12 @@ def main(argv=None) -> int:
         for w in ("binary", "multiclass"):
             print(f"wrote {extract(w)}")
         return 0
+    if not args.raw_dir:
+        ap.error("--raw-dir is required for check/check-all: the printed tables can only be\n"
+                 "       checked against a full-design run on the runner's defaults, and no arm in\n"
+                 "       this deposit is one (see [runner_defaults] and the two [arms.raw_upstream_*]\n"
+                 "       entries in configs/protocol.toml).  `extract` needs nothing, and is what the\n"
+                 "       tests run.")
     tables = ["binary", "multiclass"] if args.command == "check-all" else [args.table]
     for w in tables:
         out = check(args.raw_dir, w, drop=args.drop)

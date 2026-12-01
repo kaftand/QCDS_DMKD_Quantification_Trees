@@ -55,7 +55,10 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[1]
 BINARY_CELLS = REPO / "results" / "_scratch" / "ae_binary_merged_cells.csv"
 MULTICLASS_CELLS = REPO / "results" / "_scratch" / "ae_multiclass_merged_cells.csv"
-REF_TEX = REPO / "results" / "_scratch" / "ref_schumacher_datasets.tex"
+# The source study's dataset table, transcribed verbatim and tracked: this is the authority
+# for which rows carry a dagger, and it ships with the deposit rather than living in a scratch
+# directory beside one particular machine.
+REF_TEX = REPO / "data" / "reference" / "schumacher_datasets.tex"
 REGISTRY = REPO / "data" / "data_index.csv"
 REGISTRY_Q = REPO / "data" / "data_index_quapy.csv"
 QUAPY_CALLS = REPO / "data" / "quapy_calls.json"
@@ -493,7 +496,7 @@ def write_md(table: pd.DataFrame, disagreements: list[str], unresolved: list[str
            "",
            f"**{len(table)} datasets** — {v['B']} binary only, {v['M']} multiclass only, {v['B+M']} in "
            f"both views. **{int(table.marked.sum())} carry a †**: the collections present in the "
-           "source study's dataset table (`results/_scratch/ref_schumacher_datasets.tex`).", "",
+           "source study's dataset table, transcribed as `data/reference/schumacher_datasets.tex`.", "",
            f"Counts are ours (what the protocol loads); a value in parentheses is the reference "
            f"table's, shown where the two differ. `--` = not sourced, spelled out below.", "",
            "| Dataset | Abbr. | $D$ | Non-Cat. | $N$ (used) | $L$ | Source | View |",
@@ -534,10 +537,11 @@ def write_md(table: pd.DataFrame, disagreements: list[str], unresolved: list[str
             "", "## Disagreements with the reference table (both values, neither preferred)", ""]
     out += [f"* {d}" for d in disagreements] or ["* none"]
     out += ["", "The upstream files do not agree with each other either, which is worth knowing "
-                "before choosing a side: `data/datasets.tex` — upstream's own copy of this table, in "
-                "this repo since the first commit and byte-identical to the read-only reference "
-                "checkout — carries thrm $L=3$ and yeast $L=5$, while `data/datasets.csv`, the CSV "
-                "`data/datasets_to_tex.ipynb` generates it from, carries $L=5$ and $4$, which is what "
+                "before choosing a side: the source study's own copy of this table — the file "
+                "transcribed here as `data/reference/schumacher_datasets.tex`, byte-identical to "
+                "their original — carries thrm $L=3$ and yeast $L=5$, while `data/datasets.csv`, "
+                "the CSV their LaTeX of that table was generated from, carries $L=5$ and $4, "
+                "which is what "
                 "`data/data_index.csv` registers and what the protocol loads.",
             ""]
     n_nc = int((~table.marked).sum())

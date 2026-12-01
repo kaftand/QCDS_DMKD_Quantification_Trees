@@ -81,7 +81,7 @@ def quiet():
 
 
 #: Two builds of the QE tree exist upstream and they are *not* equivalent
-#: (docs/provenance.md §2): `last_run` is the upstream working tree — the state that
+#: `last_run` is the upstream working tree — the state that
 #: produced results/raw and therefore this repo's frozen baseline; `head_2385e40` is the
 #: commit made an hour earlier, whose QE builder grows a materially shallower tree.
 #: T-P1 pins both so the divergence is a measured fact in the test suite, not a footnote.
@@ -244,7 +244,7 @@ class TestPruningRetainsEveryInstance(unittest.TestCase):
         `results/raw`, and therefore the frozen baseline of this repo), `head_2385e40` the
         commit of the same morning.  On identical data and seed the two disagree by up to
         4x in retained leaves, which is why neither may move silently and why "which
-        engine?" is a question every number here answers (docs/provenance.md §2).
+        engine?" is a question every number from this code has to be able to answer.
         """
         goldens = {
             ("head_2385e40", "binary", "gini"): [14, 7, 3, 2],
@@ -285,7 +285,7 @@ class TestPruningRetainsEveryInstance(unittest.TestCase):
                     self.assertNotEqual(
                         a, b,
                         msg=f"the two QE builders produced the identical frontier {a}; if "
-                            "that ever becomes true, docs/provenance.md §2 must be rewritten",
+                            "that ever becomes true, the engine provenance of every older row has to be restated",
                     )
 
 

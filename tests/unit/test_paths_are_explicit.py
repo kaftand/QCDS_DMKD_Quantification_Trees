@@ -7,9 +7,10 @@ import.  This is registered as an issue and resolved as **rejected**: the call s
 files the port does not carry (the QFY/LeQua scripts and the plotting helpers, all out of scope
 per R-STEP-1), and the ported ones were rewritten to repo-rooted defaults during Phase 1.
 
-Which is exactly the kind of claim that goes stale.  So the test does not read the errata — it
-scans the shipped package for the pattern, and fails if anyone reintroduces it.  A rejected issue
-with an enforced invariant is better than an open issue with a patch nobody needs.
+Which is exactly the kind of claim that goes stale.  So these tests do not read a note — they
+scan the shipped package for the pattern and fail if anyone reintroduces it, and they ask the
+shipped fix registry to justify its own rejection.  A rejected issue with an enforced invariant
+is better than an open issue with a patch nobody needs.
 """
 
 from __future__ import annotations
@@ -68,17 +69,17 @@ class TestPathsAreExplicit(unittest.TestCase):
                 or "Path.cwd()" in f.read_text(encoding="utf-8")]
         self.assertEqual(hits, [], "CWD consulted for an artefact location: " + ", ".join(hits))
 
-    def test_the_rejection_is_recorded_where_people_look(self):
-        """`--fixes M-03` must say 'deliberately not fixed', not silently do nothing."""
+    def test_the_rejection_is_recorded_in_the_fix_registry(self):
+        """`--fixes M-03` must say 'deliberately not fixed', not silently do nothing.
+
+        The reason lives in the shipped registry rather than in a note: a reader of this
+        tree can ask the code why there is no patch, and the code has to answer.
+        """
         from leafem import fixes
         self.assertEqual(fixes.REGISTRY["M-03"]["status"], "rejected")
         with self.assertRaises(SystemExit) as cm:
             fixes._parse("M-03")
         self.assertIn("not fixed", str(cm.exception))
-        errata = (REPO / "docs" / "errata.md").read_text(encoding="utf-8")
-        row = [ln for ln in errata.splitlines() if ln.startswith("| **M-03**")]
-        self.assertTrue(row and "resolved by the port" in row[0],
-                        "the errata row must say why there is no patch")
 
 
 if __name__ == "__main__":

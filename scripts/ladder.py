@@ -5,7 +5,8 @@
 ``golden`` resolves the arm behind --raw-dir through ``configs/protocol.toml`` and applies its
 recipe (flags + environment); it refuses, exit 2, rather than computing on the runner's defaults
 when the protocol is missing, the directory names no arm it knows, or a caller flag contradicts
-the arm.  See ``scripts/protocol.py`` and docs/ci.md ("The recipe gate").
+the arm.  See ``scripts/protocol.py`` — that refusal is the recipe gate, and
+``tests/unit/test_protocol_agrees_with_arms.py`` is its test.
     .venv/bin/python scripts/ladder.py mini     --raw-dir <canonical> ...
     .venv/bin/python scripts/ladder.py aggregate --raw-dir <canonical>
 
@@ -171,9 +172,9 @@ def load_raw(raw_dir: Path, units: list[str] | None = None) -> pd.DataFrame:
 # --------------------------------------------------------------------------------------
 # comparison
 # --------------------------------------------------------------------------------------
-# Per-estimator absolute tolerances, measured against `results/raw` (2026-06-13) — the one
-# directory the ported code produced, and therefore the only closed loop available
-# (docs/provenance.md §2, §4).  Everything not listed here is bit-exact over 552 rows,
+# Per-estimator absolute tolerances, measured against the directory the ported code itself
+# produced — the only closed loop available, since the source study's own runs predate every
+# revision that could emit them.  Everything not listed here is bit-exact over 552 rows,
 # `n_leaves_retained` and the prevalence vectors included, so a row in this table is always
 # an *attributable* exception rather than a loosened blanket:
 #
@@ -250,7 +251,7 @@ def _tolerance_provenance(col: str) -> dict:
 
 
 def _engine_state_probe():
-    """The QE-tree module this checkout would actually run with (see which_engine.py)."""
+    """The QE-tree module this checkout would actually run with."""
     from leafem._frozen import tree_variants as t
 
     return t
@@ -547,13 +548,13 @@ def cmd_golden(args) -> int:
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     header = (
-        f"# L1 golden rows (plan R-STEP-5.2).  DO NOT HAND-EDIT.\n"
+        f"# L1 golden rows.  DO NOT HAND-EDIT -- regenerate with scripts/ladder.py golden --write.\n"
         f"# source of truth: {raw_dir}\n"
         f"# units: {len(units)}   rows: {len(mine)}   joined: {rep['n_joined']}   "
         f"rows without an upstream twin: {missing}\n"
         f"# tolerance policy: exact on n_leaves_retained/prevalence strings, "
         f"atol={args.atol} on AE/RAE/NKLD, per-estimator overrides "
-        f"{ESTIMATOR_ATOL} (measured, docs/provenance.md sec. 4)\n"
+        f"{ESTIMATOR_ATOL} (measured against the ported code's own output)\n"
         f"# protocol: arm={entry['name']} recipe=[{entry.get('recipe')}] "
         f"quapy={entry.get('quapy_version','?')} "
         + " ".join(f"{k}={v}" for k, v in sorted(kwargs.items())
@@ -711,7 +712,7 @@ def _verdict(rep: dict, args, why_informational: str = "") -> int:
         print("   has never been committed, so no revision is a candidate parent of it.")
         if why_informational:
             print("  ", why_informational)
-        print("   See docs/errata.md E-04 / E-06 and docs/scope.md.")
+        print("   Why: the issue register in src/leafem/fixes.py, entries E-04 and E-06.")
         return 0
     return 1
 

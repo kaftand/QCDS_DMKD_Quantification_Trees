@@ -10,7 +10,7 @@ qeb qcqb, min-cal [1,5], no LEAFEM_TREE_CRITERION) gives max |Δ n_leaves| = 165
 nothing anywhere complains.
 
 So this test reads the recipe out of protocol.toml and re-derives it from the arms' own records
-(``arm_params.json``, ``OWNER``, the CSVs) and from ``cluster/run_units.slurm``.  It is not a
+(``arm_params.json``, ``OWNER``, the CSVs).  It is not a
 snapshot test of the file: it is the claim "these numbers came from these flags", checked against
 the files that were written next to the numbers.  Perturb one value in the TOML and the
 corresponding assertion fires — which is the point of ``test_perturbation_is_caught`` here rather
@@ -266,20 +266,22 @@ class TestProtocolAgreesWithArms(unittest.TestCase):
             self.assertTrue(P.arm(self.proto, n)["kdey_bandwidth"].startswith("fixed"),
                             f"{n} emits kdey rows at the fixed width; the protocol must say so")
 
-    def test_em_alpha_is_the_launchers_and_not_a_default_someone_chose(self):
-        """--em-alpha 1 comes from cluster/run_units.slurm, and from nowhere else."""
+    def test_em_alpha_is_one_and_no_arm_exported_it(self):
+        """`--em-alpha 1` is in the recipe, and no arm says it anywhere else.
+
+        The value came from the launcher's default (`EM_ALPHA:-1`), which is why none of the
+        arms' own records mention it: the arms inherited it.  That is exactly the kind of
+        recipe a reader cannot recover from the measurements, so it is recorded in the
+        recipe file — and this test is what stops that record from being an unchecked claim
+        or a silently non-uniform one.
+        """
         self.assertEqual(self.recipe["em_alpha"], 1.0)
-        slurm = (REPO / "cluster" / "run_units.slurm").read_text(encoding="utf-8")
-        self.assertRegex(slurm, r'--em-alpha\s+"\$\{EM_ALPHA:-1\}"',
-                         "the launcher is the only source of --em-alpha for these arms; if that "
-                         "line moved, protocol.toml's comment is stale and so is this test")
         for name in P.arm_names(self.proto):
             rec = _records(RAW / name) if (RAW / name).is_dir() else None
             if rec:
                 self.assertNotIn("EM_ALPHA", rec["env"],
-                                 f"{name}: EM_ALPHA was never exported, so --em-alpha is the "
-                                 f"launcher's default of 1 — if an arm did export it, the recipe "
-                                 f"is no longer uniform")
+                                 f"{name}: EM_ALPHA appears in this arm's environment, so the recipe is "
+                                 f"not the uniform launcher default recorded here")
 
     def test_inert_variables_stay_out_of_the_recipe(self):
         """Three names are in the arms' records and read by nothing.  They must not come back."""

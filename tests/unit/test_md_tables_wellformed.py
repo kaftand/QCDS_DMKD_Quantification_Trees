@@ -1,18 +1,18 @@
-"""Every markdown table in a generated report must actually parse as a GFM table.
+"""Every markdown table that ships with this release must actually parse as a GFM table.
 
-Why this exists: commit 982dc13 emitted results/paper_tables_replicated.md with all
-eighteen ranking tables built by a hand-written delimiter row,
-`"|---" + "---|" * (6 + has_p)`.  The leading `"|---"` fuses with the first repetition,
-so the row carried one dash group FEWER than the eight-column header.  Every number in
-the file was right; the tables were not tables — GFM rejects a table whose delimiter
-row is not exactly as wide as its header, so viewers printed a wall of pipes.  No
-numeric assertion in this repo can see that, so the markdown itself is asserted here.
+Why this exists: a shipped table generator once built eighteen ranking tables' delimiter
+rows with `"|---" + "---|" * (6 + has_p)`.  The leading `"|---"` fuses with the first
+repetition, so the row carried one dash group FEWER than the eight-column header.  Every
+number in the file was right; the tables were not tables — GFM rejects a table whose
+delimiter row is not exactly as wide as its header, so viewers printed a wall of pipes.
+No numeric assertion in this repo can see that, so the markdown itself is asserted here,
+and `ci.sh` runs the same validator over the same files.
 
-Two directions are tested, because a validator that silently stops validating is the
-same bug wearing a hard hat:
+Two directions are tested, because a validator that silently stops validating is the same
+bug wearing a hard hat:
 
-* the committed reports are well-formed (blank-line fenced, rectangular, delimiter row
-  as wide as its header, no unescaped '|', no tabs/CR/NBSP/literal \\n inside a row);
+* the markdown that ships is well-formed (blank-line fenced, rectangular, delimiter row as
+  wide as its header, no unescaped '|', no tabs/CR/NBSP/literal \\n inside a row);
 * each of the ways a generator can break a table is still caught.
 """
 from __future__ import annotations
@@ -26,16 +26,14 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 from md_table_check import check_markdown_tables, count_tables  # noqa: E402
 
-# Committed reports that ship tables.  The first three are emitted by scripts/
-# reproduce_paper_tables.py and scripts/compare_variant.py — those generators now gate
-# their own output — and the last two are hand-written prose that still has to render.
-# All five are checked, because a viewer cannot tell which kind of file it is parsing.
+# The markdown that ships tables a reader has to navigate: the arm-to-column table in
+# README.md, the transcription tables in paper/README.md, the dataset registries in
+# data/README.md.  A viewer cannot tell a hand-written file from a generated one and
+# cannot repair either, so all three are held to the same rule.
 REPORTS_WITH_TABLES = [
-    "results/paper_tables_replicated.md",
-    "results/variant_vs_frozen_s1.md",
-    "results/variant_vs_frozen_s5.md",
-    "results/variant_conclusions.md",
-    "results/README.md",
+    "README.md",
+    "paper/README.md",
+    "data/README.md",
 ]
 
 GOOD = "| a | b | c |\n|---|---|---|\n| 1 | 2 | 3 |\n"
@@ -66,17 +64,17 @@ BROKEN = {
 }
 
 
-class ReportsAreTables(unittest.TestCase):
-    def test_generated_reports_parse_as_tables(self):
+class ShippedMarkdownIsTables(unittest.TestCase):
+    def test_shipped_markdown_parses_as_tables(self):
         for rel in REPORTS_WITH_TABLES:
             path = REPO / rel
-            self.assertTrue(path.is_file(), f"{rel} is committed and missing")
+            self.assertTrue(path.is_file(), f"{rel} is tracked in this release and missing")
             text = path.read_text(encoding="utf-8")
             self.assertGreater(count_tables(text), 0, f"{rel} has no tables to check")
             self.assertEqual([], check_markdown_tables(text, rel), f"{rel} has a bad table")
 
     def test_escaped_pipe_in_a_cell_is_legal_and_not_counted_as_a_column(self):
-        # The recipes table has `mean \|Δ\|` — content, not structure.
+        # Escaped pipes are content, not structure: a table of absolute differences writes \|Δ\|.
         text = "| t | mean \\|Δ\\| |\n|---|---|\n| a | 0.00031 |\n"
         self.assertEqual([], check_markdown_tables(text, "escape.md"))
 
@@ -91,9 +89,9 @@ class ValidatorStillValidates(unittest.TestCase):
                 self.assertTrue(check_markdown_tables(text, "broken.md"),
                                 f"validator stopped catching: {name}")
 
-    def test_the_shipped_982dc13_defect_is_what_this_catches(self):
-        # Rebuild the exact generator expression that caused it, and prove the validator
-        # rejects what it produced: "|---" + "---|" * (6 + has_p) emits ncol-1 groups.
+    def test_the_generator_defect_this_validator_exists_for_is_still_caught(self):
+        # Rebuild the generator expression that caused it, and prove the validator rejects
+        # what it produced: "|---" + "---|" * (6 + has_p) emits ncol-1 groups.
         for has_p, ncol in ((True, 8), (False, 7)):
             sep = "|---" + ("---|" * (6 + has_p))
             header = "| " + " | ".join(f"c{i}" for i in range(ncol)) + " |"

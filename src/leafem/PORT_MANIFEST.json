@@ -7,7 +7,7 @@
       "ported": "src/leafem/data/helpers.py",
       "origin": "worktree (== HEAD, mtime 2026-06-12T16:19:25+00:00)",
       "sha_in": "6c7efd550bad4195c3a4bbd8d68208999a1dbbd3861e9b9e297058f4265cff0d",
-      "sha_out": "9bcdc93fbde6ccfe6fad4f518dcd839049a0a657d8be037ace0c9c732ca35874",
+      "sha_out": "de96bf135090d24b1779e7abc2b3878b83096134e3495de347ffe63ea14775b9",
       "rewrites": [
         {
           "anchor_sha256": "58482ab0e84301bb1e1d42d9480d60efbbe07d4bd0880767f29f67917e82e9a4",
@@ -20,7 +20,7 @@
       "ported": "src/leafem/_frozen/tree.py",
       "origin": "worktree (== HEAD, mtime 2026-06-13T06:07:10+00:00)",
       "sha_in": "cb935596bb181a358dbc2595e104b82131aa98626816a9890b9958d3929f4e1f",
-      "sha_out": "d4dcea805a5ce11cd3f3344a9b80551051c425f5020541ddb848d616dab074ac",
+      "sha_out": "5b19c2e671500f8d33159ac41cb404057135276a27bd8f79cfdd6793e3e837c6",
       "rewrites": []
     },
     {
@@ -28,7 +28,7 @@
       "ported": "src/leafem/_frozen/tree_variants.py",
       "origin": "worktree (modified vs HEAD, mtime 2026-06-13T06:28:03+00:00)",
       "sha_in": "c2882e9ec9582f710ce7512dfe24a69989065df66405c440f5a7f6ce0d112d7a",
-      "sha_out": "98b7e63db380b28c9a0ae7bc993bad6219e1c9350878e19014ca3b3bc490c041",
+      "sha_out": "b2d1dae41f4d2588d1231f6e03da7fa709029401c1934a8cdec197ff6e5ce5a9",
       "rewrites": [
         {
           "anchor_sha256": "977845feb886c0f3b49ae61643cf94f884fa77cd9b7d1c86d9857d1749e122a1",
@@ -73,7 +73,7 @@
       "ported": "src/leafem/_frozen/solvers.py",
       "origin": "worktree (== HEAD, mtime 2026-06-09T23:39:36+00:00)",
       "sha_in": "ac32db78ab3e9c918cdfa0304fd779cbb591a1ad070eaca492f6cc2aa2d2737e",
-      "sha_out": "f2a6e7f2235c185fff8beb668ad1c983f3b60a2a4ee28e4457336dbb1af54386",
+      "sha_out": "8e802781d12335d60b2756c848fb512b8f02b08366c791da27ffd7434478e375",
       "rewrites": []
     },
     {
@@ -81,7 +81,7 @@
       "ported": "src/leafem/_frozen/quantifier.py",
       "origin": "worktree (== HEAD, mtime 2026-05-28T17:12:39+00:00)",
       "sha_in": "35de7621db3078a9a0e88491418674982dec3a7a25ba6c70e4d4a891eb2e1571",
-      "sha_out": "8d5a6adbf355a2c5926ecf2e9013140745d5e89546369baaf1f245bf925590e8",
+      "sha_out": "8808f453b421b9648a4606da4c0603b7bc2475a2141694051ca41977ad3a1e01",
       "rewrites": []
     },
     {
@@ -89,7 +89,7 @@
       "ported": "src/leafem/_frozen/estimators.py",
       "origin": "worktree (== HEAD, mtime 2026-05-28T18:37:06+00:00)",
       "sha_in": "6b08603008101e44a014f37a5074ded7d130f0b41a48418b366a3d17a222a662",
-      "sha_out": "d2ce7e9720d720a3b3e54fb76cd86be81fd0753d8aff6d7ec677914d70003416",
+      "sha_out": "1afa17b0fb0bb0f598615695db74d094520fb8cd0d41125669a57e1a4dbc6360",
       "rewrites": []
     },
     {
@@ -97,7 +97,7 @@
       "ported": "src/leafem/_frozen/weka_tree.py",
       "origin": "worktree (== HEAD, mtime 2026-05-28T17:12:39+00:00)",
       "sha_in": "6268d260bd221bd322faa0474f1a2cdbb29da0ea119cc7503ae67b1ce85aba48",
-      "sha_out": "1b74fa80925ccc56dffbff36f9e5b983ce2bb71c63a7128c7a021e0f50d87f04",
+      "sha_out": "55e06609aa22763c997e28a3b8b0ab027f078f02c0f247bfbb0fb7bbe9291e11",
       "rewrites": []
     },
     {
@@ -105,7 +105,7 @@
       "ported": "src/leafem/_frozen/test_trees.py",
       "origin": "worktree (untracked, mtime 2026-06-11T04:42:10+00:00)",
       "sha_in": "3302cd64b39d4269082adc0d9d78c05fae28746a38a570f750033eca89da71ea",
-      "sha_out": "4ed3a78d002f53d4dc495c5fb5783f5d65fb0367a0a5300b0ce6412acb871b9c",
+      "sha_out": "2de96fa19e5b69933bed145407b186b98759d4fd38c1cf339011dee8b2616cd0",
       "rewrites": []
     },
     {
@@ -113,7 +113,7 @@
       "ported": "src/leafem/experiment/runner_matrix.py",
       "origin": "worktree (modified vs HEAD, mtime 2026-06-13T06:31:24+00:00)",
       "sha_in": "78ed2f453dbafbcf833aae16a6178462c809edf6f92a43161906e891168de00b",
-      "sha_out": "64bb3c564efb81dd631119f56ab8af1598614beffc5524df49e6dc943117ce02",
+      "sha_out": "a78f4e58c267ccb3f890acd59d71f6b97d9d1a71f827e33153ce5bf419fed645",
       "rewrites": [
         {
           "anchor_sha256": "2cf80d95da983c7e46a4d066a792f54d2be7089190d388807e82f970869f6536",
@@ -326,7 +326,7 @@
       "ported": "src/leafem/experiment/runner_ensemble.py",
       "origin": "worktree (untracked, mtime 2026-06-03T17:55:06+00:00)",
       "sha_in": "883b9b4878564993f9b1a02f06416b7b52fc4275c3da2d1d4e20010bcfb6032a",
-      "sha_out": "bfffb332ee9bc5019c06268a4f7c8c023a41ba257f0388cccb38844b7972bef8",
+      "sha_out": "8fb2a6afe74b51eb4f275afdaecca63ad9ee16976dfd48151ae622847b77bf70",
       "rewrites": [
         {
           "anchor_sha256": "e6066a2e097e3a8943c566e0a355d34b3f6bc198c92b63a6fa6b492e156d79b5",
@@ -359,7 +359,7 @@
       "ported": "src/leafem/aggregate/analysis.py",
       "origin": "worktree (untracked, mtime 2026-07-14T17:12:19+00:00)",
       "sha_in": "2f4454653516f9f83a0ece259b17c92120db2bc13ec04f648594fab68f8f1381",
-      "sha_out": "afe65fe57ccdecf361b8b65e10ae7631c55c5db2298378c3ccd54c2b991abdbb",
+      "sha_out": "55f581215934f1c95032de2b717ec877df660cccbefbd42035bd9d1a8381e52a",
       "rewrites": [
         {
           "anchor_sha256": "0dbde3467b4dc57b43e5a588aafc726a049cc43d3068ecb81be6db63e7b9da17",
@@ -400,7 +400,7 @@
       "ported": "src/leafem/aggregate/stats.py",
       "origin": "worktree (untracked, mtime 2026-06-13T00:25:23+00:00)",
       "sha_in": "9d335d97cb2f44bc8f3865d3a0b1d4652f4b13702b2e6a0cfdc9aa118c4f78e4",
-      "sha_out": "47e6f44546221d06965839c83c69044ce8651ba23424e9f311073f5ce53ee7cc",
+      "sha_out": "11685028898a41b779fe44437251638203348be51c8a52c4accd378e9f2ddbca",
       "rewrites": []
     },
     {
@@ -408,7 +408,7 @@
       "ported": "src/leafem/aggregate/latex.py",
       "origin": "worktree (untracked, mtime 2026-06-12T21:05:50+00:00)",
       "sha_in": "7f56fc1bc6b666e14a7142d0006dba38b7f0349d5df86db96ba853188ab3bd8e",
-      "sha_out": "4be4657a98f484925ed019a8a3a555a1e80eae7375b6f1b7f06945a691570bea",
+      "sha_out": "65df2f6a37a9ccde868118a7167ee87bf198a2744bcf544047eea2b0a3265abe",
       "rewrites": [
         {
           "anchor_sha256": "81707eed73287ff3af41f4b67c2051287b0ce73e4a0e0e190fb1443990ac0565",
@@ -433,7 +433,7 @@
       "ported": "src/leafem/aggregate/latex_rank.py",
       "origin": "worktree (untracked, mtime 2026-07-14T20:07:01+00:00)",
       "sha_in": "2782957c131b19b4b39a9bb24d3d64364e79b37b14f4398c5c2a40f8b2832190",
-      "sha_out": "61184a81cbb59dbe63e8d8e0f05954e7905f0c1f4cad22b22ed31ee0d7ffa055",
+      "sha_out": "44c83c22abf93bb4af3613edbd7aff3d8706f8b60686ea217173c5f382fabf83",
       "rewrites": [
         {
           "anchor_sha256": "81707eed73287ff3af41f4b67c2051287b0ce73e4a0e0e190fb1443990ac0565",
@@ -458,7 +458,7 @@
       "ported": "src/leafem/_frozen/tree_variants_head_2385e40.py",
       "origin": "git:HEAD 2385e40 (committed blob; the working tree differs \u2014 divergent variant)",
       "sha_in": "c94137372e2d500fa0b6f8ea1985373c418007e31788a330902278fd75b34149",
-      "sha_out": "8717e9aa0a485925533b3518ab63e4f83548c4665ab4640063471b84813eef45",
+      "sha_out": "b6bdf0dff32e89bd75af6e74d3a426fc7b16159b41529b00da64c000abca35cd",
       "rewrites": []
     }
   ]
