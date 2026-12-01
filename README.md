@@ -184,7 +184,7 @@ they are missing:
 tar -xzf leafem-quantification-reproduction.tar.gz --strip-components=1 \
     'leafem-quantification-reproduction/results/raw' \
     'leafem-quantification-reproduction/MANIFEST.raw.sha256'
-sha256sum -c MANIFEST.raw.sha256      # 32,363 payload files, every one
+sha256sum -c MANIFEST.raw.sha256      # 32,365 payload files, every one
 .venv/bin/python reproduce.py         # then every table, figure and seal, end to end
 ```
 
