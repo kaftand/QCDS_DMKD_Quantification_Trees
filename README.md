@@ -45,10 +45,11 @@ uv sync                    # builds .venv from uv.lock: python 3.13 and the pins
 bash ci.sh                 # test suite, data checksums, LFS integrity, markdown, reproduce.py --verify-only
 ```
 
-**The measurements** — `results/raw/`, 8 experiment arms, 32,331 result files, 1.29 GB of bytes
-(2.6 GB on disk: they are mostly small files) — are in no commit of this history, and never were:
-result rows are not what a repository of code should carry.  They ride in the deposit tarball released beside this repository, which also carries every
-tracked file with the LFS matrices resolved.  To regenerate the tables, mount the measurements into
+**The measurements** — `results/raw/`, 8 experiment arms, 32,329 chunk files (32,365 files
+counting the sidecars), 1.29 GB (2.6 GB on disk: they are mostly small files) — are in no commit of
+this history, and never were: result rows are not what a repository of code should carry.  They ride
+in the deposit tarball released beside this repository, which also carries every tracked file with
+the LFS matrices resolved.  To regenerate the tables, mount the measurements into
 a clone first:
 
 ```bash
@@ -257,6 +258,13 @@ clone — while `MANIFEST.raw.sha256` belongs to the tarball and hashes the payl
 holds.  Nothing in the repository hashes a file the repository does not contain.  Each arm keeps a
 `failed_chunks.log` inside the payload, recording the array tasks that did not complete; the tables
 are built from the rows that did, and `reproduce.py` reports how many cells each column is missing.
+
+One asymmetry to expect: `sha256sum -c MANIFEST.sha256` passes in a clone, and fails on 25 figure
+PDFs after you run `reproduce.py`, because a re-drawn PDF carries a new creation date while its
+drawing is the same.  `python reproduce.py --verify-only` is the check that survives that: it stores
+each presented artefact twice, raw and with the date stamps removed, and accepts a match on either.
+Of the 75 presented artefacts, the 50 tables and CSVs come back byte-identical on another machine;
+the 25 PDFs come back identical except for that date.
 
 ## Regenerating the things that are locked
 
