@@ -45,9 +45,9 @@ uv sync                    # builds .venv from uv.lock: python 3.13 and the pins
 bash ci.sh                 # test suite, data checksums, LFS integrity, markdown, reproduce.py --verify-only
 ```
 
-**The measurements** — `results/raw/`, 8 experiment arms, 32,331 result files, 2.6 GB — are not in
-any commit of this history, and never were: result rows are not what a repository of code should
-carry.  They ride in the deposit tarball released beside this repository, which also carries every
+**The measurements** — `results/raw/`, 8 experiment arms, 32,331 result files, 1.29 GB of bytes
+(2.6 GB on disk: they are mostly small files) — are in no commit of this history, and never were:
+result rows are not what a repository of code should carry.  They ride in the deposit tarball released beside this repository, which also carries every
 tracked file with the LFS matrices resolved.  To regenerate the tables, mount the measurements into
 a clone first:
 
