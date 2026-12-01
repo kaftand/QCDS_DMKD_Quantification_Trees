@@ -60,7 +60,8 @@ step "the markdown tables that ship are well-formed"
 step "git-lfs objects are intact"
 # Only meaningful in a clone.  A tarball recipient has the real files and no .git at all, so the
 # check is skipped rather than reported as a failure -- but a clone whose LFS store is truncated
-# would otherwise pass everything below and fail twelve dataset tests for the wrong reason.
+# would otherwise pass everything below and then fail every dataset-backed test for the wrong
+# reason.
 if command -v git-lfs >/dev/null 2>&1 && git rev-parse --git-dir >/dev/null 2>&1; then
     # --pointers arrived after git-lfs 2.16; on older clients the plain fsck (which hashes every
     # object, the stronger check) is the only form that parses at all.
