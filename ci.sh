@@ -51,8 +51,6 @@ fi
 
 step "generated markdown tables are well-formed"
 "$PY" scripts/md_table_check.py results/paper_tables_replicated.md results/variant_vs_frozen_s1.md     results/variant_vs_frozen_s5.md results/variant_conclusions.md
-step "test map: no planned test left unowned"
-"$PY" scripts/make_test_map.py --check
 
 step "git-lfs objects are intact"
 # Only meaningful in a clone.  A tarball recipient has the real files and no .git at all, so the

@@ -391,11 +391,11 @@ def main() -> int:
         return verify()
     if args.from_datasets:
         log("--from-datasets: the dataset fetch and the eight experiment arms are cluster-scale work.")
-        log("   datasets:  scripts/fetch_data.py (per-dataset prep.py + sha256 registry)")
+        log("   datasets:  data/<dataset>/prep.py per collection, checked against results/data_checksums.sha256")
         log("   arms:      cluster/run_arm_fleet.sh and scripts/run_quapy023_arms.py, one command per arm")
         log("              recorded verbatim in results/raw/<arm>/OWNER and run_manifest.json['argv'].")
         log("   Then re-run this script without the flag to rebuild the presentation layer on top.")
-        raise SystemExit("refusing to submit a multi-day fleet from here; see docs/regenerate_arms.md")
+        raise SystemExit("refusing to submit a multi-day fleet from here; see cluster/run_arm_fleet.sh")
 
     chosen = STAGES if not args.stage else [
         (n, f) for n, f in STAGES if n in [s.strip() for s in args.stage.split(",")]]

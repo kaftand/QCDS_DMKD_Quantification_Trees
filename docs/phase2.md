@@ -41,7 +41,7 @@ report prints it.  So a table can always be traced back to the switches that mad
    which direction.  "0.0" is a legitimate and informative answer for a fix that only touches
    units that never occur in the grid.
 5. **Docs**: errata row gains "fixed by …, default off until W-n promotion", the freeze marker ⚑
-   is removed, and `docs/test_map.md` regenerates.
+   is removed, and the generated test map regenerates.
 
 `W-n promotion` is the moment a wave's fixes become the default (`LEAFEM_FIXES` default flipped
 in `fixes.py`), which is a deliberate, separate commit — not something that happens by accident
