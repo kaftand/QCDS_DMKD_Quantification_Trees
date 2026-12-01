@@ -8,7 +8,9 @@ fonttools==4.67.0
 jinja2==3.1.6
 joblib==1.5.3
 kiwisolver==1.5.1
--e file:///gpfs/data/bershteynlab/EMOD/kaftad01/lq2026
+# leafem — this repository itself, installed editable.  In the environment this lock was frozen
+# from that was `-e file://<the checkout of this repository>`; a location is not a requirement, so
+# it is written here as the instruction it is:  from the top of a clone,  pip install -e .
 markupsafe==3.0.4
 matplotlib==3.10.9
 numpy==2.4.6

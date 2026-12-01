@@ -46,9 +46,9 @@ against the coordinates the paper-style run captured, and requires max |delta| =
 
 Run (from the repository root; ``--cross-check`` after the paper-style run has written its capture)::
 
-    env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV MPLCONFIGDIR=$PWD/results/_scratch/mpl \\
+    env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV MPLCONFIGDIR=$PWD/results/work/mpl \\
       .venv/bin/python scripts/make_panels_frozen_style.py \\
-        --cross-check results/_scratch/panels_val40_msedy_2026-11-30/captured_lines.json
+        --cross-check results/work/panels_val40_msedy_2026-11-30/captured_lines.json
 """
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ sys.path.insert(0, str(HERE))
 import make_panels_paper_style as P                  # noqa: E402  (shared staging, filters, checks)
 
 REPO = P.REPO
-SCRATCH = REPO / "results/_scratch/panels_val40_msedy_2026-11-30"
+SCRATCH = REPO / "results/work/panels_val40_msedy_2026-11-30"
 FRAME_CACHE = SCRATCH / "frozen_frame.pkl"
 FROZEN_SOURCE = REPO / "src/leafem/aggregate/analysis.py"
 FROZEN_OUT_NAME = "binary_predicted_vs_actual_by_tree_panels.png"

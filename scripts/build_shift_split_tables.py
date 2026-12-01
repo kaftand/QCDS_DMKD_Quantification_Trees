@@ -1,7 +1,7 @@
 """Split the AE summary by shift magnitude, using the merged tables' own recipe one level down.
 
 The committed summary tables (scripts/make_split_paper_tables.py) read
-results/_scratch/ae_<view>_merged_cells.csv, whose cells are already averaged over every
+results/work/ae_<view>_merged_cells.csv, whose cells are already averaged over every
 training/test distribution of a dataset, so they carry no shift information.  This script goes one
 level down, to the per-experiment rows, and keeps the merged recipe exactly as
 scripts/build_merged_paper_tables.py defines it: the same ``read_arm`` (min_calibration_samples == 5,
@@ -27,11 +27,12 @@ Two aggregations, kept deliberately apart:
 
 Before anything is written the script proves its filter IS the merged recipe: it recomputes every
 per-dataset cell from the filtered per-experiment frame and reports the maximum absolute difference
-from (a) build_cells' own frame and (b) the committed results/_scratch/ae_<view>_merged_cells.csv.
+from (a) build_cells' own frame and (b) the results/work/ae_<view>_merged_cells.csv the cells
+stage wrote earlier in the same run.
 
 Outputs:
-  results/_scratch/ae_<view>_summary_byshift.tex   estimators x (tree x bin x {AE, rank})
-  results/_scratch/ae_summary_byshift.txt          both views as text + a reading note
+  results/work/ae_<view>_summary_byshift.tex   estimators x (tree x bin x {AE, rank})
+  results/work/ae_summary_byshift.txt          both views as text + a reading note
 """
 import os
 import sys
@@ -44,7 +45,7 @@ sys.path.insert(0, HERE)
 from load_merged_builder import load                                              # noqa: E402
 
 REPO = os.path.dirname(HERE)
-OUT = os.path.join(REPO, "results", "_scratch")
+OUT = os.path.join(REPO, "results", "work")
 U = ["dataset", "seed", "dt_ratio", "train_distribution", "test_distribution"]
 BINS = [(0.0, 0.05), (0.05, 0.15), (0.15, 0.25), (0.25, 1.0 + 1e-9)]
 BIN_LABEL = ["[0, 0.05)", "[0.05, 0.15)", "[0.15, 0.25)", "[0.25, 1]"]

@@ -1,6 +1,6 @@
 {
   "measured_by": "scripts/thread_probe.py --envelope",
-  "reference_dir": "/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/raw",
+  "reference_dir": "raw — a results directory of the source study, not redistributed here (see the arm_dir entries of configs/protocol.toml)",
   "spread": {
     "acc": {
       "AE": 1.6727939988747664e-07,

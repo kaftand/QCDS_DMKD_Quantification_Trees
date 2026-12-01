@@ -10,8 +10,14 @@ the arm.  See ``scripts/protocol.py`` — that refusal is the recipe gate, and
     .venv/bin/python scripts/ladder.py mini     --raw-dir <canonical> ...
     .venv/bin/python scripts/ladder.py aggregate --raw-dir <canonical>
 
-Every subcommand compares the *ported* pipeline against the canonical raw CSVs of the
-upstream repo, joined on the plan's key
+``--raw-dir`` is a directory of raw result CSVs to compare against.  In this deposit the only
+such rows are the eight arms mounted under ``results/raw/``; the two directories
+``configs/protocol.toml`` records as ``arm_dir`` (``raw``, ``raw_2026-06-05``) are directories of
+the *source study*, identified by name because they are not redistributed here — pointing
+``--raw-dir`` at one is possible only for someone who has cloned that study.
+
+Every subcommand compares the *ported* pipeline against the canonical raw CSVs of a run
+that already happened, joined on the plan's key
 
     (dataset, seed, dt_ratio, train_distribution, test_distribution,
      tree, estimator, min_calibration_samples)   [+ ensemble_splits]
@@ -38,7 +44,6 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-DEFAULT_UPSTREAM = REPO_ROOT.parent / "quantification_paper"
 JOIN_KEY = [
     "dataset",
     "seed",
@@ -426,8 +431,10 @@ def _protocol_for_golden(raw_dir: Path, args) -> tuple[dict, dict, dict] | int:
                 f"   unknown.  Run --trees/--estimators off a recipe, not off a guess:\n"
                 f"     --arm <one of: {', '.join(P.arm_names(proto))}>\n"
                 f"   or pass --allow-no-protocol to reproduce the runner's own defaults on purpose\n"
-                f"   (that is what the frozen arms in ../quantification_paper/results/raw used;\n"
-                f"   the arms in results/raw/ did NOT — see the header of configs/protocol.toml)."
+                f"   (that is the recipe of the source study's own results/raw — the L1 anchor named\n"
+                f"   [arms.raw_upstream_2026_06_13] in configs/protocol.toml, a directory of the\n"
+                f"   source study and not of this deposit.  The arms under results/raw/ did NOT use\n"
+                f"   it — see the header of configs/protocol.toml)."
             )
     try:
         entry = P.arm(proto, arm_name)
@@ -511,6 +518,25 @@ def _protocol_for_golden(raw_dir: Path, args) -> tuple[dict, dict, dict] | int:
     return entry, kwargs, env
 
 
+def _source_of_truth(raw_dir: Path) -> tuple[str, str]:
+    """How to name the directory the golden rows were cut from, in a committed file.
+
+    Returns (description, regenerate-argument).  The header of tests/golden/L1_golden_units.csv is
+    read by people who do not have this machine's filesystem: a directory inside this checkout is
+    therefore named from the root of the checkout, and anything else — the source study's own
+    results/raw, which is what the published L1 anchor is — by its name plus what it is.  A real
+    path here would carry one reader's layout and resolve for nobody, which is the whole reason the
+    anchor is identified by name in configs/protocol.toml as well.
+    """
+    try:
+        rel = str(raw_dir.resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return (f"{raw_dir.name} — a results directory of the source study, not redistributed "
+                "here (see the arm_dir entries of configs/protocol.toml)",
+                f"<path to the source study's {raw_dir.name}/>")
+    return f"{rel} (this repository)", rel
+
+
 def cmd_golden(args) -> int:
     from leafem.provenance import env_hash, git_sha
 
@@ -547,9 +573,10 @@ def cmd_golden(args) -> int:
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    source_note, source_arg = _source_of_truth(raw_dir)
     header = (
         f"# L1 golden rows.  DO NOT HAND-EDIT -- regenerate with scripts/ladder.py golden --write.\n"
-        f"# source of truth: {raw_dir}\n"
+        f"# source of truth: {source_note}\n"
         f"# units: {len(units)}   rows: {len(mine)}   joined: {rep['n_joined']}   "
         f"rows without an upstream twin: {missing}\n"
         f"# tolerance policy: exact on n_leaves_retained/prevalence strings, "
@@ -564,7 +591,7 @@ def cmd_golden(args) -> int:
         f"#   (configs/protocol.toml; print it: python scripts/protocol.py show --arm {entry['name']})\n"
         f"# engine: {'working tree (last run)' if hasattr(_engine_state_probe(), '_build_qe_tree_global') else 'committed blob'}\n"
         f"# git_sha={git_sha()}  env_hash={env_hash()}\n"
-        f"# regenerate: python scripts/ladder.py golden --raw-dir {raw_dir} "
+        f"# regenerate: python scripts/ladder.py golden --raw-dir {source_arg} "
         f"--n {args.n} --arm {entry['name']}{_flag_summary(args)} --write\n"
     )
     if args.write:

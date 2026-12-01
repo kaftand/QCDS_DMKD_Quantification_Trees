@@ -440,14 +440,15 @@ class TestProtocolAgreesWithArms(unittest.TestCase):
         """The point of the whole exercise: with the protocol applied, the rows agree.
 
         Without it the same four units give max |AE diff| = 0.351 and 160 of 168 rows outside
-        tolerance, while true_prevalence stays bit-exact — recorded in the header of
-        configs/protocol.toml and in results/_scratch/protocol_probe_2026-11-30/.
+        tolerance, while true_prevalence stays bit-exact — the numbers recorded in the header
+        of configs/protocol.toml, and reproducible by running this comparison yourself:
+        the same four units with --allow-no-protocol instead of the arm's recipe.
         """
         r = subprocess.run(
             [sys.executable, str(REPO / "scripts" / "ladder.py"), "golden",
              "--raw-dir", str(RAW / "paper_val40_2026-11-12"),
              "--units", "adult,4711,0,0,0", "--jobs", "1", "--trees", "qeb",
-             "--out", str(REPO / "results" / "_scratch" / "protocol_gate.csv")],
+             "--out", str(REPO / "results" / "work" / "protocol_gate.csv")],
             capture_output=True, text=True, timeout=3600, cwd=REPO)
         self.assertEqual(r.returncode, 0, r.stdout[-1500:] + r.stderr[-1500:])
         self.assertIn("arm paper_val40_2026-11-12", r.stdout)

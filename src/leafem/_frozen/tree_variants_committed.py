@@ -2,7 +2,7 @@
 # Ported from upstream `new_experiment/impl/tree_variants.py  [COMMITTED BLOB, not the last-run state]` of `quantification_paper` (read-only source tree) for
 # this reproduction's `paper-frozen` baseline.  This file is generated
 # by scripts/port_engine.py: upstream text + ONLY the declared rewrites of that script.
-# Source: git:HEAD 2385e40 (committed blob; the working tree differs — divergent variant)
+# Source: git:HEAD of the source study (committed blob; the working tree differs — divergent variant)
 # Upstream sha256: c94137372e2d500fa0b6f8ea1985373c418007e31788a330902278fd75b34149
 # Ported   sha256: c94137372e2d500fa0b6f8ea1985373c418007e31788a330902278fd75b34149
 # Do not hand-edit; extend REWRITES in scripts/port_engine.py instead.

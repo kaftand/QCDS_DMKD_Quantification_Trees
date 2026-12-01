@@ -2,8 +2,8 @@
 """Dataset-summary table for every dataset our AE tables contain.
 
 Membership is read, never typed: the rows are exactly the row indices of
-``results/_scratch/ae_binary_merged_cells.csv`` (67) and
-``results/_scratch/ae_multiclass_merged_cells.csv`` (26) — the datasets that survived the published
+``results/work/ae_binary_merged_cells.csv`` (67) and
+``results/work/ae_multiclass_merged_cells.csv`` (26) — the datasets that survived the published
 recipe filters.  A label in both files is one row with View = B+M.
 
 Where each field comes from
@@ -34,7 +34,7 @@ Source       the reference table for the marked rows.  For the arrivals it is UC
 
 Outputs (both regenerate from the inputs; neither is hand-edited):
     paper/tables/datasets_summary.tex        booktabs, plain table, \\label{tab:datasets}
-    results/_scratch/datasets_summary.md     the same rows without LaTeX, plus the audit trail
+    results/work/datasets_summary.md     the same rows without LaTeX, plus the audit trail
 
 Run:  env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV .venv/bin/python scripts/build_dataset_table.py
 """
@@ -53,8 +53,8 @@ from pathlib import Path
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
-BINARY_CELLS = REPO / "results" / "_scratch" / "ae_binary_merged_cells.csv"
-MULTICLASS_CELLS = REPO / "results" / "_scratch" / "ae_multiclass_merged_cells.csv"
+BINARY_CELLS = REPO / "results" / "work" / "ae_binary_merged_cells.csv"
+MULTICLASS_CELLS = REPO / "results" / "work" / "ae_multiclass_merged_cells.csv"
 # The source study's dataset table, transcribed verbatim and tracked: this is the authority
 # for which rows carry a dagger, and it ships with the deposit rather than living in a scratch
 # directory beside one particular machine.
@@ -63,7 +63,7 @@ REGISTRY = REPO / "data" / "data_index.csv"
 REGISTRY_Q = REPO / "data" / "data_index_quapy.csv"
 QUAPY_CALLS = REPO / "data" / "quapy_calls.json"
 OUT_TEX = REPO / "paper" / "tables" / "datasets_summary.tex"
-OUT_MD = REPO / "results" / "_scratch" / "datasets_summary.md"
+OUT_MD = REPO / "results" / "work" / "datasets_summary.md"
 
 MISSING = "--"                       # the only permitted blank, and it means "not sourced"
 DAGGER = r"\textsuperscript{\dagger}"
@@ -491,8 +491,8 @@ def write_md(table: pd.DataFrame, disagreements: list[str], unresolved: list[str
     n_bin = len(pd.read_csv(BINARY_CELLS, index_col=0))
     n_mc = len(pd.read_csv(MULTICLASS_CELLS, index_col=0))
     out = ["# Dataset summary — mirror of `paper/tables/datasets_summary.tex`", "",
-           f"Rows are exactly the row indices of `results/_scratch/ae_binary_merged_cells.csv` ({n_bin}) "
-           f"and `results/_scratch/ae_multiclass_merged_cells.csv` ({n_mc}).",
+           f"Rows are exactly the row indices of `results/work/ae_binary_merged_cells.csv` ({n_bin}) "
+           f"and `results/work/ae_multiclass_merged_cells.csv` ({n_mc}).",
            "",
            f"**{len(table)} datasets** — {v['B']} binary only, {v['M']} multiclass only, {v['B+M']} in "
            f"both views. **{int(table.marked.sum())} carry a †**: the collections present in the "

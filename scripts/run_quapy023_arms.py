@@ -66,7 +66,7 @@ edy  -> ``quapy.method.aggregative.EDy`` (alias ``EnergyDistanceY``), signature
         cloud.  Requires the optional ``quadprog`` package (installed: quadprog==0.1.14),
         imported lazily via ``quapy.method._helper._get_quadprog``.  Cost is
         O(n_val * n_test) distance evaluations -- see the timing note in
-        ``results/_scratch/quapy023_drift_2026-11-29/report.md``.
+        ``results/work/quapy023_drift_2026-11-29/report.md``.
 
 LABEL DISCIPLINE
 ----------------

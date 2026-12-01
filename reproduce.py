@@ -29,6 +29,14 @@ What runs, in order, and what each stage leaves behind:
                figures additionally fall back to a pixel comparison when bytes differ, because
                  matplotlib writes a creation date into pdf metadata
 
+The working area is `results/work/`.  Everything a stage derives on the way there — the merged-cells
+CSVs, the combined and summary tables before they are installed, the panel capture, matplotlib's
+font cache, the rasters kept for the pixel comparison — is written under it.  The script creates it,
+`.gitignore` keeps it out of the history, and it rides in neither the repository nor the deposit
+tarball: it is derived state, and a run rebuilds all of it from the mounted measurements.  Nothing
+outside it is written except `paper/tables` and `paper/figures`, which are the presented artefacts,
+and `results/raw/` is read-only here and in every stage.
+
 The recipe is part of the result.  configs/experiment.toml is the design (seeds, ratios, prevalence
 grids); configs/protocol.toml is the estimator recipe the eight arms ran under -- --trees gini qcqb
 qeb, --val-fraction 0.40, --min-calibration-samples 5, --qe-weighting inverse_train_prevalence,
@@ -60,7 +68,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-SCRATCH = REPO / "results" / "_scratch"
+SCRATCH = REPO / "results" / "work"
 FIGDIR = REPO / "paper" / "figures"
 TABCAP = REPO / "paper" / "tables"
 FIG_CELLS = SCRATCH / "figures_msedy_2026-11-30"
@@ -183,7 +191,7 @@ def stage_cells() -> None:
 
 
 def install_tables() -> None:
-    """The combined and summary tables are built into results/_scratch; the manuscript reads them from
+    """The combined and summary tables are built into results/work; the manuscript reads them from
     paper/tables, so they are installed there — and the per-tree tables then verify against the installed
     copies, which is the stronger check, since those are the files the paper points at."""
     names = ([f"ae_{v}_{p}.tex" for v in ("binary", "multiclass") for p in ("paper", "quapy", "merged")]
@@ -196,23 +204,7 @@ def install_tables() -> None:
     log(f"   installed {len(names)} combined/summary tables into paper/tables")
 
 
-REFERENCE_INPUTS = {"schumacher_datasets.tex": "ref_schumacher_datasets.tex"}
-
-
-def install_reference_inputs() -> None:
-    """data/reference/ holds the tables the pipeline reads but does not write; the scripts look for them
-    in results/_scratch under their working name, so they are placed there and the copy is logged."""
-    for src_name, dst_name in REFERENCE_INPUTS.items():
-        src, dst = REPO / "data" / "reference" / src_name, SCRATCH / dst_name
-        if not src.exists():
-            raise SystemExit(f"missing reference input {src}")
-        if not dst.exists():
-            dst.write_bytes(src.read_bytes())
-            log(f"   installed {src_name} -> {dst.relative_to(REPO)} (transcribed reference input)")
-
-
 def stage_tables() -> None:
-    install_reference_inputs()
     run("tables:merged", sh([str(REPO / "scripts" / "build_merged_paper_tables.py")]))
     run("tables:per_source", sh([str(REPO / "scripts" / "build_percsource_paper_tables.py")]))
     run("tables", sh([str(REPO / "scripts" / "make_split_paper_tables.py")]))
@@ -315,7 +307,7 @@ def record_hashes() -> None:
             (keep / p.name).write_bytes(p.read_bytes())
     (REPO / "paper" / "HASHES.txt").write_text("\n".join(lines) + "\n")
     log(f"\nsealed {len(files)} presented artefacts -> paper/HASHES.txt"
-        " (plus rasters of the pngs in results/_scratch/png_at_seal, for pixel comparison)")
+        " (plus rasters of the pngs in results/work/png_at_seal, for pixel comparison)")
 
 
 def verify() -> int:

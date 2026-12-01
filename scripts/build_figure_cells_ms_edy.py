@@ -36,7 +36,7 @@ New columns and their arms (README's arm table + each arm's own OWNER file)
     fixed arm's, and their `n_leaves_retained` per (experiment x tree) must equal the fixed arm's
     on a sample of shared keys, so the own-tree exclusion cannot bite differently for new columns.
 
-Outputs (all under results/_scratch/figures_msedy_2026-11-30/)
+Outputs (all under results/work/figures_msedy_2026-11-30/)
     cells_{view}_msedy.csv                     dataset x "Tree|Algorithm" mean AE + family
     cd_diagrams/{view}/mean_ranks_*.csv        ranks, per diagram
     cd_diagrams/{view}/nemenyi_heatmap_*.pdf   the heatmaps, drawn by leafem.aggregate.stats
@@ -46,9 +46,9 @@ Outputs (all under results/_scratch/figures_msedy_2026-11-30/)
 
 Run
 ---
-    cd /gpfs/data/bershteynlab/EMOD/kaftad01/lq2026
+    cd "$(git rev-parse --show-toplevel)"      # the top of this checkout, wherever you cloned it
     env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV \
-        MPLCONFIGDIR=$PWD/results/_scratch/mpl \
+        MPLCONFIGDIR=$PWD/results/work/mpl \
         .venv/bin/python scripts/build_figure_cells_ms_edy.py
 """
 import glob
@@ -88,9 +88,9 @@ MSDY_ARMS = {("paper", "binary"): "msdysedy_paper_val40_full_2026-11-29",
 MSDY_KEEP = {"binary": {"ms", "edy"}, "multiclass": {"edy"}}   # dys never read; ms is binary-only
 USE = set(U) | {"n_classes", "tree", "estimator", "tree_source", "min_calibration_samples",
                 "AE", "n_leaves_retained"}
-OUT = os.path.join(REPO, "results", "_scratch", "figures_msedy_2026-11-30")
-LEGACY_CELLS = {"binary": os.path.join(REPO, "results", "_scratch", "ae_binary_merged_cells.csv"),
-                "multiclass": os.path.join(REPO, "results", "_scratch", "ae_multiclass_merged_cells.csv")}
+OUT = os.path.join(REPO, "results", "work", "figures_msedy_2026-11-30")
+LEGACY_CELLS = {"binary": os.path.join(REPO, "results", "work", "ae_binary_merged_cells.csv"),
+                "multiclass": os.path.join(REPO, "results", "work", "ae_multiclass_merged_cells.csv")}
 MERGED_BUILDER = os.path.join(REPO, "scripts", "build_merged_paper_tables.py")
 #: Canonical-arm task files sampled to prove n_leaves_retained agrees between arms.  The cached
 #: read_arm pickles drop that column, so the check re-reads a sample of the raw CSVs.
@@ -130,7 +130,7 @@ def apply_own_tree_exclusion(d):
 
 def read_canonical(fam, kind):
     """One canonical arm — reusing the cached output of build_merged_paper_tables.read_arm if present."""
-    cache = os.path.join(REPO, "results", "_scratch", f"merged_cells_{fam}_{kind}.pkl")
+    cache = os.path.join(REPO, "results", "work", f"merged_cells_{fam}_{kind}.pkl")
     if os.path.exists(cache):
         d = pd.read_pickle(cache)
         assert set(d.columns) >= set(U) | {"n_classes", "tree", "estimator", "AE"}, cache

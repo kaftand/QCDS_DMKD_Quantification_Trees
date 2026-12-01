@@ -2,10 +2,15 @@
 """Why the ladder has per-estimator tolerances, measured rather than assumed.
 
 Run one unit at several BLAS thread counts and compare each result against the same unit in
-an upstream ``results/`` directory:
+a directory of stored raw results:
 
     python scripts/thread_probe.py --unit bike,4711,0,0,0 --threads 1 2 4 \
-        --raw-dir ../quantification_paper/results/raw
+        --raw-dir <a results dir: one of results/raw/<arm>, or the source study's own raw/>
+
+The comparison needs rows to compare against.  With the deposit's own arms it measures this
+reproduction against itself; the measurement that produced the shipped envelope compared against
+the source study's ``results/raw`` (https://github.com/tobiasschumacher/quantification_paper),
+which is not redistributed here — so that invocation runs only where that study has been cloned.
 
 The paper's job script asks SLURM for ``--cpus-per-task=2`` and sets no thread variables, so
 upstream's arithmetic ran with two threads per process.  This repo pins one thread
@@ -34,7 +39,7 @@ from pathlib import Path
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
-SCRATCH = REPO / "results" / "_scratch" / "thread_probe"
+SCRATCH = REPO / "results" / "work" / "thread_probe"
 DEFAULT_ENVELOPE = REPO / "results" / "thread_envelope.json"
 # pred_prevalence is a ';'-joined %.6f print; it is compared as a vector by the ladder, so it
 # has to be measured as one (see _component_gap).  It cannot be inferred from AE: two
@@ -53,7 +58,7 @@ def _component_gap(x: str, y: str) -> float:
         return 0.0
     return max((abs(a - b) for a, b in zip(xs, ys)), default=0.0)
 # /tmp is private per shell invocation on this cluster, so every artefact lives under
-# results/_scratch/ (gitignored) and is re-derivable from this script.
+# results/work/ (gitignored) and is re-derivable from this script.
 
 _CHILD = '''
 import os, sys
@@ -79,7 +84,7 @@ def run_one(unit: str, threads: int) -> pd.DataFrame:
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                 "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
         env[var] = str(threads)
-    env.setdefault("MPLCONFIGDIR", str(REPO / "results" / "_scratch" / "mpl"))
+    env.setdefault("MPLCONFIGDIR", str(REPO / "results" / "work" / "mpl"))
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     code = _CHILD.format(repo=str(REPO), unit=unit, out=str(out))
     r = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)
@@ -158,7 +163,16 @@ def build_envelope(units, threads, out_path, raw_dir) -> int:
         "spread": env,
     }
     if raw_dir is not None:
-        payload["reference_dir"] = str(raw_dir)
+        # Named, not pathed — the same convention scripts/ladder.py uses for the golden file's
+        # header.  This JSON is shipped provenance: an absolute path here would record where the
+        # probe happened to run and resolve for nobody who reads it elsewhere.
+        resolved = raw_dir.resolve()
+        if resolved.is_relative_to(REPO):
+            payload["reference_dir"] = f"{resolved.relative_to(REPO)} (this repository)"
+        else:
+            payload["reference_dir"] = (
+                f"{raw_dir.name} — a results directory of the source study, not redistributed "
+                "here (see the arm_dir entries of configs/protocol.toml)")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
     print(f"\nwrote {out_path}")
@@ -173,7 +187,9 @@ def main() -> int:
     ap.add_argument("--unit", default="bike,4711,0,0,0",
                     help="dataset,seed,dt_idx,train_idx,test_idx")
     ap.add_argument("--threads", nargs="*", type=int, default=[1, 2, 4])
-    ap.add_argument("--raw-dir", help="upstream results dir to compare against")
+    ap.add_argument("--raw-dir", help="directory of stored raw results to compare against "
+                                      "(a mounted arm under results/raw/, or — where the source "
+                                      "study has been cloned — its own results/raw)")
     ap.add_argument("--atol", type=float, default=1e-10)
     ap.add_argument("--units", nargs="*",
                     help="several units, to build a tolerance envelope instead of a table")

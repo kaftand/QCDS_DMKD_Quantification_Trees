@@ -23,6 +23,14 @@
 # Every value below names the file it was read from, and
 # tests/unit/test_protocol_agrees_with_arms.py re-parses those files and fails on drift.
 # Nothing here is generated and nothing here is a default: each entry is what an arm used.
+#
+# Two entries — [arms.raw_2026_06_05_upstream] and [arms.raw_upstream_2026_06_13] — are not arms of
+# this reproduction.  They are the source study's own results directories, recorded because the
+# golden file and the aggregation replay are pinned to them.  Their `arm_dir` is the directory's
+# NAME inside the source study's results, not a path: those rows belong to the source study
+# (https://github.com/tobiasschumacher/quantification_paper), are not redistributed in this deposit,
+# and no script here opens them.  The eight arms this reproduction ran are the ones whose rows
+# arrive under results/raw/.
 
 [meta]
 schema = 1
@@ -325,7 +333,7 @@ min_calibration_samples_in_rows = [0, 1, 5]
 kdey_bandwidth = "fixed_0.05"
 
 [arms.raw_2026_06_05_upstream]
-arm_dir = "../quantification_paper/results/raw_2026-06-05"   # outside this repo; never opened by these scripts
+arm_dir = "raw_2026-06-05"                     # a directory OF THE SOURCE STUDY, named by name only: it lives in the source study's own results (github.com/tobiasschumacher/quantification_paper), is not redistributed here, and is never opened by these scripts
 raw_dir_basename = "raw_2026-06-05"          # the name the ladder and the tests refer to it by
 recipe = "runner_defaults"                   # not [val40]: this arm predates every flag above
 registry = "paper"
@@ -346,7 +354,7 @@ estimators_emitted = ["acc", "hdx", "kdey", "leaf_em", "leaf_em_dynamic_pruning"
 role = "L3 anchor only"
 
 [arms.raw_upstream_2026_06_13]
-arm_dir = "../quantification_paper/results/raw"              # the L1 anchor, outside this repo
+arm_dir = "raw"                                # a directory OF THE SOURCE STUDY (its results/raw, 2026-06-13) — the L1 anchor; named only, not redistributed here, and no path in this deposit resolves it
 raw_dir_basename = "raw"                                     # $LEAFEM_RAW_DIR: the L1 anchor the golden file was cut from
 recipe = "runner_defaults"
 registry = "paper"

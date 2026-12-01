@@ -88,7 +88,7 @@ EXCLUDED_DATASETS = {
 }
 USE = set(U) | {"n_classes", "tree", "estimator", "tree_source", "min_calibration_samples",
                 "AE", "n_leaves_retained"}
-OUT = os.path.join(REPO, "results", "_scratch")
+OUT = os.path.join(REPO, "results", "work")
 
 
 def read_arm(fam, kind):

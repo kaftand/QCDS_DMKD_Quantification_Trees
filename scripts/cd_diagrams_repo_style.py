@@ -26,21 +26,25 @@ in the binary all-trees view.
 
 Fidelity check (run it, do not trust the prose)
 -----------------------------------------------
-    env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV MPLCONFIGDIR=$PWD/results/_scratch/mpl \\
+    env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV MPLCONFIGDIR=$PWD/results/work/mpl \\
         .venv/bin/python scripts/cd_diagrams_repo_style.py --ranks-dir \\
-        results/_scratch/figures_msedy_2026-11-30_cd_ref_ranks --outdir /tmp/cd_check
+        <ranks the published diagrams were drawn from> --outdir results/work/cd_ref_check
 
-re-draws the diagrams from the ranks the *published* figures were made from (that directory is a
-copy of results/_scratch/cd_diagrams taken before the new columns went in), so the output can be
-differenced against paper/figures/*.png.  --compare DIR does exactly that and prints, per figure,
-the pixel-size delta and the count of pixels that moved.
+re-draws the diagrams from the ranks the *published* figures were made from — the mean-rank CSVs of
+the run before Median Sweep and EDy joined the comparison — and the output can then be differenced
+against paper/figures/*.png.  Those reference ranks are an artefact of the working repository's
+analysis area, so this variant of the check runs only where they exist; the deposit carries the
+result of it instead (the figures under paper/figures, sealed in paper/HASHES.txt).  What does run
+here is the second half: ``--compare DIR`` differences a directory of drawings against
+paper/figures/*.png and prints, per figure, the pixel-size delta and the count of pixels that moved
+— which is how the regeneration above is checked.
 
 Run (new figures)
 -----------------
     env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV \\
-        MPLCONFIGDIR=$PWD/results/_scratch/mpl \\
+        MPLCONFIGDIR=$PWD/results/work/mpl \\
         .venv/bin/python scripts/cd_diagrams_repo_style.py \\
-            --ranks-dir results/_scratch/figures_msedy_2026-11-30/cd_diagrams \\
+            --ranks-dir results/work/figures_msedy_2026-11-30/cd_diagrams \\
             --outdir paper/figures
 """
 from __future__ import annotations
@@ -281,7 +285,7 @@ def compare_with(outdir, refdir, dpi):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--ranks-dir", default=os.path.join(REPO, "results/_scratch/figures_msedy_2026-11-30",
+    ap.add_argument("--ranks-dir", default=os.path.join(REPO, "results/work/figures_msedy_2026-11-30",
                                                         "cd_diagrams"))
     ap.add_argument("--outdir", default=os.path.join(REPO, "paper", "figures"))
     ap.add_argument("--compare", default=None, help="directory of published PNGs to diff against")

@@ -64,16 +64,19 @@ The pairing that looks natural is the wrong one, so it is positional and asserte
 
 ```bash
 python scripts/paper_tables.py extract        # source .tex -> tables/ae_*.csv
-python scripts/paper_tables.py check-all --raw-dir ../quantification_paper/results/raw
+python scripts/paper_tables.py check-all --raw-dir DIR      # DIR: see below — needs the source study's own run
 ```
 
-`--raw-dir` has no default, deliberately.  The printed cells can only be checked against a
-**full-design** run on the runner's own defaults — all four trees, min-calibration 0 present in
-the rows, fixed KDEy bandwidth — and none of the eight arms under `results/raw/` is one: they
-run the 60/40 recipe at min-calibration 5, which is what our own tables are built from.
-Pointed at a shipped arm the command reports ~6% of cells inside tolerance, which is the recipe
-difference and not a transcription error.  The source study's `results/raw` is the directory
-that answers the question, which is why it is required rather than assumed.
+`--raw-dir` has no default, deliberately, and **this second command does not run from this deposit
+alone.**  The printed cells can only be checked against a **full-design** run on the runner's own
+defaults — all four trees, min-calibration 0 present in the rows, fixed KDEy bandwidth — and none of
+the eight arms under `results/raw/` is one: they run the 60/40 recipe at min-calibration 5, which is
+what our own tables are built from.  Pointed at a shipped arm the command reports ~6% of cells inside
+tolerance, which is the recipe difference and not a transcription error.  The directory that answers
+the question is the source study's own `results/raw`, produced by the code and grid it published
+(<https://github.com/tobiasschumacher/quantification_paper>); it is not redistributed here, so
+`DIR` is a path a reader supplies after cloning that study — the first command, and everything else
+in this repository, needs nothing but this checkout.
 
 Writing the check produces `results/paper_check_binary.json` / `results/paper_check_multiclass.json`: per-cell
 `|recomputed − printed|`, the worst cell, cells the run is missing, the recomputed mean-rank rows,

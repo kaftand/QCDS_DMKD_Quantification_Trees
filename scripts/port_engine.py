@@ -1,14 +1,21 @@
-"""Port upstream `quantification_paper` modules into this repo, verbatim + declared rewrites.
+"""Port the source study's modules into this repo, verbatim + declared rewrites.
 
 Phase 1 freezes *semantics*, so the port must be reviewable as a diff: every file is
-copied from upstream and only the rewrites listed in ``REWRITES`` below are applied
-(line-level string replacements, each with a reason).  ``tests/unit/test_port_parity.py``
-re-applies this table to the upstream sources and asserts the result equals the ported
-file, so an undocumented edit fails CI.
+copied from the source study and only the rewrites listed in ``REWRITES`` below are applied
+(line-level string replacements, each with a reason), and each rewrite is recorded with the
+sha256 of its anchor in ``src/leafem/PORT_MANIFEST.json``.  Re-applying this table to the
+source study's sources and asserting the result equals the ported file is the parity check
+that catches an undocumented edit; it needs the study's own files
+(https://github.com/tobiasschumacher/quantification_paper), so it runs in the working
+repository and not from this deposit.
 
     python scripts/port_engine.py [--upstream PATH] [--check]
 
-``--check`` verifies parity without writing.
+``--check`` verifies parity without writing.  Both modes need ``--upstream``: the source
+study's checkout, which this deposit does not and cannot redistribute.  Where a rule below
+matches upstream's own hard-coded checkout path, the rule quotes it as ``{upstream_root}``
+and this script substitutes the root you passed — so the rules, and everything shipped from
+them, carry no machine's filesystem layout.
 """
 
 from __future__ import annotations
@@ -23,6 +30,18 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_UPSTREAM = REPO_ROOT.parent / "quantification_paper"
+
+#: The source study's public location.  Named where a rule needs to say which study it is about;
+#: a checkout path would name a machine instead, and resolve for nobody who reads it elsewhere.
+UPSTREAM_REPO = "https://github.com/tobiasschumacher/quantification_paper"
+
+#: Upstream's own runners hard-code the absolute path of the checkout they were run from — the
+#: machine-specific literals issue M-03 is about, and one of the reasons this port exists.  Those
+#: literals are part of the text the rules below must match exactly, so a rule quotes the root as
+#: this token instead of a path, and ``apply_rewrites`` expands it from ``--upstream`` before
+#: matching or hashing an anchor.  Expanding is therefore the only place a location enters, and a
+#: re-run against the same checkout reproduces the shipped files and their anchor hashes.
+UPSTREAM_ROOT_TOKEN = "{upstream_root}"
 
 HEADER = """\
 # -- frozen port -------------------------------------------------------------------
@@ -44,28 +63,30 @@ HEADER = """\
 #   1. the WORKING TREE  -- what the authors last ran.  `impl/tree_variants.py` (mtime
 #      2026-06-13 02:28) and `run_tree_matrix.py` (mtime 02:31) are both modified relative
 #      to HEAD; `results/raw` was written at 06:45 the same morning.
-#   2. HEAD = 2385e40 (2026-06-13 00:50, "found another bug with qtree").
-#   3. 35cef34 (2026-05-29, "bump val percent") -- the commit in force when
-#      `results/raw_2026-06-05`, the directory the published tables are built from, ran.
+#   2. HEAD at port time -- the source study's commit of 2026-06-13 00:50, titled
+#      "found another bug with qtree".
+#   3. the study's commit of 2026-05-29, titled "bump val percent" -- the commit in force when
+#      `results/raw_2026-06-05` of the source study, the directory the published tables are
+#      built from, ran.
 #
 # Port from **the working tree**: it is the only state with a closed loop, i.e. the only
 # one whose own output is reproduced bit-exactly (552 rows of `results/raw`, every column
 # exact except quapy's `kdey`, whose bandwidth search moved between quapy builds).  The committed blob of the
-# QE-tree builder is ported next to it as `_frozen/tree_variants_head_2385e40.py`, because
+# QE-tree builder is ported next to it as `_frozen/tree_variants_committed.py`, because
 # the two disagree *by design* and tests/unit/test_pruning_invariants.py pins the frontier
 # of both -- a silent engine swap is the single most dangerous drift this repo can have.
 #
-# Why not from 35cef34, the revision contemporaneous with the paper's data: that runner
+# Why not from the 2026-05-29 revision, the one contemporaneous with the paper's data: that runner
 # cannot emit the rows the paper contains.  It has zero occurrences of pacc/PACC, sld_ts
 # and platt, while raw_2026-06-05 is full of them; those estimators first appear in the
-# NEXT commit, d6b8b07, five days after the run.  The paper's per-unit rows therefore came
+# NEXT commit in the study's history, five days after the run.  The paper's per-unit rows therefore came
 # from an uncommitted working-tree state that no longer exists (see the origin field
-# 2, errata E-04).  `--rev 35cef34` materialises that state for comparison; nothing in the
+# 2, errata E-04).  `--rev <revision>` materialises such a state for comparison; nothing in the
 # reproduction depends on it.
 # --------------------------------------------------------------------------------------
 HEAD_VARIANT: tuple[str, str] = (
     "new_experiment/impl/tree_variants.py",
-    "_frozen/tree_variants_head_2385e40.py",
+    "_frozen/tree_variants_committed.py",
 )
 
 
@@ -1104,7 +1125,7 @@ def run_single_unit(
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-RAW_RESULT_FILES_PATH = "/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/raw_ensemble"
+RAW_RESULT_FILES_PATH = "{upstream_root}/results/raw_ensemble"
 import helpers
 from config import (""",
                 """from leafem.data import helpers
@@ -1172,34 +1193,34 @@ from leafem.config import (""",
                 "headless-safe: no TeX on the cluster (plots only, no numeric effect)",
             ),
             (
-                'DEFAULT_RAW_PATH = "/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/raw"',
+                'DEFAULT_RAW_PATH = "{upstream_root}/results/raw"',
                 "DEFAULT_RAW_PATH = str(RAW_RESULT_FILES_PATH)",
                 "no hardcoded cluster paths (M-03)",
             ),
             (
-                'RESULTS_DIR = Path("/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results")',
+                'RESULTS_DIR = Path("{upstream_root}/results")',
                 "# Module global on purpose: the provenance audit and the L3 ladder point the whole\n"
                 "# aggregation at another directory by rebinding this, never by editing the code.\n"
                 "RESULTS_DIR = RESULTS_PATH",
                 "aggregation output dir configurable",
             ),
             (
-                'DATA_INDEX_PATH = Path("/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/data/data_index.csv")',
+                'DATA_INDEX_PATH = Path("{upstream_root}/data/data_index.csv")',
                 "DATA_INDEX_PATH = DATA_PATH / 'data_index.csv'",
                 "no hardcoded cluster paths",
             ),
             (
-                '    summary.to_csv(\n        f"/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/summary{suffix}.csv",\n        index=False,\n    )',
+                '    summary.to_csv(\n        f"{upstream_root}/results/summary{suffix}.csv",\n        index=False,\n    )',
                 "    summary.to_csv(RESULTS_DIR / f'summary{suffix}.csv', index=False)",
                 "same file name, one global output dir",
             ),
             (
-                '        .to_csv(\n            f"/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/average_rank{suffix}.csv",\n            index=False,\n        )',
+                '        .to_csv(\n            f"{upstream_root}/results/average_rank{suffix}.csv",\n            index=False,\n        )',
                 "        .to_csv(RESULTS_DIR / f'average_rank{suffix}.csv', index=False)",
                 "same file name, one global output dir",
             ),
             (
-                '    win_matrix.to_csv(f"/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/win_matrix{suffix}.csv")',
+                '    win_matrix.to_csv(f"{upstream_root}/results/win_matrix{suffix}.csv")',
                 "    win_matrix.to_csv(RESULTS_DIR / f'win_matrix{suffix}.csv')",
                 "same file name, one global output dir",
             ),
@@ -1216,7 +1237,7 @@ from leafem.config import (""",
                 "no hardcoded absolute paths (M-03); the table input/output now follow the repo config",
             ),
             (
-                "df = pd.read_csv('/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/pivot_AE_binary.csv', index_col=0)",
+                "df = pd.read_csv('{upstream_root}/results/pivot_AE_binary.csv', index_col=0)",
                 "df = pd.read_csv(\n"
                 "    os.environ.get('LEAFEM_PIVOT_AE_BINARY', str(RESULTS_PATH / 'pivot_AE_binary.csv')),\n"
                 "    index_col=0,\n"
@@ -1224,7 +1245,7 @@ from leafem.config import (""",
                 "input = the pivot produced by `leafem aggregate` (or a --raw-path replay)",
             ),
             (
-                "datasets = pd.read_csv('/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/data/datasets.csv', sep=';')",
+                "datasets = pd.read_csv('{upstream_root}/data/datasets.csv', sep=';')",
                 "datasets = pd.read_csv(DATA_PATH / 'datasets.csv', sep=';')",
                 "no hardcoded absolute paths",
             ),
@@ -1245,7 +1266,7 @@ from leafem.config import (""",
                 "no hardcoded absolute paths (M-03)",
             ),
             (
-                "df = pd.read_csv('/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/pivot_AE_binary.csv', index_col=0)",
+                "df = pd.read_csv('{upstream_root}/results/pivot_AE_binary.csv', index_col=0)",
                 "df = pd.read_csv(\n"
                 "    os.environ.get('LEAFEM_PIVOT_AE_BINARY', str(RESULTS_PATH / 'pivot_AE_binary.csv')),\n"
                 "    index_col=0,\n"
@@ -1253,7 +1274,7 @@ from leafem.config import (""",
                 "input = the pivot produced by `leafem aggregate`",
             ),
             (
-                "datasets = pd.read_csv('/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/data/datasets.csv', sep=';')",
+                "datasets = pd.read_csv('{upstream_root}/data/datasets.csv', sep=';')",
                 "datasets = pd.read_csv(DATA_PATH / 'datasets.csv', sep=';')",
                 "no hardcoded absolute paths",
             ),
@@ -1312,9 +1333,24 @@ def sha256_of(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def apply_rewrites(src_name: str, text: str, rewrites) -> tuple[str, list[dict]]:
+def apply_rewrites(src_name: str, text: str, rewrites,
+                   upstream_root: Path | None = None) -> tuple[str, list[dict]]:
+    """Apply the declared rewrites for one file, in order, each anchored exactly once.
+
+    ``upstream_root`` expands UPSTREAM_ROOT_TOKEN in an anchor, so the table can quote upstream's
+    hard-coded checkout path without this repository storing one.  The anchor hash recorded in
+    PORT_MANIFEST.json is taken AFTER expansion, which is what makes a re-run on another machine
+    comparable with the shipped manifest.
+    """
     applied = []
     for old, new, reason in rewrites:
+        if UPSTREAM_ROOT_TOKEN in old or UPSTREAM_ROOT_TOKEN in new:
+            if upstream_root is None:
+                raise SystemExit(
+                    f"{src_name}: a rewrite quotes {UPSTREAM_ROOT_TOKEN}, so this run needs "
+                    f"--upstream <the source study's checkout> (publicly: {UPSTREAM_REPO})")
+            old = old.replace(UPSTREAM_ROOT_TOKEN, str(upstream_root))
+            new = new.replace(UPSTREAM_ROOT_TOKEN, str(upstream_root))
         n = text.count(old)
         if n != 1:
             raise SystemExit(
@@ -1335,7 +1371,7 @@ def port_file(upstream: Path, rel_src: str) -> tuple[str, str, list, str]:
         raise KeyError(rel_src)
     rel_dest, rewrites = PORT_MAP[rel_src]
     text, origin = read_upstream(upstream, rel_src)
-    ported, applied = apply_rewrites(rel_src, text, rewrites)
+    ported, applied = apply_rewrites(rel_src, text, rewrites, upstream)
     body = HEADER.format(
         src=rel_src, origin=origin, sha_in=sha256_of(text), sha_out=sha256_of(ported)
     ) + ported
@@ -1346,7 +1382,8 @@ def port_head_variant(upstream: Path) -> tuple[str, str, list, str]:
     """The committed QE-tree builder, verbatim, under a name that says what it is.
 
     The working tree and HEAD disagree about how a quantification-error tree is grown
-    (2385e40 is titled "found another bug with qtree. gotta fix before rerunning"), so
+    (the study's HEAD commit of 2026-06-13 00:50 is titled "found another bug with qtree. gotta
+    fix before rerunning"), so
     both frontiers are pinned in tests/unit/test_pruning_invariants.py and neither file
     may change shape without a golden diff.
     """
@@ -1356,8 +1393,10 @@ def port_head_variant(upstream: Path) -> tuple[str, str, list, str]:
         raise KeyError(f"{rel_src} not in HEAD")
     text = blob.decode("utf-8")
     ast.parse(text)
-    head = git_head(upstream) or "HEAD"
-    origin = f"git:HEAD {head[:7]} (committed blob; the working tree differs — divergent variant)"
+    # Named by role, not by revision: the sha of the source study's commit is its filesystem-free
+    # identifier in the study's own history, and nothing in this deposit can resolve it.  What the
+    # file IS — the committed builder, against the working-tree one beside it — is the fact.
+    origin = "git:HEAD of the source study (committed blob; the working tree differs — divergent variant)"
     body = HEADER.format(
         src=f"{rel_src}  [COMMITTED BLOB, not the last-run state]",
         origin=origin,
@@ -1395,9 +1434,16 @@ def main() -> int:
         raise SystemExit(f"upstream not found: {upstream}")
 
     pkg = REPO_ROOT / "src" / "leafem"
+    # No checkout path and no revision sha: both would describe the machine that ran the port and
+    # resolve for nobody else.  What survives is what a reader can verify -- the public location of
+    # the study, and per file the sha256 of the exact upstream bytes the port was cut from.
     manifest: dict = {
-        "upstream_root": str(upstream),
-        "upstream_git_head": git_head(upstream),
+        "upstream_repository": UPSTREAM_REPO,
+        "upstream_revision": ("committed HEAD of the source study as of the port (2026-06-13); its "
+                              "sha is deliberately not restated here -- the per-file sha_in values "
+                              "below identify the exact bytes"),
+        "upstream_checkout": ("the --upstream directory of whoever ran the port; not recorded, "
+                              "because a path of that kind is a fact about one machine"),
         "files": [],
     }
     bad = 0
@@ -1445,7 +1491,7 @@ def main() -> int:
         (pkg / "PORT_MANIFEST.json").write_text(
             json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
         )
-        print(f"wrote    src/leafem/PORT_MANIFEST.json (head {manifest['upstream_git_head']})")
+        print("wrote    src/leafem/PORT_MANIFEST.json")
 
     if args.check and bad:
         print(f"\n{bad} ported file(s) drifted from upstream")

@@ -397,7 +397,7 @@ def format_command(proto: dict, entry: dict, *, manifest: str | None = None,
         manifest = entry.get("manifest")
     runner = entry.get("runner", FROZEN_RUNNER)
     python = entry.get("interpreter", ".venv/bin/python")
-    raw_out = raw_out or f"results/_scratch/protocol_replay/{entry['name']}"
+    raw_out = raw_out or f"results/work/protocol_replay/{entry['name']}"
     # A single cell: the runner takes a manifest FILE, not a unit, so the printed block makes
     # that file first and then runs — verbatim in bash, with no placeholder to fill in.
     warnings = []
@@ -509,7 +509,7 @@ def main(argv=None) -> int:
             s.add_argument("--unit", default=None,
                            help="one design cell, dataset,seed,dt_idx,train_idx,test_idx")
             s.add_argument("--raw-out", default=None,
-                           help="where the runner writes (default results/_scratch/protocol_replay/<arm>: "
+                           help="where the runner writes (default results/work/protocol_replay/<arm>: "
                                 "never results/raw/, which is read-only provenance)")
     c = sub.add_parser("check", help="exit 2 if caller flags conflict with the arm's recipe")
     c.add_argument("--arm", required=True)

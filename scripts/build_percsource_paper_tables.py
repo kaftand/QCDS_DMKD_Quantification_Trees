@@ -3,8 +3,8 @@
 Emits, for each view (binary, multiclass) x dataset source (paper = original study, quapy =
 quantification benchmark collections):
 
-    results/_scratch/ae_<view>_paper.tex      40 / 17 rows
-    results/_scratch/ae_<view>_quapy.tex      26 /  9 rows
+    results/work/ae_<view>_paper.tex      40 / 17 rows
+    results/work/ae_<view>_quapy.tex      26 /  9 rows
 
 The binary quapy table is 26 rows because the WDBC collection the arrivals re-fetched is excluded as a
 duplicate of the study's own ``bc-cat``; see EXCLUDED_DATASETS in scripts/build_merged_paper_tables.py.
@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 from load_merged_builder import function_text, load                                   # noqa: E402
 from leafem.aggregate.stats import critical_difference                                # noqa: E402
 
-OUT = os.path.join(os.path.dirname(HERE), "results", "_scratch")
+OUT = os.path.join(os.path.dirname(HERE), "results", "work")
 SOURCES = [("paper", "paper"), ("quapy", "quapy")]
 PHRASE = {                                                     # caption wording per dataset source
     "paper": "the original study's collections",
@@ -209,7 +209,8 @@ def check_cd(cd_by, parts):
 def check_identity(written, merged_csv, merged_tex=None, m=None):
     """Check 2: every printed number in a per-source file equals the merged table's for that cell.
 
-    The reference is the committed results/_scratch/ae_<view>_merged_cells.csv, i.e. the same
+    The reference is results/work/ae_<view>_merged_cells.csv -- the merged-cells file this
+    same run of the pipeline wrote one stage earlier, i.e. the same
     per-dataset values the merged table is built from, read back as printed strings ("%.3f", the
     house rounding).  The bold/italic marking is re-derived from those values and compared too, so
     the check covers the emphasis rule and not just the digits.  When ae_<view>_merged.tex is

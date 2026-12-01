@@ -37,8 +37,8 @@ Provenance of the numbers
   cats every ``*.csv`` under one directory and left-joins ``data_index.csv`` for ``mode``.
   Because ``--raw-path`` takes a single directory and ``data/data_index.csv`` has no quapy
   rows, a staging directory of symlinks (both arms, prefixed) plus a combined index
-  (paper + quapy registry) is built here, exactly as documented in
-  ``results/_scratch/panels_val40_2026-11-23/NOTES.md`` §1.
+  (paper + quapy registry) is built here, in this script, on every run — ``main()``'s
+  ``stage_dir`` is that directory, and nothing about it is hand-made or kept by hand.
 * Filters: ``main()``'s ``min_calibration_samples != 1`` (both arms carry only the value 5,
   asserted below) and ``--drop-degen``'s row-level ``n_leaves_retained == 1`` drop
   (analysis.py:371-428), then ``plot_binary_prevalence``'s own chain (analysis.py:190-208):
@@ -72,16 +72,16 @@ our own tables, not with the image.  Any of it is a one-dictionary edit
 
 Run
 ---
-    cd /gpfs/data/bershteynlab/EMOD/kaftad01/lq2026
+    cd "$(git rev-parse --show-toplevel)"      # the top of this checkout, wherever you cloned it
     env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV \\
-        MPLCONFIGDIR=$PWD/results/_scratch/mpl \\
+        MPLCONFIGDIR=$PWD/results/work/mpl \\
         .venv/bin/python scripts/make_panels_paper_style.py
 
     # the regeneration run, with a fresh anchor and an independent longhand recomputation of one
     # dataset's 324 points straight from the raw CSVs.  Do NOT add --use-cache here: the cached
     # frame predates the two new columns and would validate against stale expectations.
     .venv/bin/python scripts/make_panels_paper_style.py \\
-        --capture results/_scratch/panels_val40_msedy_2026-11-30/captured_lines.json \\
+        --capture results/work/panels_val40_msedy_2026-11-30/captured_lines.json \\
         --longhand-dataset dota2
 
 Outputs (PNG raster + vector PDF; the frozen code only ever saved PNG):
@@ -120,13 +120,13 @@ ARMS = {
 #: n_classes>2, which the mode=='binary' filter removes anyway.  They are named and read by
 #: scripts/build_figure_cells_ms_edy.py, which owns the multiclass figures.
 MSDY_ARMS = ("msedy_paper", "msedy_quapy")
-SCRATCH = REPO / "results/_scratch/panels_val40_paper_style"
+SCRATCH = REPO / "results/work/panels_val40_paper_style"
 #: The gate.  Re-anchored on 2026-11-29 to the de-duplicated population (66 datasets); the capture this
 #: figure was originally audited against lives at PRE_DEDUP_RECORDED and is still reported against, and
 #: still holds for the pre-dedup population that produced paper/figures/...panels_val40.png.
 #: Re-anchored on 2026-11-30 for the 9-estimator population (27 lines / 324 points).  The gate is
 #: no weaker than it was: --longhand-dataset rebuilt these coordinates from the raw CSV text first.
-RECORDED = (REPO / "results/_scratch/panels_val40_msedy_2026-11-30/captured_lines.json")
+RECORDED = (REPO / "results/work/panels_val40_msedy_2026-11-30/captured_lines.json")
 RECORDED_KEY = "capture_full/plots/binary_predicted_vs_actual_by_tree_panels.png"
 FROZEN = REPO / "src/leafem/aggregate/analysis.py"
 PAPER_INDEX = REPO / "data/data_index.csv"
@@ -146,25 +146,23 @@ EXPECTED_POINTS = EXPECTED_LINES * SHIFT_LEVELS              # 324 points, was 2
 
 #: The figure's population is the binary appendix table's population, so the two must shed the same
 #: rows.  ``EXCLUDED_DATASETS`` in ``scripts/build_merged_paper_tables.py`` is the one list of duplicate
-#: collections the analysis drops (today: ``qp_wdbc``, the arrivals' re-fetch of the UCI WDBC file the
-#: study itself loaded as ``bc-cat`` — see results/_scratch/dataset_duplicates.md §2).  It is read out of
-#: that file's *source text* rather than imported, because importing the builder would import
-#: ``leafem.aggregate`` before ``import_frozen`` has set ``LEAFEM_DATA_PATH``.
+#: collections the analysis drops (today: ``qp_wdbc``, the arrivals' re-fetch of the same upstream
+#: file the study loaded as ``bc-cat``; why it is one dataset and not two preparations is documented
+#: beside ``EXCLUDED_DATASETS`` itself, and the exclusion is asserted there, not assumed).
+#: It is read out of that file's *source text* rather than imported, because importing the builder
+#: would import ``leafem.aggregate`` before ``import_frozen`` has set ``LEAFEM_DATA_PATH``.
 #: The binary appendix table's row set.  scripts/build_figure_cells_ms_edy.py writes the same file
 #: WITH the Median Sweep and EDy columns; whichever exists is used, so the figure follows the tables
 #: as soon as they carry the new columns and still works while they do not.
-MERGED_CELLS_BINARY = REPO / "results/_scratch/figures_msedy_2026-11-30/cells_binary_msedy.csv"
-MERGED_CELLS_BINARY_FALLBACK = REPO / "results/_scratch/ae_binary_merged_cells.csv"
+MERGED_CELLS_BINARY = REPO / "results/work/figures_msedy_2026-11-30/cells_binary_msedy.csv"
+MERGED_CELLS_BINARY_FALLBACK = REPO / "results/work/ae_binary_merged_cells.csv"
 MERGED_BUILDER = REPO / "scripts/build_merged_paper_tables.py"
-#: Reference captures from before the dedup (2026-11-23) and before the two new algorithms
-#: (2026-11-29), kept for the old-vs-new comparison only.  Neither can be gated on any more: neither
-#: contains a Median Sweep or EDy line to compare with.
-#: The 2026-11-29 capture: 66 datasets, 7 estimators, 21 lines.  Everything this figure shares with
-#: it can be compared point for point; the Median Sweep / EDy lines are new and reported as such.
-PRE_DEDUP_RECORDED = REPO / "results/_scratch/panels_val40_dedup_2026-11-29/captured_lines.json"
-#: And the 2026-11-23 one, before the duplicate was dropped (67 datasets) — the figure that is still
-#: sitting in paper/figures under the plain and _legend names.
-PRE_DEDUP_RECORDED_2026_11_23 = REPO / "results/_scratch/panels_val40_2026-11-23/captured_lines.json"
+#: An earlier capture of the same figure's coordinates, used by --compare-recorded for a report-only
+#: old-vs-new reading of how far the dropped duplicate moved the shared lines.  Captures live in the
+#: working area, so a clone that has not drawn this figure yet has none: the script says so and
+#: carries on.  Neither capture can be gated on any more — neither contains a Median Sweep or EDy
+#: line to compare with (the 2026-11-29 one: 66 datasets, 7 estimators, 21 lines).
+PRE_DEDUP_RECORDED = REPO / "results/work/panels_val40_dedup_2026-11-29/captured_lines.json"
 
 #: Legend wording.  ``Leaf EM``/``KDEy`` are the table spellings, ``KDEyML`` the CD-diagram
 #: spelling; the reference image prints ``Leaf-EM``.  This dict is the only place to edit.
@@ -496,8 +494,7 @@ def load_and_filter(analysis, raw_dir: Path, cache: Path | None, use_cache: bool
         before = len(frame)
         frame = frame[~frame["dataset"].isin(exc)].copy()
         log(f"duplicate exclusion: dropped {before - len(frame):,} rows of {present} "
-            f"(EXCLUDED_DATASETS in scripts/build_merged_paper_tables.py; "
-            f"results/_scratch/dataset_duplicates.md §2)")
+            f"(EXCLUDED_DATASETS in scripts/build_merged_paper_tables.py)")
     elif exc:
         log(f"duplicate exclusion: nothing left to drop among {sorted(exc)} "
             f"(cached frame was already written after the exclusion)")
@@ -574,8 +571,14 @@ def check_against_recorded(lines, recorded_path: Path) -> float:
     """Assert every plotted coordinate equals the audited one; return the max |delta|."""
     if not recorded_path.is_file():
         raise SystemExit(
-            f"audited coordinates not found at {recorded_path}; re-run with "
-            f"--longhand-dataset <name> to rebuild the evidence from the raw CSVs instead")
+            f"audited coordinates not found at {recorded_path}\n"
+            "   that file is a previous run's capture in the working area (results/work/, derived "
+            "state: a fresh clone has none), not an input this repository ships.  To make the "
+            "evidence and gate on it in one run:\n"
+            f"       .venv/bin/python scripts/make_panels_paper_style.py --capture {recorded_path} "
+            "--longhand-dataset <one dataset in the population>\n"
+            "   which rebuilds every coordinate longhand from the raw CSVs first (see the Run block "
+            "of this file's docstring)")
     recorded = _read_recorded(recorded_path)
     worst, where, npts = _max_delta(lines, recorded)
     log(f"vs audited {npts * 2} coordinates: max |delta| = {worst:.3e}"

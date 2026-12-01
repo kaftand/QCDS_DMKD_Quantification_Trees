@@ -10,9 +10,9 @@ the canonical maximum and the canonical minimum, and the canonical spread inside
 
     env -u PYTHONPATH -u PYTHONHOME -u VIRTUAL_ENV .venv/bin/python scripts/check_figure_arm_coverage.py
 
-Needs the canonical `read_arm` caches (results/_scratch/merged_cells_{paper,quapy}_fixed.pkl) and
+Needs the canonical `read_arm` caches (results/work/merged_cells_{paper,quapy}_fixed.pkl) and
 the msdysedy caches written by scripts/build_figure_cells_ms_edy.py under
-results/_scratch/figures_msedy_2026-11-30/.  Read-only; writes nothing.
+results/work/figures_msedy_2026-11-30/.  Read-only; writes nothing.
 
 Two facts this script does NOT have to find, because the arms record them next to the CSVs:
 ``failed_chunks.log`` reports ``failed_chunks=0`` for every task of all four msdysedy arrays
@@ -27,7 +27,7 @@ compared on a different set of trials than another.
 import pandas as pd
 
 U = ["dataset", "seed", "dt_ratio", "train_distribution", "test_distribution"]
-OUT = "results/_scratch/figures_msedy_2026-11-30"
+OUT = "results/work/figures_msedy_2026-11-30"
 
 
 def counts(d):
@@ -46,7 +46,7 @@ for view, is_view in (("binary", lambda n: n == 2), ("multiclass", lambda n: n >
     tot_cells = tot_short = 0
     worst = []
     for fam in ("paper", "quapy"):
-        can = pd.read_pickle(f"results/_scratch/merged_cells_{fam}_fixed.pkl")
+        can = pd.read_pickle(f"results/work/merged_cells_{fam}_fixed.pkl")
         can = can[is_view(can.n_classes)]
         msy, _floors = pd.read_pickle(f"{OUT}/cells_{fam}_{view}_msedy.pkl")
         # The population is the collections this arm ran at all; a dataset the arm never touched

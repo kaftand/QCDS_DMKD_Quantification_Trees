@@ -54,7 +54,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data"
 MANIFEST = DATA / "quapy_manifest.csv"
-QUAPY_CACHE = REPO / "results" / "_scratch" / "quapy_data"
+QUAPY_CACHE = REPO / "results" / "work" / "quapy_data"
 INDEX = DATA / "data_index.csv"
 
 # quapy's own lists, imported rather than copied so a quapy upgrade moves the inventory with it.

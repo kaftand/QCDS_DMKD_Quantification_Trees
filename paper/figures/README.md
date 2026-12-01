@@ -15,7 +15,7 @@ the table builder's own output:
 | `min_calibration_samples == 5` | §Tree Construction; the grid sweeps 0/1/5 and two thirds is not in the paper |
 | a cell is dropped when *its own* tree was single-node (`n_leaves_retained <= 1`) | the per-column reading, [../paper/README.md](../paper/README.md) |
 | `wdbc`/`qp_wdbc` counted once | `EXCLUDED_DATASETS` in [../scripts/build_merged_paper_tables.py](../scripts/build_merged_paper_tables.py) |
-| binary = 40 study + 26 QuaPy arrivals = **66 collections**; multiclass = 17 + 9 = **26** | `results/_scratch/figures_msedy_2026-11-30/cells_{binary,multiclass}_msedy.csv` |
+| binary = 40 study + 26 QuaPy arrivals = **66 collections**; multiclass = 17 + 9 = **26** | `results/work/figures_msedy_2026-11-30/cells_{binary,multiclass}_msedy.csv` |
 | DyS never appears | dropped at read time by every script named below |
 | Median Sweep is binary-only | the multiclass arms ran EDy alone |
 
@@ -36,8 +36,8 @@ and per-tree.
 .venv/bin/python scripts/build_figure_cells_ms_edy.py
 # 2. the diagrams themselves (autorank geometry, two-tone Tree|Algorithm labels, no title)
 .venv/bin/python scripts/cd_diagrams_repo_style.py \
-    --ranks-dir results/_scratch/figures_msedy_2026-11-30/cd_diagrams --outdir paper/figures
-cp results/_scratch/figures_msedy_2026-11-30/cd_diagrams/cd_values.csv paper/figures/
+    --ranks-dir results/work/figures_msedy_2026-11-30/cd_diagrams --outdir paper/figures
+cp results/work/figures_msedy_2026-11-30/cd_diagrams/cd_values.csv paper/figures/
 ```
 
 | diagram | k (was) | N | CD (was) |
@@ -65,7 +65,7 @@ estimators × 12 shift levels), proved by `max |delta| = 0` cross-checks in both
 
 | file | what it is | command |
 |---|---|---|
-| `…_val40_paperstyle.png/.pdf` | house style: larger type, y ticks on the leftmost panel only, no title, display labels (`SLD (TS)`, `Median Sweep`) | `.venv/bin/python scripts/make_panels_paper_style.py --capture results/_scratch/panels_val40_msedy_2026-11-30/captured_lines.json --longhand-dataset dota2` |
+| `…_val40_paperstyle.png/.pdf` | house style: larger type, y ticks on the leftmost panel only, no title, display labels (`SLD (TS)`, `Median Sweep`) | `.venv/bin/python scripts/make_panels_paper_style.py --capture results/work/panels_val40_msedy_2026-11-30/captured_lines.json --longhand-dataset dota2` |
 | `…_val40.png` | the frozen port's own rendering (suptitle and all), with only the colour cycle corrected | `.venv/bin/python scripts/make_panels_frozen_style.py` |
 | `…_val40_legend.png` | the same, `include_legend=True` | idem |
 | `…_val40_legend_3in.png` | the same at a 3 in panel row | idem |

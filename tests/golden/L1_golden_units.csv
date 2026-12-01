@@ -1,10 +1,10 @@
 # L1 golden rows.  DO NOT HAND-EDIT -- regenerate with scripts/ladder.py golden --write.
-# source of truth: /gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/raw
+# source of truth: raw — a results directory of the source study, not redistributed here (see the arm_dir entries of configs/protocol.toml)
 # units: 20   rows: 552   joined: 552   rows without an upstream twin: 0
 # tolerance policy: exact on n_leaves_retained/prevalence strings, atol=1e-10 on AE/RAE/NKLD, per-estimator overrides {'kdey': 0.0001, 'pacc': 1e-08} (measured against the ported code's own output)
 # engine: working tree (last run)
 # git_sha=4eba6c0db8166f34884b5e4a7fc29a06666b8a10-dirty  env_hash=55181e9575e9251f
-# regenerate: python scripts/ladder.py golden --raw-dir /gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/raw --n 20 --trees qeb qcqb --write
+# regenerate: python scripts/ladder.py golden --raw-dir <path to the source study's raw/> --n 20 --trees qeb qcqb --write
 dataset,seed,n_classes,dt_ratio,train_distribution,test_distribution,tree,estimator,min_calibration_samples,n_leaves_retained,AE,RAE,NKLD,true_prevalence,pred_prevalence
 adult,1337,2,0.1/0.9,[0.1 0.9],[0.1 0.9],qeb,leaf_em,1,8,0.01972165341492607,0.01837616698538213,8.830754234434579e-05,0.099946;0.900054,0.090086;0.909914
 adult,1337,2,0.1/0.9,[0.1 0.9],[0.1 0.9],qeb,pacc,1,8,0.22800587234858954,0.21245044194693913,0.010278221433488,0.099946;0.900054,0.213949;0.786051

@@ -56,7 +56,7 @@ from leafem.experiment.runner_matrix import (  # noqa: E402
 from leafem.pruning import DictTreeAdapter, SklearnTreeAdapter  # noqa: E402
 from leafem.solvers import em_estimate_prevalence  # noqa: E402
 from leafem._frozen import tree_variants as tv_last_run  # working tree: the last-run state  # noqa: E402
-from leafem._frozen import tree_variants_head_2385e40 as tv_head  # committed blob  # noqa: E402
+from leafem._frozen import tree_variants_committed as tv_head  # committed blob  # noqa: E402
 from leafem.trees import (  # noqa: E402
     ClassificationQuantificationBalancingTree,
     ClassificationTree,
@@ -82,12 +82,12 @@ def quiet():
 
 #: Two builds of the QE tree exist upstream and they are *not* equivalent
 #: `last_run` is the upstream working tree — the state that
-#: produced results/raw and therefore this repo's frozen baseline; `head_2385e40` is the
+#: produced results/raw and therefore this repo's frozen baseline; `head_committed` is the
 #: commit made an hour earlier, whose QE builder grows a materially shallower tree.
 #: T-P1 pins both so the divergence is a measured fact in the test suite, not a footnote.
 ENGINES = {
     "last_run": tv_last_run,        # upstream working tree, mtime 2026-06-13 02:28
-    "head_2385e40": tv_head,      # upstream HEAD, committed 2026-06-13 00:50
+    "head_committed": tv_head,      # upstream HEAD, committed 2026-06-13 00:50
 }
 
 
@@ -241,18 +241,18 @@ class TestPruningRetainsEveryInstance(unittest.TestCase):
 
         Both QE-tree states are pinned, because upstream changed the builder *and* left
         the change uncommitted: `last_run` is the working tree (the state that produced
-        `results/raw`, and therefore the frozen baseline of this repo), `head_2385e40` the
+        `results/raw`, and therefore the frozen baseline of this repo), `head_committed` the
         commit of the same morning.  On identical data and seed the two disagree by up to
         4x in retained leaves, which is why neither may move silently and why "which
         engine?" is a question every number from this code has to be able to answer.
         """
         goldens = {
-            ("head_2385e40", "binary", "gini"): [14, 7, 3, 2],
-            ("head_2385e40", "binary", "qeb"): [7, 7, 5, 2],
-            ("head_2385e40", "binary", "qcqb"): [8, 6, 4, 2],
-            ("head_2385e40", "multi", "gini"): [19, 13, 5, 2],
-            ("head_2385e40", "multi", "qeb"): [8, 8, 6, 2],
-            ("head_2385e40", "multi", "qcqb"): [8, 8, 7, 2],
+            ("head_committed", "binary", "gini"): [14, 7, 3, 2],
+            ("head_committed", "binary", "qeb"): [7, 7, 5, 2],
+            ("head_committed", "binary", "qcqb"): [8, 6, 4, 2],
+            ("head_committed", "multi", "gini"): [19, 13, 5, 2],
+            ("head_committed", "multi", "qeb"): [8, 8, 6, 2],
+            ("head_committed", "multi", "qcqb"): [8, 8, 7, 2],
             ("last_run", "binary", "gini"): [14, 7, 3, 2],
             ("last_run", "binary", "qeb"): [25, 16, 6, 2],
             ("last_run", "binary", "qcqb"): [25, 16, 6, 2],
@@ -277,7 +277,7 @@ class TestPruningRetainsEveryInstance(unittest.TestCase):
         """The divergence itself, as an assertion — nobody may 'resync' them silently."""
         for scene in ("binary", "multi"):
             for tree_name in ("qeb", "qcqb"):
-                a = [prune(scene, tree_name, mc, engine="head_2385e40").n_leaves_retained_
+                a = [prune(scene, tree_name, mc, engine="head_committed").n_leaves_retained_
                      for mc in MIN_CAL_GRID]
                 b = [prune(scene, tree_name, mc, engine="last_run").n_leaves_retained_
                      for mc in MIN_CAL_GRID]
@@ -492,7 +492,7 @@ class TestPruningSilentLabelLoss(unittest.TestCase):
         docstring calls "lossy".  Pinned for both QE-tree builds, because the damage
         scales with tree depth: 0.399 on the committed build, 0.0516 on the last-run one.
         """
-        for engine in ("head_2385e40", "last_run"):
+        for engine in ("head_committed", "last_run"):
             with self.subTest(engine=engine):
                 self._fallback_case(engine)
 
@@ -502,7 +502,7 @@ class TestPruningSilentLabelLoss(unittest.TestCase):
         # tree, so the one-hot fallback destroys proportionally more information there —
         # 0.399 vs 0.0516 max posterior error on the same scene.
         expected = {
-            "head_2385e40": {"leaves": 7, "mixed_exact": 4, "posterior_err": 0.399},
+            "head_committed": {"leaves": 7, "mixed_exact": 4, "posterior_err": 0.399},
             "last_run": {"leaves": 25, "mixed_exact": 2, "posterior_err": 0.05163157894736847},
         }
         with quiet():

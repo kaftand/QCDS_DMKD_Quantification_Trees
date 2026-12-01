@@ -13,7 +13,7 @@ multiclass views:
                         per tree, pooled over both dataset sources.
   ae_<view>_summary_bysource.tex  the same statistic split by dataset source.
 
-Nothing is recomputed here: this reads results/_scratch/ae_<view>_merged_cells.csv,
+Nothing is recomputed here: this reads results/work/ae_<view>_merged_cells.csv,
 written by scripts/build_merged_paper_tables.py, so numbers stay identical to the
 merged tables and to the critical-difference diagrams.
 """
@@ -23,7 +23,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-OUT = "results/_scratch"
+OUT = "results/work"
 TREES = ["gini", "qcqb", "qeb"]
 TREE_LABEL = {"gini": "Gini", "qcqb": "CQB", "qeb": "CEB"}
 EST_LABEL = {

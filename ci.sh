@@ -17,7 +17,7 @@ if ! "$PY" -c 'import sys, numpy, pandas, sklearn; assert sys.version_info[:2] >
     "$PY" -c 'import sys; print("    saw python " + sys.version.split()[0] + " at " + sys.executable)' 2>/dev/null || echo "    saw no usable python at $PY"
     exit 1
 fi
-export MPLCONFIGDIR="${MPLCONFIGDIR:-$PWD/results/_scratch/mpl}"; mkdir -p "$MPLCONFIGDIR"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$PWD/results/work/mpl}"; mkdir -p "$MPLCONFIGDIR"
 unset PYTHONPATH PYTHONHOME VIRTUAL_ENV 2>/dev/null || true
 # Deliberate, not defensive: if the interpreter you are using has leafem installed as an editable
 # package pointing at some other checkout, the tests would silently grade that checkout instead of

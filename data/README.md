@@ -119,15 +119,17 @@ measured:
   twitter sets.  The fix is a vocabulary cut (`min_df`), which is my parameter, not quapy's dataset.
 
 Not yet measured: the LeQua 2022/2024 tasks and IFCB — though they were paid for.  A timed-out
-attempt left **24 GB** of extracted LeQua 2022 and **3.1 GB** of IFCB in the scratch cache before
+attempt left **24 GB** of extracted LeQua 2022 and **3.1 GB** of IFCB in the download cache before
 either matrix was constructed (since deleted; the UCI caches, 217 MB, stay because `prep.py`'s
 rebuild path uses them).  At the observed throughput — ~90 MB in 40 minutes for one archive — a
 first measurement of these families is hours of download, and belongs on a node with a long wall
 time, not in a session shell.  They are the plausible remainder — LeQua
 ships vector tasks alongside the text ones, and IFCB is a small continuous benchmark — and the
-measurement is a 20-line script against the cache in `results/_scratch/quapy_data`, which is already
-populated.  Run it on a node, not in a session shell: the imdb download alone is 1.46 GB and quapy
-prints a progress line per 0.01 MB to stdout.
+measurement is a 20-line script against the quapy download cache, the directory
+`scripts/add_quapy_datasets.py` fills at `results/work/quapy_data/`.  That cache is the working area
+of the machine that ran the fetches and is not part of this deposit, so a fresh clone pays the
+download first.  Run it on a node, not in a session shell: the imdb download alone is 1.46 GB and
+quapy prints a progress line per 0.01 MB to stdout.
 
 If the text family is wanted, the decision to make is explicit: store dense float32 at some
 `min_df` (and record in `prep.py` that the vocabulary is ours), or teach a loader to carry sparse

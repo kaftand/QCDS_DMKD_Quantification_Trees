@@ -6,7 +6,7 @@ this counts exactly the bold marks a reader sees: across all three trees for the
 one tree for ae_<view>_<population>_<tree>.tex.  Rows where two algorithms tie at the minimum are
 counted for both, and the tie census is printed so the double count is visible rather than hidden.
 
-Reads results/_scratch/ae_<view>_merged_cells.csv, the same file both the wide tables and
+Reads results/work/ae_<view>_merged_cells.csv, the same file both the wide tables and
 scripts/make_per_tree_tables.py build from — nothing is recomputed from the raw arms here.
 
 The second block answers the sharper question: which single (tree, algorithm) column wins the most
@@ -27,7 +27,7 @@ EST_LABEL = {"acc": "ACC", "edy": "EDy", "hdx": "HDy", "kdey": "KDEy", "leaf_em"
              "ms": "MS", "pacc": "PACC", "sld": "SLD", "sld_ts": "SLD (TS)"}
 
 for view in ("binary", "multiclass"):
-    d = pd.read_csv(f"results/_scratch/ae_{view}_merged_cells.csv", index_col=0)
+    d = pd.read_csv(f"results/work/ae_{view}_merged_cells.csv", index_col=0)
     fam, cols = d["family"], [c for c in d.columns if "|" in c]
     d = d[cols]
     hit = d[cols].sub(d[cols].min(axis=1), axis=0).abs().le(TOL)

@@ -5,7 +5,10 @@ import pandas as pd
 
 
 def prep_data(binned=False):
-    local_path = os.path.join(os.path.dirname(__file__), "../theorem/all-data-raw.csv")
+    # Sibling collection's already-downloaded copy, if this checkout has one: named from the
+    # data/ root rather than with a parent-directory hop, so it resolves the same from anywhere.
+    local_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              "theorem/all-data-raw.csv")
     url = local_path if os.path.exists(local_path) else os.environ.get("THEOREM_URL", "all-data-raw.csv")
 
     colnames = ["att" + str(i + 1) for i in range(58)]
