@@ -57,8 +57,18 @@ step "git-lfs objects are intact"
 # check is skipped rather than reported as a failure -- but a clone whose LFS store is truncated
 # would otherwise pass everything below and fail twelve dataset tests for the wrong reason.
 if command -v git-lfs >/dev/null 2>&1 && git rev-parse --git-dir >/dev/null 2>&1; then
-    git lfs fsck --pointers 2>&1 | tail -2
-    git lfs fsck 2>&1 | tail -1
+    # --pointers arrived after git-lfs 2.16; on older clients the plain fsck (which hashes every
+    # object, the stronger check) is the only form that parses at all.
+    mkdir -p logs
+    if ! git lfs fsck --pointers >logs/ci_lfs.log 2>&1; then
+        if grep -qi "unknown flag" logs/ci_lfs.log; then
+            git lfs fsck 2>&1 | tail -1
+        else
+            tail -2 logs/ci_lfs.log; exit 1
+        fi
+    else
+        tail -2 logs/ci_lfs.log
+    fi
 elif [ -d "$(git rev-parse --git-dir 2>/dev/null)" ]; then
     echo "SKIP: git-lfs client not installed, so the 107 matrices cannot be verified here"
 fi
