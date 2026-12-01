@@ -1,0 +1,34 @@
+\begin{sidewaystable}[htbp]
+\centering
+\caption{Absolute Error by Multiclass Dataset, Tree Type, and Algorithm, for the original study's collections. Every row uses a 60/40 split of the training pool into fit and calibration data, requires at least 5 calibration samples of each class on both sides of every split under consideration, trains the quantifier-estimation trees with inverse training-set prevalence weights, and selects the KDEy bandwidth for each experiment by resampling that experiment's own calibration data. \textbf{Bold} indicates the lowest value in each row overall. \textit{Italic} indicates the lowest value within each tree type per row. This table covers the original study's collections only, and the Friedman test, both mean-rank rows and both Nemenyi critical differences are computed over its 17 datasets and their 21 tree-and-algorithm columns (7 algorithms per tree), so they are not comparable with the other dataset source. A Friedman test indicated statistical significance (p \num{6e-30}) of performance differences. Summary rows report mean rank across datasets (Nemenyi critical difference: 7.5957) and mean rank within each tree type (Nemenyi critical difference: 2.1851).}
+\label{tab:ae_multiclass_paper}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|ccccccc|ccccccc|ccccccc}
+\toprule
+\multicolumn{7}{c|}{Gini} & \multicolumn{7}{c|}{CQB} & \multicolumn{7}{c}{CEB} \\
+\cmidrule(lr){2-8} \cmidrule(lr){9-15} \cmidrule(lr){16-22}
+Dataset & ACC & EDy & KDEy & Leaf EM & PACC & SLD & SLD (TS) & ACC & EDy & KDEy & Leaf EM & PACC & SLD & SLD (TS) & ACC & EDy & KDEy & Leaf EM & PACC & SLD & SLD (TS) \\
+\midrule
+bike & 0.266 & \textit{\textbf{0.211}} & 0.236 & 0.248 & 0.230 & 0.254 & 0.523 & 0.403 & \textit{0.288} & 0.329 & 0.336 & 0.358 & 0.329 & 0.857 & 0.455 & \textit{0.319} & 0.352 & 0.344 & 0.407 & 0.335 & 0.910 \\
+blog & 0.305 & \textit{0.194} & 0.226 & 0.252 & 0.261 & 0.280 & 0.670 & 0.328 & \textit{\textbf{0.185}} & 0.213 & 0.295 & 0.267 & 0.245 & 0.746 & 0.356 & \textit{0.213} & 0.261 & 0.298 & 0.281 & 0.258 & 0.803 \\
+conc & 0.448 & \textit{\textbf{0.432}} & 0.459 & 0.460 & 0.447 & 0.451 & 0.674 & \textit{0.488} & 0.498 & 0.524 & 0.502 & 0.523 & 0.492 & 0.780 & 0.622 & 0.599 & 0.627 & 0.580 & 0.626 & \textit{0.571} & 0.864 \\
+contra & 0.644 & 0.585 & 0.589 & \textit{\textbf{0.542}} & 0.656 & 0.571 & 1.109 & 0.643 & 0.578 & 0.585 & 0.563 & 0.655 & \textit{0.559} & 1.027 & 0.659 & 0.583 & 0.599 & \textit{0.553} & 0.664 & 0.564 & 1.069 \\
+diam & 0.056 & \textit{0.045} & 0.053 & 0.109 & 0.045 & 0.157 & 0.248 & 0.054 & \textit{\textbf{0.044}} & 0.056 & 0.080 & 0.046 & 0.114 & 0.128 & 0.085 & \textit{0.061} & 0.106 & 0.081 & 0.064 & 0.181 & 0.269 \\
+drugs & 0.379 & 0.301 & 0.314 & \textit{\textbf{0.294}} & 0.327 & 0.368 & 0.669 & 0.398 & \textit{0.308} & 0.329 & 0.350 & 0.346 & 0.373 & 0.617 & 0.530 & 0.432 & 0.473 & \textit{0.430} & 0.460 & 0.456 & 0.814 \\
+ener & 0.266 & \textit{0.234} & 0.364 & 0.313 & 0.250 & 0.493 & 0.934 & 0.267 & \textit{\textbf{0.207}} & 0.344 & 0.296 & 0.216 & 0.472 & 0.794 & 0.299 & \textit{0.253} & 0.394 & 0.295 & 0.268 & 0.453 & 0.836 \\
+fifa & 0.304 & 0.216 & \textit{0.187} & 0.249 & 0.271 & 0.264 & 0.671 & 0.321 & 0.187 & \textit{\textbf{0.180}} & 0.275 & 0.270 & 0.227 & 0.579 & 0.413 & \textit{0.265} & 0.280 & 0.314 & 0.367 & 0.269 & 0.734 \\
+news & 0.686 & 0.576 & 0.466 & \textit{\textbf{0.385}} & 0.649 & 0.524 & 0.896 & 0.681 & 0.521 & 0.477 & \textit{0.399} & 0.621 & 0.519 & 0.986 & 0.748 & 0.598 & 0.519 & \textit{0.408} & 0.698 & 0.505 & 1.012 \\
+nurse & 0.030 & 0.026 & \textit{\textbf{0.023}} & 0.153 & 0.026 & 0.037 & 0.053 & 0.041 & 0.037 & 0.040 & 0.134 & \textit{0.036} & 0.059 & 0.054 & 0.117 & \textit{0.096} & 0.127 & 0.164 & 0.100 & 0.144 & 0.180 \\
+craft & 0.415 & 0.338 & 0.393 & \textit{0.334} & 0.366 & 0.486 & 0.827 & 0.386 & \textit{\textbf{0.324}} & 0.377 & 0.342 & 0.355 & 0.459 & 0.691 & 0.420 & \textit{0.335} & 0.420 & 0.344 & 0.385 & 0.466 & 0.803 \\
+cond & 0.115 & \textit{0.095} & 0.103 & 0.206 & 0.096 & 0.169 & 0.371 & 0.129 & \textit{\textbf{0.091}} & 0.104 & 0.221 & 0.095 & 0.152 & 0.330 & 0.164 & \textit{0.118} & 0.147 & 0.237 & 0.130 & 0.154 & 0.399 \\
+thrm & 0.769 & 0.652 & 0.655 & 0.624 & 0.727 & \textit{0.604} & 1.109 & 0.782 & 0.622 & 0.657 & 0.627 & 0.685 & \textit{0.606} & 1.023 & 0.795 & 0.661 & 0.664 & 0.614 & 0.737 & \textit{\textbf{0.578}} & 1.001 \\
+turk & 0.754 & 0.580 & 0.627 & \textit{0.563} & 0.663 & 0.610 & 1.297 & 0.727 & \textit{\textbf{0.560}} & 0.623 & 0.619 & 0.665 & 0.594 & 1.183 & 0.726 & \textit{0.590} & 0.639 & 0.624 & 0.686 & 0.610 & 1.200 \\
+vgame & 0.639 & 0.506 & 0.455 & 0.475 & 0.610 & \textit{0.421} & 0.941 & 0.669 & 0.488 & 0.466 & 0.497 & 0.626 & \textit{0.423} & 1.011 & 0.642 & 0.478 & 0.474 & 0.489 & 0.617 & \textit{\textbf{0.419}} & 1.022 \\
+wine & 0.699 & 0.629 & 0.576 & 0.637 & 0.704 & \textit{\textbf{0.504}} & 1.031 & 0.697 & 0.629 & 0.589 & 0.665 & 0.704 & \textit{0.558} & 1.045 & 0.747 & 0.689 & 0.634 & 0.690 & 0.792 & \textit{0.574} & 1.054 \\
+yeast & 0.506 & 0.433 & 0.391 & 0.502 & 0.500 & \textit{\textbf{0.322}} & 0.799 & 0.528 & 0.482 & 0.428 & 0.562 & 0.555 & \textit{0.387} & 0.819 & 0.611 & 0.524 & 0.494 & 0.572 & 0.623 & \textit{0.445} & 0.895 \\
+\midrule
+Mean Rank & 11.35 & \textit{4.59} & 6.06 & 7.29 & 8.59 & 8.35 & 19.29 & 12.71 & \textit{\textbf{4.47}} & 7.18 & 10.18 & 10.24 & 8.06 & 18.88 & 16.24 & \textit{9.00} & 12.24 & 11.29 & 14.53 & 9.82 & 20.65 \\
+Mean Rank (per Tree) & 5.12 & \textbf{2.12} & 2.94 & 3.35 & 3.82 & 3.71 & 6.94 & 4.82 & \textbf{1.94} & 3.06 & 4.06 & 4.00 & 3.24 & 6.88 & 5.18 & \textbf{1.94} & 3.71 & 3.18 & 4.24 & 2.76 & 7.00 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}

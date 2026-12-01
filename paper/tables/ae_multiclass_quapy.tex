@@ -1,0 +1,26 @@
+\begin{sidewaystable}[htbp]
+\centering
+\caption{Absolute Error by Multiclass Dataset, Tree Type, and Algorithm, for the quantification benchmark collections. Every row uses a 60/40 split of the training pool into fit and calibration data, requires at least 5 calibration samples of each class on both sides of every split under consideration, trains the quantifier-estimation trees with inverse training-set prevalence weights, and selects the KDEy bandwidth for each experiment by resampling that experiment's own calibration data. \textbf{Bold} indicates the lowest value in each row overall. \textit{Italic} indicates the lowest value within each tree type per row. This table covers the quantification benchmark collections only, and the Friedman test, both mean-rank rows and both Nemenyi critical differences are computed over its 9 datasets and their 21 tree-and-algorithm columns (7 algorithms per tree), so they are not comparable with the other dataset source. A Friedman test indicated statistical significance (p \num{6.7e-11}) of performance differences. Summary rows report mean rank across datasets (Nemenyi critical difference: 10.4393) and mean rank within each tree type (Nemenyi critical difference: 3.0031).}
+\label{tab:ae_multiclass_quapy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|ccccccc|ccccccc|ccccccc}
+\toprule
+\multicolumn{7}{c|}{Gini} & \multicolumn{7}{c|}{CQB} & \multicolumn{7}{c}{CEB} \\
+\cmidrule(lr){2-8} \cmidrule(lr){9-15} \cmidrule(lr){16-22}
+Dataset & ACC & EDy & KDEy & Leaf EM & PACC & SLD & SLD (TS) & ACC & EDy & KDEy & Leaf EM & PACC & SLD & SLD (TS) & ACC & EDy & KDEy & Leaf EM & PACC & SLD & SLD (TS) \\
+\midrule
+academic\_success & 0.356 & 0.285 & 0.309 & \textit{\textbf{0.264}} & 0.316 & 0.412 & 0.770 & 0.380 & \textit{0.300} & 0.350 & 0.303 & 0.325 & 0.402 & 0.678 & 0.462 & 0.375 & 0.455 & \textit{0.365} & 0.427 & 0.458 & 0.844 \\
+cmc & 0.670 & 0.577 & 0.587 & \textit{\textbf{0.543}} & 0.645 & 0.567 & 1.104 & 0.639 & 0.572 & 0.581 & 0.567 & 0.649 & \textit{0.553} & 1.017 & 0.674 & 0.582 & 0.596 & \textit{0.559} & 0.666 & 0.564 & 1.050 \\
+connect\_4 & 0.247 & \textit{\textbf{0.140}} & 0.255 & 0.180 & 0.153 & 0.333 & 0.721 & 0.261 & \textit{0.151} & 0.274 & 0.262 & 0.168 & 0.335 & 0.722 & 0.272 & \textit{0.150} & 0.283 & 0.260 & 0.176 & 0.337 & 0.748 \\
+hcv & 0.939 & 0.869 & 0.797 & 0.856 & 0.976 & \textit{\textbf{0.689}} & 1.187 & 0.932 & 0.862 & 0.798 & 0.842 & 0.993 & \textit{0.725} & 1.139 & 0.870 & 0.838 & 0.783 & 0.828 & 0.965 & \textit{0.716} & 1.138 \\
+mhr & 0.508 & 0.453 & 0.454 & 0.505 & 0.502 & \textit{\textbf{0.406}} & 0.657 & 0.550 & 0.509 & 0.536 & 0.580 & 0.553 & \textit{0.449} & 0.712 & 0.581 & 0.511 & 0.545 & 0.561 & 0.555 & \textit{0.463} & 0.745 \\
+molecular & 0.192 & 0.167 & 0.173 & \textit{\textbf{0.166}} & 0.176 & 0.175 & 0.243 & 0.228 & \textit{0.176} & 0.186 & 0.250 & 0.197 & 0.225 & 0.321 & 0.260 & \textit{0.228} & 0.234 & 0.279 & 0.245 & 0.269 & 0.379 \\
+page\_block & 0.534 & 0.663 & 0.553 & 0.766 & 0.547 & \textit{\textbf{0.532}} & 0.908 & \textit{0.580} & 0.699 & 0.581 & 0.802 & 0.586 & 0.598 & 0.839 & \textit{0.626} & 0.758 & 0.642 & 0.872 & 0.642 & 0.660 & 0.859 \\
+phishing & 0.457 & 0.475 & 0.483 & 0.486 & 0.491 & \textit{\textbf{0.408}} & 0.624 & 0.450 & 0.481 & 0.478 & 0.507 & 0.483 & \textit{0.425} & 0.571 & 0.491 & 0.515 & 0.517 & 0.516 & 0.523 & \textit{0.429} & 0.596 \\
+waveform\_v1 & 0.169 & 0.137 & 0.149 & \textit{0.128} & 0.151 & 0.225 & 0.315 & 0.158 & \textit{\textbf{0.127}} & 0.143 & 0.129 & 0.138 & 0.200 & 0.240 & 0.193 & 0.146 & 0.167 & \textit{0.143} & 0.159 & 0.197 & 0.276 \\
+\midrule
+Mean Rank & 9.56 & \textit{\textbf{5.67}} & 6.56 & 6.22 & 8.78 & 6.78 & 19.67 & 10.44 & \textit{6.78} & 8.22 & 10.89 & 10.00 & 8.22 & 19.33 & 14.78 & \textit{10.11} & 12.44 & 12.00 & 13.78 & 10.56 & 20.22 \\
+Mean Rank (per Tree) & 4.56 & \textbf{2.67} & 3.44 & 2.89 & 4.33 & 3.11 & 7.00 & 3.89 & \textbf{2.44} & 3.22 & 4.11 & 4.00 & 3.33 & 7.00 & 4.33 & \textbf{2.56} & 3.44 & 3.44 & 3.89 & 3.44 & 6.89 \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}

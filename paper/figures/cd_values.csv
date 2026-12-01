@@ -1,0 +1,13 @@
+label,k,n,cd
+merged_binary_all_trees,27,66,5.106758
+merged_binary_tree_gini,9,66,1.478820
+merged_binary_tree_qcqb,9,66,1.478820
+merged_binary_tree_qeb,9,66,1.478820
+binary_paper_only,27,40,6.559749
+binary_quapy_only,27,26,8.136368
+merged_multiclass_all_trees,21,26,6.141935
+merged_multiclass_tree_gini,7,26,1.766878
+merged_multiclass_tree_qcqb,7,26,1.766878
+merged_multiclass_tree_qeb,7,26,1.766878
+multiclass_paper_only,21,17,7.595694
+multiclass_quapy_only,21,9,10.439283

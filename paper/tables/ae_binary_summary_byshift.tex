@@ -1,0 +1,28 @@
+\begin{sidewaystable}[htbp]
+\centering
+\caption{Absolute Error and mean rank by shift magnitude, Binary view, both dataset sources pooled. Shift magnitude is the absolute change of the first-class prevalence between the training and the test distribution of one experiment; the entries come from the same experiments the merged appendix table averages over (at least 5 calibration samples of each class on both sides of every split under consideration, the own-tree retention rule, the same datasets), grouped by shift bin instead of by dataset. Each dataset contributes one mean and one rank per tree per bin, as in the summary rows of the appendix tables, so these columns are comparable with those rows; the 184079 experiments behind the bins weight datasets, not trials. Rank is inside the tree's own block of algorithms, so ranks are comparable across bins of one tree but not across trees. 	extbf{Bold} marks the lowest value in a row over the error columns and, separately, over the rank columns -- the two scales are never compared with each other; 	extit{italic} marks the lowest within one tree block. The last two rows give the number of experiments and of datasets behind each bin; they are unequal, so a thin bin is indicative rather than conclusive.}
+\label{tab:ae_binary_summary_byshift}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|cccccccc|cccccccc|cccccccc}
+\toprule
+\multicolumn{8}{c|}{Gini} & \multicolumn{8}{c|}{CQB} & \multicolumn{8}{c}{CEB} \\
+\cmidrule(lr){2-9} \cmidrule(lr){10-17} \cmidrule(lr){18-25}
+ & \multicolumn{2}{c}{[0, 0.05)} & \multicolumn{2}{c}{[0.05, 0.15)} & \multicolumn{2}{c}{[0.15, 0.25)} & \multicolumn{2}{c}{[0.25, 1]} & \multicolumn{2}{c}{[0, 0.05)} & \multicolumn{2}{c}{[0.05, 0.15)} & \multicolumn{2}{c}{[0.15, 0.25)} & \multicolumn{2}{c}{[0.25, 1]} & \multicolumn{2}{c}{[0, 0.05)} & \multicolumn{2}{c}{[0.05, 0.15)} & \multicolumn{2}{c}{[0.15, 0.25)} & \multicolumn{2}{c}{[0.25, 1]} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11} \cmidrule(lr){12-13} \cmidrule(lr){14-15} \cmidrule(lr){16-17} \cmidrule(lr){18-19} \cmidrule(lr){20-21} \cmidrule(lr){22-23} \cmidrule(lr){24-25}
+Estimator & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank & AE $\downarrow$ & rank \\
+\midrule
+ACC & 0.313 & 7.92 & 0.262 & 7.82 & \textit{\textbf{0.208}} & 7.41 & 0.296 & \textit{\textbf{5.00}} & 0.391 & 8.14 & 0.326 & 8.06 & \textit{0.239} & 7.44 & 0.333 & \textit{5.32} & 0.406 & 8.09 & 0.338 & 8.06 & \textit{0.249} & 7.36 & 0.345 & \textit{5.36} \\
+EDy & \textit{\textbf{0.135}} & 4.26 & 0.148 & 3.79 & 0.176 & 3.82 & 0.291 & \textit{3.70} & \textit{0.152} & 4.11 & 0.164 & 3.77 & 0.191 & 3.89 & 0.317 & \textit{3.73} & \textit{0.155} & 3.94 & 0.168 & \textit{\textbf{3.62}} & 0.198 & 3.83 & 0.332 & 3.80 \\
+HDy & \textit{\textbf{0.114}} & \textit{2.39} & 0.132 & 2.92 & 0.164 & 2.95 & 0.344 & 6.56 & \textit{0.126} & \textit{2.42} & 0.142 & 2.44 & 0.179 & 2.77 & 0.375 & 6.74 & \textit{0.129} & \textit{\textbf{2.30}} & 0.145 & 2.33 & 0.185 & 2.70 & 0.391 & 7.03 \\
+KDEy & \textit{\textbf{0.120}} & 3.77 & 0.135 & \textit{\textbf{3.29}} & 0.167 & 3.41 & 0.330 & 6.08 & \textit{0.137} & 3.97 & 0.151 & 3.59 & 0.181 & \textit{\textbf{3.29}} & 0.358 & 5.83 & \textit{0.145} & 4.08 & 0.159 & 3.80 & 0.189 & \textit{3.41} & 0.372 & 6.03 \\
+Leaf EM & \textit{\textbf{0.135}} & 4.79 & 0.147 & 4.35 & 0.172 & 3.95 & 0.272 & \textit{\textbf{2.55}} & \textit{0.149} & 4.64 & 0.165 & 4.35 & 0.195 & 4.36 & 0.305 & \textit{2.95} & \textit{0.157} & 4.58 & 0.173 & 4.33 & 0.202 & 4.48 & 0.316 & \textit{2.92} \\
+MS & \textit{\textbf{0.145}} & 5.71 & 0.157 & 5.30 & 0.183 & 5.42 & 0.288 & \textit{\textbf{3.11}} & \textit{0.165} & 5.59 & 0.177 & 5.44 & 0.203 & 5.50 & 0.317 & \textit{4.03} & \textit{0.170} & 5.64 & 0.182 & 5.29 & 0.209 & 5.41 & 0.332 & \textit{3.73} \\
+PACC & \textit{\textbf{0.158}} & 5.88 & 0.168 & 5.65 & 0.191 & 5.76 & 0.299 & \textit{5.20} & \textit{0.185} & 6.09 & 0.194 & 5.82 & 0.216 & 5.83 & 0.323 & \textit{\textbf{4.92}} & \textit{0.193} & 6.09 & 0.202 & 5.76 & 0.226 & 5.86 & 0.340 & \textit{5.03} \\
+SLD & \textit{\textbf{0.079}} & \textit{1.59} & 0.112 & 3.12 & 0.162 & 3.58 & 0.432 & 7.50 & \textit{0.099} & \textit{\textbf{1.45}} & 0.132 & 2.92 & 0.174 & 3.23 & 0.432 & 7.08 & \textit{0.113} & \textit{1.64} & 0.143 & 3.15 & 0.182 & 3.17 & 0.434 & 6.68 \\
+SLD (TS) & 0.594 & 8.68 & 0.557 & 8.76 & 0.490 & 8.70 & \textit{0.335} & \textit{5.32} & 0.560 & 8.59 & 0.531 & 8.61 & 0.476 & 8.68 & \textit{\textbf{0.324}} & \textit{\textbf{4.39}} & 0.572 & 8.65 & 0.542 & 8.65 & 0.487 & 8.77 & \textit{0.336} & \textit{4.41} \\
+\midrule
+experiments & 23106 &  & 30678 &  & 20301 &  & 109994 &  & 23106 &  & 30678 &  & 20301 &  & 109994 &  & 23106 &  & 30678 &  & 20301 &  & 109994 &  \\
+datasets & 66 &  & 66 &  & 66 &  & 66 &  & 66 &  & 66 &  & 66 &  & 66 &  & 66 &  & 66 &  & 66 &  & 66 &  \\
+\bottomrule
+\end{tabular}}
+\end{sidewaystable}

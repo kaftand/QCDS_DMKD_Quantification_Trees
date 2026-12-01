@@ -1,0 +1,86 @@
+\begin{table}[htbp]
+\centering
+\caption{Datasets underlying the AE tables of this reproduction: all 75 collections that survive the published filters, 58 of them in one view and 17 in both. The View column gives the views a dataset appears in (B: binary, M: multiclass, B+M: both). \textsuperscript{\dagger} marks a collection taken from the source study's own dataset table. $D$ and $N$ are the feature and instance counts of the matrix our protocol loads, after ingestion and before any split; for a collection present in both views they describe the multiclass variant, whose binary variant is the same rows binarised. The binary view of \emph{thrm} and \emph{yeast} loads 6117 and 1484 instances respectively, which are the counts the source study gives; its multiclass variants of those two sources hold 5631 and 1299 and are what this column prints. A parenthesised figure is the source study's value for the same field, shown wherever it differs from ours. Non-Categorical is the source study's own column and reads `--' for the collections it does not list, for which our registries record no attribute types. Source is the repository a collection was obtained from.}
+\label{tab:datasets}
+\begin{tabular}{@{}llcrrllc@{}}
+\toprule
+Dataset & Abbr. & $D$ & Non-Cat. & $N$ (used) & $L$ & Source & View \\
+\midrule
+Adult\textsuperscript{\dagger} & adult & 89 & Yes & 45,222 & 2 & UCI & B \\
+Appliances Energy Prediction\textsuperscript{\dagger} & ener & 25 & Yes & 19,735 & 3 & UCI & B+M \\
+Avila\textsuperscript{\dagger} & avila & 10 & Yes & 20,867 & 2 & UCI & B \\
+Balance Scale Weight \& Distance Database (left) & balance\_1 & 4 & -- & 625 & 2 & UCI & B \\
+Balance Scale Weight \& Distance Database (right) & balance\_3 & 4 & -- & 625 & 2 & UCI & B \\
+Bike Sharing Dataset\textsuperscript{\dagger} & bike & 59 & Yes & 17,379 & 4 & UCI & B+M \\
+BlogFeedback\textsuperscript{\dagger} & blog & 280 & Yes & 52,397 & 4 & UCI & B+M \\
+Blood Transfusion Service Center Data Set & transfusion & 4 & -- & 748 & 2 & UCI & B \\
+Breast Cancer Wisconsin (Diagnostic)\textsuperscript{\dagger} & bc-cat & 31 & Yes & 569 & 2 & UCI & B \\
+Breast Cancer Wisconsin (Original)\textsuperscript{\dagger} & bc-cont & 10 & Yes & 683 & 2 & UCI & B \\
+Car Evaluation\textsuperscript{\dagger} & cars & 22 & No & 1,728 & 2 & UCI & B \\
+Cardiotocography Data Set (normal) & ctg\_1 & 21 & -- & 2,126 & 2 & UCI & B \\
+Cardiotocography Data Set (suspect) & ctg\_2 & 21 & -- & 2,126 & 2 & UCI & B \\
+Cardiotocography Data Set (pathologic) & ctg\_3 & 21 & -- & 2,126 & 2 & UCI & B \\
+Concrete Compressive Strength\textsuperscript{\dagger} & conc & 8 & Yes & 1,030 & 3 & UCI & B+M \\
+Connect-4 & connect\_4 & 84 & -- & 67,557 & 3 & UCI & M \\
+Contraceptive Method Choice & cmc & 9 & -- & 1,473 & 3 & UCI & M \\
+Contraceptive Method Choice (no use) & cmc\_1 & 9 & -- & 1,473 & 2 & UCI & B \\
+Contraceptive Method Choice (long term) & cmc\_2 & 9 & -- & 1,473 & 2 & UCI & B \\
+Contraceptive Method Choice (short term) & cmc\_3 & 9 & -- & 1,473 & 2 & UCI & B \\
+Contraceptive Method Choice\textsuperscript{\dagger} & contra & 13 & Yes & 1,473 & 3 & UCI & B+M \\
+Credit Approval\textsuperscript{\dagger} & cappl & 44 & Yes & 653 & 2 & UCI & B \\
+Default of Credit Card Clients\textsuperscript{\dagger} & ccard & 34 & Yes & 30,000 & 2 & UCI & B \\
+Diamonds\textsuperscript{\dagger} & diam & 22 & Yes & 53,940 & 3 & Kaggle & B+M \\
+Dota2 Games Results\textsuperscript{\dagger} & dota & 116 & No & 102,944 & 2 & UCI & B \\
+Drug Consumption\textsuperscript{\dagger} & drugs & 136 & Yes & 1,885 & 3 & UCI & B+M \\
+Electrical Grid Stability Simulated Data\textsuperscript{\dagger} & grid & 11 & Yes & 10,000 & 2 & UCI & B \\
+FIFA 19 Complete Player Dataset\textsuperscript{\dagger} & fifa & 117 & Yes & 14,751 & 4 & Kaggle & B+M \\
+First-order Theorem Proving\textsuperscript{\dagger} & thrm & 51 & Yes & 5,631\,(6,117) & 5\,(3) & UCI & B+M \\
+Gender Recognition by Voice\textsuperscript{\dagger} & voice & 20 & Yes & 3,168 & 2 & Kaggle & B \\
+Geographical Original of Music\textsuperscript{\dagger} & music & 116 & Yes & 1,059 & 2 & UCI & B \\
+Haberman's Survival Data & haberman & 3 & -- & 306 & 2 & UCI & B \\
+Hepatitis C Virus (HCV) for Egyptian patients & hcv & 28 & -- & 1,385 & 4 & UCI & M \\
+Internet Advertisements\textsuperscript{\dagger} & ads & 1,560 & Yes & 2,359 & 2 & UCI & B \\
+Iris Plants Database (setosa) & iris\_1 & 4 & -- & 150 & 2 & UCI & B \\
+Iris Plants Database (versicolour) & iris\_2 & 4 & -- & 150 & 2 & UCI & B \\
+Iris Plants Database (virginica) & iris\_3 & 4 & -- & 150 & 2 & UCI & B \\
+Johns Hopkins University Ionosphere DB & ionosphere & 34 & -- & 351 & 2 & UCI & B \\
+MAGIC Gamma Telescope\textsuperscript{\dagger} & magic & 10 & Yes & 19,020 & 2 & UCI & B \\
+Mammographic Mass & mammographic & 5 & -- & 830 & 2 & UCI & B \\
+Maternal Health Risk & mhr & 6 & -- & 1,014 & 3 & UCI & M \\
+MiniBooNE Particle Identification\textsuperscript{\dagger} & boone & 50 & Yes & 129,569 & 2 & UCI & B \\
+Molecular Biology (Splice-junction Gene Sequences) & molecular & 227 & -- & 3,190 & 3 & UCI & M \\
+Mushroom\textsuperscript{\dagger} & mush & 111 & No & 8,124 & 2 & UCI & B \\
+Musk (Version 2)\textsuperscript{\dagger} & musk & 166 & Yes & 6,598 & 2 & UCI & B \\
+News Popularity in Multiple Social Media Platforms\textsuperscript{\dagger} & news & 60 & Yes & 39,644 & 4 & UCI & B+M \\
+Nursery\textsuperscript{\dagger} & nurse & 27 & No & 12,960 & 3 & UCI & B+M \\
+Occupancy Detection\textsuperscript{\dagger} & occup & 5 & Yes & 20,560 & 2 & UCI & B \\
+Page Blocks Classification & page\_block & 10 & -- & 5,473 & 5 & UCI & M \\
+Page Blocks Classification (5) & pageblocks\_5 & 10 & -- & 5,473 & 2 & UCI & B \\
+Phishing Websites\textsuperscript{\dagger} & phish & 31 & No & 11,055 & 2 & UCI & B \\
+Predict students' dropout and academic success & academic\_success & 36 & -- & 4,424 & 3 & UCI & M \\
+Semeion Handwritten Digit (8) & semeion & 256 & -- & 1,593 & 2 & UCI & B \\
+SkillCraft1 Master Table\textsuperscript{\dagger} & craft & 18 & Yes & 3,338 & 3 & UCI & B+M \\
+Solar Flare\textsuperscript{\dagger} & flare & 28 & No & 1,066 & 2 & UCI & B \\
+Sonar, Mines vs. Rocks & sonar & 60 & -- & 208 & 2 & UCI & B \\
+Spambase\textsuperscript{\dagger} & spam & 58 & Yes & 4,601 & 2 & UCI & B \\
+SPECTF Heart Data & spectf & 44 & -- & 267 & 2 & UCI & B \\
+Statlog German Credit Data & german & 24 & -- & 1,000 & 2 & UCI & B \\
+Student Alcohol Consumption\textsuperscript{\dagger} & alco & 57 & Yes & 1,044 & 2 & Kaggle & B \\
+Students Performance in Exams\textsuperscript{\dagger} & study & 19 & Yes & 1,000 & 2 & Kaggle & B \\
+Superconductivity Data\textsuperscript{\dagger} & cond & 89 & Yes & 21,263 & 4 & UCI & B+M \\
+Telco Customer Churn\textsuperscript{\dagger} & telco & 45 & Yes & 7,032 & 2 & Kaggle & B \\
+Tic-Tac-Toe Endgame Database & tictactoe & 9 & -- & 958 & 2 & UCI & B \\
+Turkiye Student Evaluation\textsuperscript{\dagger} & turk & 31 & No & 5,820 & 3 & UCI & B+M \\
+Video Game Sales\textsuperscript{\dagger} & vgame & 132\,(133) & Yes & 6,825 & 4 & Kaggle & B+M \\
+Waveform Database Generator (Version 1) & waveform\_v1 & 21 & -- & 5,000 & 3 & UCI & M \\
+Website Phishing & phishing & 9 & -- & 1,353 & 3 & UCI & M \\
+Wine Quality\textsuperscript{\dagger} & wine & 14 & Yes & 6,497 & 4 & UCI & B+M \\
+Wine Quality Red (6-10) & wine\_q\_red & 11 & -- & 1,599 & 2 & UCI & B \\
+Wine Quality White (6-10) & wine\_q\_white & 11 & -- & 4,898 & 2 & UCI & B \\
+Wine Recognition Data (1) & wine\_1 & 13 & -- & 178 & 2 & UCI & B \\
+Wine Recognition Data (2) & wine\_2 & 13 & -- & 178 & 2 & UCI & B \\
+Wine Recognition Data (3) & wine\_3 & 13 & -- & 178 & 2 & UCI & B \\
+Yeast\textsuperscript{\dagger} & yeast & 9 & Yes & 1,299\,(1,484) & 4\,(5) & UCI & B+M \\
+\bottomrule
+\end{tabular}
+\end{table}
