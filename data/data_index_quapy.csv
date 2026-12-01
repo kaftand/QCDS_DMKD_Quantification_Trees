@@ -1,0 +1,51 @@
+dataset;abbr;url;target;classes;discrete;b_test;test_ind;zipped;attributes;size;class_labels;class_distribution;temporal
+qp_abalone;abalone;quapy:abalone;y;28;0;0;0;0;9;4177;[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27];[1, 1, 15, 57, 115, 259, 391, 568, 689, 634, 487, 267, 203, 126, 103, 67, 58, 42, 32, 26, 14, 6, 9, 2, 1, 1, 2, 1];0
+qp_academic_success;academic_suc;quapy:academic-success;y;3;0;0;0;0;36;4424;[0,1,2];[1421, 794, 2209];0
+qp_balance_1;balance_1;quapy:balance.1;y;2;0;0;0;0;4;625;[0,1];[337, 288];0
+qp_balance_3;balance_3;quapy:balance.3;y;2;0;0;0;0;4;625;[0,1];[337, 288];0
+qp_chess;chess;quapy:chess;y;18;0;0;0;0;20;28056;[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];[2796, 1433, 2854, 2166, 471, 198, 4553, 1712, 78, 683, 592, 390, 1985, 4194, 81, 3597, 246, 27];0
+qp_cmc;cmc;quapy:cmc;y;3;0;0;0;0;9;1473;[0,1,2];[629, 333, 511];0
+qp_cmc_1;cmc_1;quapy:cmc.1;y;2;0;0;0;0;9;1473;[0,1];[844, 629];0
+qp_cmc_2;cmc_2;quapy:cmc.2;y;2;0;0;0;0;9;1473;[0,1];[1140, 333];0
+qp_cmc_3;cmc_3;quapy:cmc.3;y;2;0;0;0;0;9;1473;[0,1];[962, 511];0
+qp_connect_4;connect_4;quapy:connect-4;y;3;0;0;0;0;84;67557;[0,1,2];[6449, 16635, 44473];0
+qp_ctg_1;ctg_1;quapy:ctg.1;y;2;0;0;0;0;21;2126;[0,1];[471, 1655];0
+qp_ctg_2;ctg_2;quapy:ctg.2;y;2;0;0;0;0;21;2126;[0,1];[1831, 295];0
+qp_ctg_3;ctg_3;quapy:ctg.3;y;2;0;0;0;0;21;2126;[0,1];[1950, 176];0
+qp_digits;digits;quapy:digits;y;10;0;0;0;0;64;5620;[0,1,2,3,4,5,6,7,8,9];[554, 571, 557, 572, 568, 558, 558, 566, 554, 562];0
+qp_dry_bean;dry_bean;quapy:dry-bean;y;7;0;0;0;0;16;13611;[0,1,2,3,4,5,6];[1322, 522, 1630, 3546, 1928, 2027, 2636];0
+qp_german;german;quapy:german;y;2;0;0;0;0;24;1000;[0,1];[300, 700];0
+qp_haberman;haberman;quapy:haberman;y;2;0;0;0;0;3;306;[0,1];[225, 81];0
+qp_hand_digits;hand_digits;quapy:hand_digits;y;10;0;0;0;0;16;10992;[0,1,2,3,4,5,6,7,8,9];[1143, 1143, 1144, 1055, 1144, 1055, 1056, 1142, 1055, 1055];0
+qp_hcv;hcv;quapy:hcv;y;4;0;0;0;0;28;1385;[0,1,2,3];[336, 332, 355, 362];0
+qp_image_seg;image_seg;quapy:image_seg;y;7;0;0;0;0;19;2310;[0,1,2,3,4,5,6];[330, 330, 330, 330, 330, 330, 330];0
+qp_ionosphere;ionosphere;quapy:ionosphere;y;2;0;0;0;0;34;351;[0,1];[225, 126];0
+qp_iris_1;iris_1;quapy:iris.1;y;2;0;0;0;0;4;150;[0,1];[100, 50];0
+qp_iris_2;iris_2;quapy:iris.2;y;2;0;0;0;0;4;150;[0,1];[100, 50];0
+qp_iris_3;iris_3;quapy:iris.3;y;2;0;0;0;0;4;150;[0,1];[100, 50];0
+qp_isolet;isolet;quapy:isolet;y;26;0;0;0;0;617;7797;[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];[300, 300, 300, 300, 300, 298, 300, 300, 300, 300, 300, 300, 299, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300];0
+qp_letter;letter;quapy:letter;y;26;0;0;0;0;16;20000;[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];[789, 766, 736, 805, 768, 775, 773, 734, 755, 747, 739, 761, 792, 783, 753, 803, 783, 758, 748, 796, 813, 764, 752, 787, 786, 734];0
+qp_mammographic;mammographic;quapy:mammographic;y;2;0;0;0;0;5;830;[0,1];[427, 403];0
+qp_mhr;mhr;quapy:mhr;y;3;0;0;0;0;6;1014;[0,1,2];[272, 406, 336];0
+qp_molecular;molecular;quapy:molecular;y;3;0;0;0;0;227;3190;[0,1,2];[767, 768, 1655];0
+qp_nursery;nursery;quapy:nursery;y;5;0;0;0;0;19;12960;[0,1,2,3,4];[4320, 4266, 2, 4044, 328];0
+qp_obesity;obesity;quapy:obesity;y;7;0;0;0;0;23;2111;[0,1,2,3,4,5,6];[272, 287, 351, 297, 324, 290, 290];0
+qp_page_block;page_block;quapy:page_block;y;5;0;0;0;0;10;5473;[0,1,2,3,4];[4913, 329, 28, 88, 115];0
+qp_pageblocks_5;pageblocks_5;quapy:pageblocks.5;y;2;0;0;0;0;10;5473;[0,1];[5358, 115];0
+qp_phishing;phishing;quapy:phishing;y;3;0;0;0;0;9;1353;[0,1,2];[702, 103, 548];0
+qp_poker_hand;poker_hand;quapy:poker_hand;y;10;0;0;0;0;10;1025010;[0,1,2,3,4,5,6,7,8,9];[513702, 433097, 48828, 21634, 3978, 2050, 1460, 236, 17, 8];0
+qp_satellite;satellite;quapy:satellite;y;6;0;0;0;0;36;6435;[0,1,2,3,4,5];[1533, 703, 1358, 626, 707, 1508];0
+qp_semeion;semeion;quapy:semeion;y;2;0;0;0;0;256;1593;[0,1];[1435, 158];0
+qp_shuttle;shuttle;quapy:shuttle;y;7;0;0;0;0;7;58000;[0,1,2,3,4,5,6];[45586, 50, 171, 8903, 3267, 10, 13];0
+qp_sonar;sonar;quapy:sonar;y;2;0;0;0;0;60;208;[0,1];[111, 97];0
+qp_spectf;spectf;quapy:spectf;y;2;0;0;0;0;44;267;[0,1];[212, 55];0
+qp_tictactoe;tictactoe;quapy:tictactoe;y;2;0;0;0;0;9;958;[0,1];[626, 332];0
+qp_transfusion;transfusion;quapy:transfusion;y;2;0;0;0;0;4;748;[0,1];[570, 178];0
+qp_waveform_v1;waveform_v1;quapy:waveform-v1;y;3;0;0;0;0;21;5000;[0,1,2];[1657, 1647, 1696];0
+qp_wdbc;wdbc;quapy:wdbc;y;2;0;0;0;0;30;569;[0,1];[357, 212];0
+qp_wine_1;wine_1;quapy:wine.1;y;2;0;0;0;0;13;178;[0,1];[119, 59];0
+qp_wine_2;wine_2;quapy:wine.2;y;2;0;0;0;0;13;178;[0,1];[107, 71];0
+qp_wine_3;wine_3;quapy:wine.3;y;2;0;0;0;0;13;178;[0,1];[130, 48];0
+qp_wine_q_red;wine_q_red;quapy:wine-q-red;y;2;0;0;0;0;11;1599;[0,1];[744, 855];0
+qp_wine_q_white;wine_q_white;quapy:wine-q-white;y;2;0;0;0;0;11;4898;[0,1];[1640, 3258];0
+qp_wine_quality;wine_quality;quapy:wine-quality;y;7;0;0;0;0;11;6497;[0,1,2,3,4,5,6];[30, 216, 2138, 2836, 1079, 193, 5];0

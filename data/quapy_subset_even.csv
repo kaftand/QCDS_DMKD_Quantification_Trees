@@ -1,0 +1,25 @@
+source,repo_name,keep,classes,even,dropped,reason
+qp_academic_success,qp_academic_success,True,3,,-,only split of this source
+qp_balance,qp_balance_1,True,2,0.922,qp_balance_3,most even of 2 splits
+qp_cmc,qp_cmc_1,False,2,0.854,"qp_cmc_3, qp_cmc_2, qp_cmc","same 1,473 source rows as registry contraceptive/contraceptive_binary; both binary versions have 629 positives but the label vectors do not agree row-for-row, so the target correspondence is ambiguous. Kept out as source-confusable, not as a verified duplicate"
+qp_connect,qp_connect_4,True,3,,-,only split of this source
+qp_ctg,qp_ctg_1,True,2,0.443,"qp_ctg_2, qp_ctg_3",most even of 3 splits
+qp_german,qp_german,True,2,0.6,-,only split of this source
+qp_haberman,qp_haberman,True,2,0.529,-,only split of this source
+qp_hcv,qp_hcv,True,4,,-,only split of this source
+qp_ionosphere,qp_ionosphere,True,2,0.718,-,only split of this source
+qp_iris,qp_iris_1,True,2,0.667,"qp_iris_2, qp_iris_3",most even of 3 splits
+qp_mammographic,qp_mammographic,True,2,0.971,-,only split of this source
+qp_mhr,qp_mhr,True,3,,-,only split of this source
+qp_molecular,qp_molecular,True,3,,-,only split of this source
+qp_page_block,qp_pageblocks_5,True,2,0.042,qp_page_block,most even of 2 splits
+qp_phishing,qp_phishing,True,3,,-,only split of this source
+qp_semeion,qp_semeion,True,2,0.198,-,only split of this source
+qp_sonar,qp_sonar,True,2,0.933,-,only split of this source
+qp_spectf,qp_spectf,True,2,0.412,-,only split of this source
+qp_tictactoe,qp_tictactoe,True,2,0.693,-,only split of this source
+qp_transfusion,qp_transfusion,True,2,0.476,-,only split of this source
+qp_waveform_v1,qp_waveform_v1,True,3,,-,only split of this source
+qp_wdbc,qp_wdbc,False,2,0.745,-,"VERIFIED DUPLICATE: 569 identical rows and labels identical row-for-row with registry breast_cancer_cont (30 features, minority 212 both); only the feature encoding differs"
+qp_wine,qp_wine_2,True,2,0.798,"qp_wine_1, qp_wine_3",most even of 3 splits
+qp_wine_quality,qp_wine_q_red,False,2,0.931,qp_wine_q_white,"same wine-quality source as registry wine (4-level quality) and wine_binary (2-level quality), but its target is red-vs-white over 1,599 rows, which the registry does not carry. Kept out as source-confusable, NOT as a duplicate; dropping it loses the red-vs-white task"
