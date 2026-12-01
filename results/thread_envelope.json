@@ -1,0 +1,115 @@
+{
+  "measured_by": "scripts/thread_probe.py --envelope",
+  "reference_dir": "/gpfs/data/bershteynlab/EMOD/kaftad01/quantification_paper/results/raw",
+  "spread": {
+    "acc": {
+      "AE": 1.6727939988747664e-07,
+      "NKLD": 7.156878180369919e-08,
+      "RAE": 1.1408326028305993e-07,
+      "pred_prevalence": 9.99999999999699e-07
+    },
+    "hdx": {
+      "AE": 0.0,
+      "NKLD": 0.0,
+      "RAE": 0.0,
+      "pred_prevalence": 0.0
+    },
+    "kdey": {
+      "AE": 0.001118394909237097,
+      "NKLD": 0.00010035361102750384,
+      "RAE": 0.0007720323102872045,
+      "pred_prevalence": 0.0009170000000000011
+    },
+    "leaf_em": {
+      "AE": 0.0,
+      "NKLD": 0.0,
+      "RAE": 0.0,
+      "pred_prevalence": 0.0
+    },
+    "pacc": {
+      "AE": 4.5457930708536765e-07,
+      "NKLD": 1.921051323017231e-07,
+      "RAE": 3.15844872533777e-07,
+      "pred_prevalence": 1.0000000000287557e-06
+    },
+    "sld": {
+      "AE": 0.0,
+      "NKLD": 0.0,
+      "RAE": 0.0,
+      "pred_prevalence": 0.0
+    },
+    "sld_ts": {
+      "AE": 0.0,
+      "NKLD": 0.0,
+      "RAE": 0.0,
+      "pred_prevalence": 0.0
+    }
+  },
+  "threads": [
+    1,
+    2
+  ],
+  "units": [
+    "bike,4711,0,0,0",
+    "bike,4711,0,0,1",
+    "bike,4711,0,0,2",
+    "bike,4711,0,1,0",
+    "bike,4711,0,1,1",
+    "bike,4711,0,1,2",
+    "bike,4711,2,0,0",
+    "bike,4711,2,0,1",
+    "bike,4711,2,0,2",
+    "bike,4711,2,1,0",
+    "bike,4711,2,1,1",
+    "bike,4711,2,1,2",
+    "bike,1337,0,0,0",
+    "bike,1337,0,0,1",
+    "bike,1337,0,0,2",
+    "bike,1337,0,1,0",
+    "bike,1337,0,1,1",
+    "bike,1337,0,1,2",
+    "bike,1337,2,0,0",
+    "bike,1337,2,0,1",
+    "bike,1337,2,0,2",
+    "bike,1337,2,1,0",
+    "bike,1337,2,1,1",
+    "bike,1337,2,1,2",
+    "bike,42,0,0,0",
+    "bike,42,0,0,1",
+    "bike,42,0,0,2",
+    "bike,42,0,1,0",
+    "bike,42,0,1,1",
+    "bike,42,0,1,2",
+    "bike,42,2,0,0",
+    "bike,42,2,0,1",
+    "bike,42,2,0,2",
+    "bike,42,2,1,0",
+    "bike,42,2,1,1",
+    "bike,42,2,1,2",
+    "adult,4711,0,0,0",
+    "adult,4711,0,0,1",
+    "adult,4711,0,0,2",
+    "adult,4711,0,0,11",
+    "adult,4711,2,0,0",
+    "adult,4711,2,0,1",
+    "adult,4711,2,0,2",
+    "adult,4711,2,0,11",
+    "adult,1337,0,0,0",
+    "adult,1337,0,0,1",
+    "adult,1337,0,0,2",
+    "adult,1337,0,0,11",
+    "adult,1337,2,0,0",
+    "adult,1337,2,0,1",
+    "adult,1337,2,0,2",
+    "adult,1337,2,0,11",
+    "adult,42,0,0,0",
+    "adult,42,0,0,1",
+    "adult,42,0,0,2",
+    "adult,42,0,0,11",
+    "adult,42,2,0,0",
+    "adult,42,2,0,1",
+    "adult,42,2,0,2",
+    "adult,42,2,0,11"
+  ],
+  "why": "1 thread is pinned here (cross-process determinism, R-STEP-4); upstream ran with cpus-per-task=2, so its stored values are the 2-thread results"
+}

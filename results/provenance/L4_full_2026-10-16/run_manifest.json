@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-10-19T15:30:09.245078+00:00",
+  "runner": "leafem.experiment.runner_matrix",
+  "runner_version": "paper-frozen",
+  "fixes": "E-05,E-06,P1-02,P1-03",
+  "threads": {
+    "omp_num_threads": "1",
+    "openblas_num_threads": "1",
+    "mkl_num_threads": "1",
+    "numexpr_num_threads": null,
+    "veclib_maximum_threads": null,
+    "slurm_cpus_per_task": "2",
+    "pinned_vars": [
+      "MKL_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "unpinned": false,
+    "fully_pinned": false
+  },
+  "array": {
+    "array_task_id": "231",
+    "array_task_max": "999",
+    "n_tasks_arg": null
+  },
+  "git_sha": "84d80f7f51716ff212d5d7fa4a927fa80ed172a8-dirty",
+  "env_hash": "55181e9575e9251f",
+  "argv": [
+    "/gpfs/data/bershteynlab/EMOD/kaftad01/lq2026/results/raw/L4_full_2026-10-16",
+    "leafem.experiment.runner_matrix",
+    "manifests/full_design.txt",
+    "231",
+    "1000",
+    "L4_full_2026-10-16"
+  ],
+  "raw_dir": "/gpfs/data/bershteynlab/EMOD/kaftad01/lq2026/results/raw/L4_full_2026-10-16",
+  "n_csv": 5400,
+  "data_dir": "/gpfs/data/bershteynlab/EMOD/kaftad01/lq2026/data",
+  "run_id": "L4_full_2026-10-16",
+  "manifest": "manifests/full_design.txt",
+  "task_id": 231,
+  "n_tasks": 1000,
+  "slurm_job_id": "28518557"
+}
