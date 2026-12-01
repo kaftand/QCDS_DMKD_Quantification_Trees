@@ -2,8 +2,7 @@
 
 ## Source of the code
 
-This repository reproduces, and ports much of its source from, the study it evaluates.
-Please cite:
+This repository ports much of its source from the study below.
 
 ```
 @article{schumacher2025comparative,
