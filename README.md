@@ -2,8 +2,7 @@
 
 ## The study this reproduces — attribution
 
-This repository ports much of its source from, and reproduces the tables of, the study below.
-Please cite it, and this repository, together:
+This repository ports much of its source from the study below.
 
 ```bibtex
 @article{schumacher2025comparative,
