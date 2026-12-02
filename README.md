@@ -266,6 +266,17 @@ each presented artefact twice, raw and with the date stamps removed, and accepts
 Of the 75 presented artefacts, the 50 tables and CSVs come back byte-identical on another machine;
 the 25 PDFs come back identical except for that date.
 
+A naming mismatch to expect, when a measurement record cites a report.  The four QuaPy-0.2.3 arms'
+`results/raw/*/VERSION_SPLIT.md` name their drift evidence by the working-directory path it had where
+those records were written, and the payload is quoted bytes — sealed by `MANIFEST.raw.sha256`, in no
+commit, never rewritten — so that citation cannot be corrected at its end.  The three reports it names
+ship here, under `results/provenance/`, with their filenames kept:
+`results/provenance/quapy023_driftgate_2026-11-29/REPORT.md`, the `driftgate_report.md` beside it, and
+`results/provenance/quapy023_drift_2026-11-29/report.md`.  A sealed record that cites one of those
+reports under its working path is citing one of these three files; each carries a note at its top
+saying which citation it answers, and their measured numbers are unchanged from the gate that wrote
+them.
+
 ## Regenerating the things that are locked
 
 | locked | how it is made again |
